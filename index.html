@@ -1859,6 +1859,10 @@
       object-fit: cover;
     }
 
+    .viewfinder-box video.flip-h {
+      transform: scaleX(-1);
+    }
+
     .viewfinder-box img.snap-preview {
       width: 100%;
       height: 100%;
@@ -3684,6 +3688,8 @@
                 Buka Kamera</button>
               <button class="btn btn-primary btn-xs" style="flex:1; min-width:110px; display:none;" id="btnCapturePhoto"
                 onclick="captureWebcamSnapshot()">📸 Jepret Foto</button>
+              <button class="btn btn-outline btn-xs" id="btnFlipCamera" onclick="toggleWebcamFlip()"
+                title="Balik kamera kiri-kanan (cermin)">↔️ Balik</button>
               <button class="btn btn-outline btn-xs" onclick="document.getElementById('uploadAttendancePhoto').click()"
                 title="Upload file foto bukti">📁 Upload</button>
               <input type="file" id="uploadAttendancePhoto" accept="image/*" style="display:none;"
@@ -5921,6 +5927,25 @@
     let webcamStream = null;
     let currentPhotoDataUrl = null;
 
+    // Balik kamera kiri-kanan. Default: aktif (mengoreksi kamera yang sudah tampil terbalik). Tombol ↔️ untuk mengganti.
+    let webcamFlip = (function () {
+      try { return localStorage.getItem('nexus_cam_flip') !== '0'; } catch (e) { return true; }
+    })();
+
+    function applyWebcamFlip() {
+      const video = document.getElementById('webcamVideo');
+      if (video) video.classList.toggle('flip-h', webcamFlip);
+      const btn = document.getElementById('btnFlipCamera');
+      if (btn) btn.textContent = webcamFlip ? '↔️ Balik: ON' : '↔️ Balik: OFF';
+    }
+
+    function toggleWebcamFlip() {
+      webcamFlip = !webcamFlip;
+      try { localStorage.setItem('nexus_cam_flip', webcamFlip ? '1' : '0'); } catch (e) {}
+      applyWebcamFlip();
+      showToast(webcamFlip ? '↔️ Kamera dibalik kiri-kanan' : '↔️ Kamera ke posisi asli');
+    }
+
     async function startWebcam() {
       const video = document.getElementById('webcamVideo');
       const placeholder = document.getElementById('cameraPlaceholder');
@@ -5945,6 +5970,7 @@
         });
 
         video.srcObject = webcamStream;
+        applyWebcamFlip();
         video.style.display = 'block';
         placeholder.style.display = 'none';
         previewImg.style.display = 'none';
@@ -5992,8 +6018,11 @@
       canvas.height = h;
       const ctx = canvas.getContext('2d');
 
-      // Draw mirrored / natural webcam frame
+      // Gambar frame webcam (dibalik kiri-kanan bila opsi ↔️ aktif; teks stamp di bawah tidak ikut terbalik)
+      ctx.save();
+      if (webcamFlip) { ctx.translate(w, 0); ctx.scale(-1, 1); }
       ctx.drawImage(video, 0, 0, w, h);
+      ctx.restore();
 
       // Add high-tech digital forensic stamp
       const now = new Date();
