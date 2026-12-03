@@ -10,6 +10,7 @@
 
   <!-- External Libraries for Export -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/7.1.0/docx.js"></script>
@@ -1241,6 +1242,18 @@
       background: rgba(16, 185, 129, 0.18);
       color: #34d399;
       border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .shift-bnc-soc {
+      background: rgba(59, 130, 246, 0.18);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.45);
+    }
+
+    .shift-onsite {
+      background: rgba(20, 184, 166, 0.18);
+      color: #2dd4bf;
+      border: 1px solid rgba(20, 184, 166, 0.45);
     }
 
     /* Past Days Grayed Out (Setelah Melewati Tanggal Hari Ini) */
@@ -3396,9 +3409,9 @@
               </svg>
             </div>
             <div class="module-title-wrap">
-              <h1>Jadwal Shift Tim SOC 24/7</h1>
-              <p>Monitoring jadwal tugas shift engineer (Rama, Bilal, Jingga, Akmal). Lihat histori Agustus 2026 &amp;
-                jadwal otomatis Sep–Des 2026.</p>
+              <h1>Jadwal Shift Tim SOC-BNC 24/7</h1>
+              <p>Monitoring jadwal tugas shift engineer (Rama, Bilal, Jingga, Akmal, Raddhyan). Histori Ags–Nov 2026 &amp;
+                jadwal resmi SOC-BNC Des 2026.</p>
             </div>
           </div>
           <div class="module-actions">
@@ -3458,10 +3471,10 @@
               <select class="cyber-select" id="shiftMonthSelect" style="width:230px; font-weight:700;"
                 onchange="renderShiftSchedule()">
                 <option value="2026-08">Agustus 2026 (Histori)</option>
-                <option value="2026-09" selected>September 2026</option>
+                <option value="2026-09">September 2026</option>
                 <option value="2026-10">Oktober 2026</option>
                 <option value="2026-11">November 2026</option>
-                <option value="2026-12">Desember 2026</option>
+                <option value="2026-12" selected>Desember 2026 (SOC-BNC)</option>
               </select>
               <button class="hud-btn icon-only" onclick="changeShiftMonth(1)" title="Bulan Berikutnya">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -3512,24 +3525,36 @@
               </span>
             </div>
             <div
-              style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; font-size:12.5px;">
+              style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; font-size:12.5px;">
               <div
                 style="background:rgba(0,0,0,0.25); padding:10px 14px; border-radius:var(--radius-md); border-left:3px solid var(--shift-pagi);">
-                <span class="badge shift-pagi">PAGI</span>
-                <div style="font-weight:700; margin-top:4px;">07.00 - 15.00 WIB</div>
-                <div style="font-size:11px; color:var(--text-dim);">Shift 1 (Pagi)</div>
+                <span class="badge shift-pagi">PAGI SOC</span>
+                <div style="font-weight:700; margin-top:4px;">09.00 - 17.00 WIB</div>
+                <div style="font-size:11px; color:var(--text-dim);">Shift 1 (Handle SOC)</div>
+              </div>
+              <div
+                style="background:rgba(0,0,0,0.25); padding:10px 14px; border-radius:var(--radius-md); border-left:3px solid #60a5fa;">
+                <span class="badge shift-bnc-soc">BNC+SOC</span>
+                <div style="font-weight:700; margin-top:4px;">09.00 - 17.00 WIB</div>
+                <div style="font-size:11px; color:var(--text-dim);">Shift 1 (Handle BNC+SOC)</div>
+              </div>
+              <div
+                style="background:rgba(0,0,0,0.25); padding:10px 14px; border-radius:var(--radius-md); border-left:3px solid #2dd4bf;">
+                <span class="badge shift-onsite">ONSITE</span>
+                <div style="font-weight:700; margin-top:4px;">09.00 - 18.00 WIB</div>
+                <div style="font-size:11px; color:var(--text-dim);">Morning Onsite (Focus BNC)</div>
               </div>
               <div
                 style="background:rgba(0,0,0,0.25); padding:10px 14px; border-radius:var(--radius-md); border-left:3px solid var(--shift-siang);">
                 <span class="badge shift-siang">SIANG</span>
-                <div style="font-weight:700; margin-top:4px;">15.00 - 23.00 WIB</div>
-                <div style="font-size:11px; color:var(--text-dim);">Shift 2 (Siang)</div>
+                <div style="font-weight:700; margin-top:4px;">17.00 - 01.00 WIB</div>
+                <div style="font-size:11px; color:var(--text-dim);">Shift 2 (Handle BNC+SOC)</div>
               </div>
               <div
                 style="background:rgba(0,0,0,0.25); padding:10px 14px; border-radius:var(--radius-md); border-left:3px solid var(--shift-malam);">
                 <span class="badge shift-malam">MALAM</span>
-                <div style="font-weight:700; margin-top:4px;">23.00 - 07.00 WIB</div>
-                <div style="font-size:11px; color:var(--text-dim);">Shift 3 (Malam)</div>
+                <div style="font-weight:700; margin-top:4px;">01.00 - 09.00 WIB</div>
+                <div style="font-size:11px; color:var(--text-dim);">Shift 3 (Handle BNC+SOC)</div>
               </div>
               <div
                 style="background:rgba(0,0,0,0.25); padding:10px 14px; border-radius:var(--radius-md); border-left:3px solid var(--shift-off);">
@@ -3591,6 +3616,12 @@
                 <polyline points="14 2 14 8 20 8" />
               </svg>
               <span>Export Bukti PDF</span>
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="uploadAttendancePdfToDrive()" style="border-color:rgba(16,185,129,0.5); color:#34d399;">
+              <span>☁️ Upload Rekap ke Drive</span>
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="openDriveConfigModal()" title="Pengaturan Folder &amp; Sinkronisasi Google Drive">
+              <span>⚙️ Setup Drive</span>
             </button>
           </div>
         </div>
@@ -3667,6 +3698,7 @@
                   <option value="Rama">Rama</option>
                   <option value="Jingga">Jingga</option>
                   <option value="Akmal">Akmal</option>
+                  <option value="Raddhyan">Raddhyan</option>
                 </select>
               </div>
 
@@ -3674,9 +3706,9 @@
                 <div>
                   <label class="cyber-label">Shift</label>
                   <select class="cyber-select" id="attShift" onchange="autoDetectShiftStatus()">
-                    <option value="PAGI">Shift 1 (PAGI 07:00-15:00)</option>
-                    <option value="SIANG" selected>Shift 2 (SIANG 15:00-23:00)</option>
-                    <option value="MALAM">Shift 3 (MALAM 23:00-07:00)</option>
+                    <option value="PAGI">Shift 1 (PAGI 09:00-17:00)</option>
+                    <option value="SIANG" selected>Shift 2 (SIANG 17:00-01:00)</option>
+                    <option value="MALAM">Shift 3 (MALAM 01:00-09:00)</option>
                   </select>
                 </div>
                 <div>
@@ -3705,6 +3737,12 @@
                 <textarea class="cyber-textarea" id="attNotes" rows="2" style="min-height:65px; font-size:12px;"
                   placeholder="Contoh: Log forwarder SIEM normal, investigasi 2 alert P2 selesai..."></textarea>
               </div>
+
+              <!-- Auto-Upload Toggle -->
+              <label style="display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--text-muted); cursor:pointer; background:rgba(16,185,129,0.08); padding:8px 10px; border-radius:8px; border:1px solid rgba(16,185,129,0.25);">
+                <input type="checkbox" id="attAutoUploadDrive" checked style="accent-color:#10b981;">
+                <span>☁️ Otomatis generate Kartu Bukti &amp; Upload ke Google Drive saat Clock-In/Out</span>
+              </label>
 
               <!-- Submit Buttons -->
               <div class="attendance-submit-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;">
@@ -3740,6 +3778,7 @@
                   <option value="Rama">Rama</option>
                   <option value="Jingga">Jingga</option>
                   <option value="Akmal">Akmal</option>
+                  <option value="Raddhyan">Raddhyan</option>
                 </select>
                 <button class="btn btn-danger btn-xs" onclick="clearAttendanceHistory()">Hapus Semua</button>
               </div>
@@ -3764,7 +3803,7 @@
                     <th style="width:95px;">Event</th>
                     <th style="width:100px;">Lokasi</th>
                     <th>Catatan Handover</th>
-                    <th style="width:40px;"></th>
+                    <th style="width:125px; text-align:right;">Aksi &amp; Drive</th>
                   </tr>
                 </thead>
                 <tbody id="attendanceTableBody">
@@ -3853,7 +3892,7 @@
                     <div><label class="cyber-label">Report Date (Auto)</label><input type="text" class="cyber-input"
                         id="d_date" placeholder="13 August 2026" oninput="autoUpdateFilename()"></div>
                     <div><label class="cyber-label">Report Time (Auto)</label><input type="text" class="cyber-input"
-                        id="d_time" placeholder="15:00"></div>
+                        id="d_time" placeholder="17:00"></div>
                   </div>
                   <div
                     style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-top:10px;">
@@ -3865,7 +3904,7 @@
                       </select>
                     </div>
                     <div><label class="cyber-label">Shift Time Range</label><input type="text" class="cyber-input"
-                        id="d_shifttime" placeholder="15:00 - 23:00"></div>
+                        id="d_shifttime" placeholder="17:00 - 01:00"></div>
                     <div><label class="cyber-label">SOC L1 Engineer</label><input type="text" class="cyber-input"
                         id="d_engineer" value="Bilal" oninput="autoUpdateFilename()"></div>
                   </div>
@@ -4953,6 +4992,53 @@
     </div>
   </div>
 
+  <!-- GOOGLE DRIVE SYNC SETUP MODAL -->
+  <div class="photo-modal-backdrop" id="driveConfigModalBackdrop" onclick="closeDriveConfigModal()">
+    <div class="photo-modal-content" style="max-width:620px; width:95%;" onclick="event.stopPropagation()">
+      <div class="flex-between mb-3">
+        <span style="font-weight:800; font-size:15px; color:#34d399;">☁️ Pengaturan Upload Langsung Google Drive</span>
+        <button class="hud-btn icon-only" onclick="closeDriveConfigModal()">&times;</button>
+      </div>
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:14px; line-height:1.5;">
+        Setiap presensi otomatis dibuatkan <strong>Kartu Bukti Resmi PNG</strong> (berisi foto, timestamp WIB, shift, lokasi, handover &amp; hash SHA-256) dengan nama standar <code>DDMMYYYY_INISIAL_ShiftN_In.png</code> dan diarsipkan rapi per bulan ke folder Drive Anda.
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label class="cyber-label">Folder ID Target Google Drive (Default: Root Folder SOC)</label>
+          <input type="text" class="cyber-input mono" id="cfgDriveFolderId" value="1XnsK2Iu17lm5lLpfzKag1hhHDAZ_OxmQ" style="font-size:12px;">
+        </div>
+        <div>
+          <label class="cyber-label">Struktur Subfolder Otomatis</label>
+          <select class="cyber-select" id="cfgDriveSubfolderMode">
+            <option value="monthly" selected>SS Absensi In-Out / [Bulan Tahun] (Rekomendasi)</option>
+            <option value="ss_root">SS Absensi In-Out (Langsung)</option>
+            <option value="root">Langsung di Folder ID Target</option>
+          </select>
+        </div>
+        <div>
+          <label class="cyber-label">Google Apps Script Web App URL (1-Klik Tanpa Login Berulang)</label>
+          <input type="url" class="cyber-input mono" id="cfgDriveWebhookUrl" placeholder="https://script.google.com/macros/s/.../exec" style="font-size:12px;">
+        </div>
+        <div style="background:rgba(0,0,0,0.35); border:1px solid var(--border-subtle); border-radius:10px; padding:10px 12px;">
+          <div class="flex-between mb-1">
+            <span style="font-size:11.5px; font-weight:700; color:var(--primary);">Cara Setup 1 Menit (Gratis &amp; Permanen):</span>
+            <button class="btn btn-outline btn-xs" onclick="copyAppsScriptBridge()">📋 Copy Kode Apps Script</button>
+          </div>
+          <ol style="font-size:11px; color:var(--text-dim); padding-left:18px; line-height:1.55;">
+            <li>Buka <strong>script.google.com</strong> &rarr; Klik <strong>New Project</strong>.</li>
+            <li>Klik tombol <strong>Copy Kode Apps Script</strong> di atas lalu paste menggantikan isi editor.</li>
+            <li>Klik <strong>Deploy &rarr; New deployment &rarr; Web app</strong> (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>).</li>
+            <li>Salin Web App URL dan tempel ke kolom di atas, lalu klik <strong>Simpan Pengaturan</strong>.</li>
+          </ol>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px;">
+          <button class="btn btn-outline btn-sm" onclick="closeDriveConfigModal()">Batal</button>
+          <button class="btn btn-primary btn-sm" onclick="saveDriveConfig()">💾 Simpan Pengaturan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- COMMAND PALETTE MODAL (CTRL+K) -->
   <div class="cmd-palette-backdrop" id="cmdPaletteBackdrop">
     <div class="cmd-palette-modal">
@@ -5215,9 +5301,9 @@
     window.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); });
 
     /* ==========================================================================
-       JADWAL SHIFT MATRIX (LENGKAP AGUSTUS - DESEMBER 2026)
+       JADWAL SHIFT MATRIX (LENGKAP AGUSTUS - DESEMBER 2026 SOC-BNC)
        ========================================================================== */
-    const ENGINEERS = ['Rama', 'Bilal', 'Jingga', 'Akmal'];
+    const ENGINEERS = ['Rama', 'Bilal', 'Jingga', 'Akmal', 'Raddhyan'];
     const DAY_NAMES_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', "Jum'at", 'Sabtu'];
 
     // Data Historis Asli Agustus 2026 (9 - 31 Agustus)
@@ -5245,29 +5331,48 @@
         16: 'SIANG', 17: 'OFF', 18: 'PAGI', 19: 'MALAM', 20: 'SIANG', 21: 'OFF', 22: 'SIANG',
         23: 'PAGI', 24: 'SIANG', 25: 'OFF', 26: 'MALAM', 27: 'SIANG', 28: 'SIANG', 29: 'OFF',
         30: 'PAGI', 31: 'SIANG'
-      }
+      },
+      Raddhyan: {}
     };
 
-    // Standard 4-Person 24/7 SOC Shift Rotation Engine
-    // Rule: 3 hari kerja berturut-turut pada shift yang sama, lalu 1 hari OFF (libur), baru kemudian berganti shift berikutnya
-    // Total 12-day seamless cycle: 3 PAGI -> 1 OFF -> 3 SIANG -> 1 OFF -> 3 MALAM -> 1 OFF
+    // Data Resmi Jadwal SOC-BNC Desember 2026 (Sheet: BNC-SOC_Des 26)
+    const DECEMBER_2026_SOC_BNC_ARRAY = {
+      Bilal:    ['PAGI SOC','PAGI SOC','PAGI SOC','OFF','SIANG','SIANG','SIANG','OFF','MALAM','MALAM','MALAM','OFF','OFF','PAGI SOC','PAGI SOC','PAGI SOC','OFF','SIANG','SIANG','SIANG','SIANG','SIANG','OFF','OFF','SIANG','SIANG','SIANG','OFF','PAGI SOC','PAGI SOC','PAGI SOC'],
+      Raddhyan: ['ONSITE','ONSITE','ONSITE','ONSITE','OFF','OFF','ONSITE','ONSITE','ONSITE','ONSITE','ONSITE','OFF','OFF','ONSITE','ONSITE','ONSITE','ONSITE','ONSITE','OFF','OFF','ONSITE','ONSITE','ONSITE','BNC+SOC','BNC+SOC','OFF','OFF','ONSITE','ONSITE','ONSITE','ONSITE'],
+      Jingga:   ['OFF','SIANG','MALAM','MALAM','MALAM','OFF','OFF','SIANG','SIANG','SIANG','SIANG','SIANG','SIANG','OFF','SIANG','SIANG','SIANG','OFF','MALAM','MALAM','MALAM','OFF','MALAM','MALAM','MALAM','MALAM','OFF','SIANG','SIANG','OFF','OFF'],
+      Akmal:    ['SIANG','OFF','SIANG','SIANG','OFF','MALAM','MALAM','MALAM','OFF','PAGI SOC','PAGI SOC','BNC+SOC','BNC+SOC','SIANG','OFF','MALAM','MALAM','MALAM','OFF','OFF','PAGI SOC','PAGI SOC','PAGI SOC','SIANG','OFF','OFF','MALAM','MALAM','MALAM','MALAM','MALAM'],
+      Rama:     ['MALAM','MALAM','OFF','PAGI SOC','BNC+SOC','BNC+SOC','PAGI SOC','PAGI SOC','PAGI SOC','OFF','OFF','MALAM','MALAM','MALAM','MALAM','OFF','PAGI SOC','PAGI SOC','BNC+SOC','BNC+SOC','OFF','MALAM','SIANG','OFF','OFF','BNC+SOC','BNC+SOC','PAGI SOC','OFF','SIANG','SIANG']
+    };
+
+    // Standard 24/7 SOC Shift Rotation Engine (3 hari kerja + 1 hari OFF)
     const SHIFT_CYCLE_12 = [
       'PAGI', 'PAGI', 'PAGI', 'OFF',
       'SIANG', 'SIANG', 'SIANG', 'OFF',
       'MALAM', 'MALAM', 'MALAM', 'OFF'
     ];
 
-    // Staggered by 3 days so each day has exactly 1 PAGI, 1 SIANG, 1 MALAM, 1 OFF
     const SHIFT_ENGINEER_OFFSETS = {
       Rama: 0,
       Bilal: 3,
       Jingga: 6,
-      Akmal: 9
+      Akmal: 9,
+      Raddhyan: 0
     };
 
     function generateStandardRotation(year, month) {
       const daysInMonth = new Date(year, month, 0).getDate();
-      const schedule = { Rama: {}, Bilal: {}, Jingga: {}, Akmal: {} };
+      const schedule = {};
+      for (let eng of ENGINEERS) schedule[eng] = {};
+
+      if (year === 2026 && month === 12) {
+        for (let eng of ENGINEERS) {
+          const arr = DECEMBER_2026_SOC_BNC_ARRAY[eng] || [];
+          for (let day = 1; day <= daysInMonth; day++) {
+            schedule[eng][day] = arr[day - 1] || 'OFF';
+          }
+        }
+        return schedule;
+      }
 
       // Reference anchor: 1 September 2026 (Month 8 in JS 0-indexed Date)
       const anchorDate = new Date(2026, 8, 1);
@@ -5277,9 +5382,14 @@
         const diffDays = Math.round((curDate - anchorDate) / (1000 * 60 * 60 * 24));
 
         for (let eng of ENGINEERS) {
-          const offset = SHIFT_ENGINEER_OFFSETS[eng];
-          const cycleIdx = (((offset + diffDays) % 12) + 12) % 12;
-          schedule[eng][day] = SHIFT_CYCLE_12[cycleIdx];
+          if (eng === 'Raddhyan') {
+            const dow = curDate.getDay();
+            schedule[eng][day] = (dow === 0 || dow === 6) ? 'OFF' : 'ONSITE';
+          } else {
+            const offset = SHIFT_ENGINEER_OFFSETS[eng];
+            const cycleIdx = (((offset + diffDays) % 12) + 12) % 12;
+            schedule[eng][day] = SHIFT_CYCLE_12[cycleIdx];
+          }
         }
       }
 
@@ -5287,10 +5397,17 @@
     }
 
     function getScheduleForMonth(year, month) {
-      const storageKey = `nexus_schedule_v3_${year}_${String(month).padStart(2, '0')}`;
+      const storageKey = `nexus_schedule_v4_${year}_${String(month).padStart(2, '0')}`;
       const saved = localStorage.getItem(storageKey);
       if (saved) {
-        try { return JSON.parse(saved); } catch (e) { }
+        try {
+          const parsed = JSON.parse(saved);
+          // Ensure all 5 engineers exist
+          for (let eng of ENGINEERS) {
+            if (!parsed[eng]) parsed[eng] = {};
+          }
+          return parsed;
+        } catch (e) { }
       }
 
       if (year === 2026 && month === 8) {
@@ -5309,7 +5426,7 @@
     }
 
     function saveScheduleForMonth(year, month, schedule) {
-      const storageKey = `nexus_schedule_v3_${year}_${String(month).padStart(2, '0')}`;
+      const storageKey = `nexus_schedule_v4_${year}_${String(month).padStart(2, '0')}`;
       localStorage.setItem(storageKey, JSON.stringify(schedule));
     }
 
@@ -5320,6 +5437,7 @@
         Bilal: { bg: '#1e3a8a', accent: '#38bdf8', text: 'B' },
         Jingga: { bg: '#78350f', accent: '#fbbf24', text: 'J' },
         Akmal: { bg: '#581c87', accent: '#c084fc', text: 'A' },
+        Raddhyan: { bg: '#134e4a', accent: '#2dd4bf', text: 'RD' },
       };
       const c = colors[name] || { bg: '#1e293b', accent: '#00f2fe', text: (name || 'L1')[0] };
       const initial = (name || 'L1').charAt(0).toUpperCase();
@@ -5449,12 +5567,19 @@
       // Build Body
       const tbody = document.getElementById('shiftTableBody');
       tbody.innerHTML = ENGINEERS.map((eng, idx) => {
-        let stats = { PAGI: 0, SIANG: 0, MALAM: 0, OFF: 0, Belajar: 0 };
+        let stats = { PAGI: 0, SIANG: 0, MALAM: 0, OFF: 0, ONSITE: 0, Belajar: 0 };
         let cells = '';
 
         for (let d = 1; d <= daysInMonth; d++) {
           const shift = schedule[eng][d] || 'OFF';
-          stats[shift] = (stats[shift] || 0) + 1;
+          const up = shift.toUpperCase();
+          if (up === 'PAGI' || up === 'PAGI SOC' || up === 'BNC+SOC') stats.PAGI++;
+          else if (up === 'ONSITE') stats.ONSITE++;
+          else if (up === 'SIANG') stats.SIANG++;
+          else if (up === 'MALAM') stats.MALAM++;
+          else if (up === 'BELAJAR') stats.Belajar++;
+          else stats.OFF++;
+
           const status = getDayStatus(d);
           const isPast = status === 'past';
           const isToday = status === 'today';
@@ -5463,10 +5588,13 @@
           if (isPast) {
             shiftClass = 'shift-past';
           } else {
-            shiftClass = shift.toLowerCase() === 'pagi' ? 'shift-pagi' :
-              shift.toLowerCase() === 'siang' ? 'shift-siang' :
-                shift.toLowerCase() === 'malam' ? 'shift-malam' :
-                  shift.toLowerCase() === 'belajar' ? 'shift-belajar' : 'shift-off';
+            if (up === 'PAGI' || up === 'PAGI SOC') shiftClass = 'shift-pagi';
+            else if (up === 'BNC+SOC') shiftClass = 'shift-bnc-soc';
+            else if (up === 'ONSITE') shiftClass = 'shift-onsite';
+            else if (up === 'SIANG') shiftClass = 'shift-siang';
+            else if (up === 'MALAM') shiftClass = 'shift-malam';
+            else if (up === 'BELAJAR') shiftClass = 'shift-belajar';
+            else shiftClass = 'shift-off';
           }
 
           const tdClass = isPast ? 'past-day' : (isToday ? 'today-day' : '');
@@ -5486,6 +5614,7 @@
             ${cells}
             <td style="font-size:11.5px; text-align:left; padding:8px 12px; white-space:nowrap;">
               <span class="text-primary font-bold">P:${stats.PAGI || 0}</span> | 
+              ${stats.ONSITE ? `<span style="color:#2dd4bf; font-weight:700;">On:${stats.ONSITE}</span> | ` : ''}
               <span style="color:var(--shift-siang); font-weight:700;">S:${stats.SIANG || 0}</span> | 
               <span style="color:var(--shift-malam); font-weight:700;">M:${stats.MALAM || 0}</span> | 
               <span style="color:var(--text-dim);">Off:${stats.OFF || 0}</span>
@@ -5502,8 +5631,9 @@
     function cycleShiftCell(eng, year, month, day) {
       const schedule = getScheduleForMonth(year, month);
       const current = schedule[eng][day] || 'OFF';
-      const sequence = ['PAGI', 'SIANG', 'MALAM', 'OFF', 'Belajar'];
-      const nextIdx = (sequence.indexOf(current) + 1) % sequence.length;
+      const sequence = ['PAGI SOC', 'BNC+SOC', 'ONSITE', 'SIANG', 'MALAM', 'OFF'];
+      const curIdx = sequence.indexOf(current);
+      const nextIdx = curIdx === -1 ? 0 : (curIdx + 1) % sequence.length;
       schedule[eng][day] = sequence[nextIdx];
 
       saveScheduleForMonth(year, month, schedule);
@@ -5531,8 +5661,9 @@
       localStorage.removeItem(`nexus_schedule_${year}_${String(month).padStart(2, '0')}`);
       localStorage.removeItem(`nexus_schedule_v2_${year}_${String(month).padStart(2, '0')}`);
       localStorage.removeItem(`nexus_schedule_v3_${year}_${String(month).padStart(2, '0')}`);
+      localStorage.removeItem(`nexus_schedule_v4_${year}_${String(month).padStart(2, '0')}`);
       renderShiftSchedule();
-      showToast('Pola rotasi shift di-reset ke standar 3-Hari Kerja + 1-Hari Libur');
+      showToast('Pola rotasi shift di-reset ke jadwal resmi SOC-BNC');
     }
 
     /* Live On-Duty Shift Widgets connected with Presensi & Absensi Portal */
@@ -5548,12 +5679,13 @@
       const todaySchedule = getScheduleForMonth(curYear, curMonth);
 
       // Determine scheduled engineers for today
-      let scheduled = { PAGI: '-', SIANG: '-', MALAM: '-', OFF: [] };
+      let scheduled = { PAGI: [], ONSITE: [], SIANG: [], MALAM: [], OFF: [] };
       for (let eng of ENGINEERS) {
         const s = (todaySchedule[eng] && todaySchedule[eng][todayDay] ? todaySchedule[eng][todayDay] : 'OFF').toUpperCase();
-        if (s === 'PAGI') scheduled.PAGI = eng;
-        else if (s === 'SIANG') scheduled.SIANG = eng;
-        else if (s === 'MALAM') scheduled.MALAM = eng;
+        if (s === 'PAGI' || s === 'PAGI SOC' || s === 'BNC+SOC') scheduled.PAGI.push(eng);
+        else if (s === 'ONSITE') scheduled.ONSITE.push(eng);
+        else if (s === 'SIANG') scheduled.SIANG.push(eng);
+        else if (s === 'MALAM') scheduled.MALAM.push(eng);
         else scheduled.OFF.push(eng);
       }
 
@@ -5566,37 +5698,44 @@
       // Query today's attendance records
       const todayRecords = (attendanceRecords || []).filter(r => r.timestampIso && r.timestampIso.startsWith(todayIsoDate));
 
-      // Shift configurations
+      // Shift configurations (09:00-17:00, 17:00-01:00, 01:00-09:00)
+      const pagiEng = scheduled.PAGI[0] || scheduled.ONSITE[0] || '-';
+      const siangEng = scheduled.SIANG[0] || '-';
+      const malamEng = scheduled.MALAM[0] || '-';
+
       const shiftConfigs = [
         {
           key: 'PAGI',
           shiftNum: 'Shift 1',
           name: 'Pagi',
-          hours: '07:00 - 15:00 WIB',
+          hours: '09:00 - 17:00 WIB',
           icon: '🌅',
-          scheduledEng: scheduled.PAGI,
+          scheduledEng: pagiEng,
+          extraNote: scheduled.ONSITE.length && scheduled.PAGI.length ? `Onsite: ${scheduled.ONSITE.join(', ')}` : '',
           cardClass: 'pagi',
-          isActiveHour: curHour >= 7 && curHour < 15
+          isActiveHour: curHour >= 9 && curHour < 17
         },
         {
           key: 'SIANG',
           shiftNum: 'Shift 2',
           name: 'Siang',
-          hours: '15:00 - 23:00 WIB',
+          hours: '17:00 - 01:00 WIB',
           icon: '☀️',
-          scheduledEng: scheduled.SIANG,
+          scheduledEng: siangEng,
+          extraNote: '',
           cardClass: 'siang',
-          isActiveHour: curHour >= 15 && curHour < 23
+          isActiveHour: curHour >= 17 || curHour < 1
         },
         {
           key: 'MALAM',
           shiftNum: 'Shift 3',
           name: 'Malam',
-          hours: '23:00 - 07:00 WIB',
+          hours: '01:00 - 09:00 WIB',
           icon: '🌙',
-          scheduledEng: scheduled.MALAM,
+          scheduledEng: malamEng,
+          extraNote: '',
           cardClass: 'malam',
-          isActiveHour: curHour >= 23 || curHour < 7
+          isActiveHour: curHour >= 1 && curHour < 9
         }
       ];
 
@@ -5728,25 +5867,27 @@
     function renderEngineerStats(schedule, daysInMonth) {
       const container = document.getElementById('shiftEngineerStats');
       container.innerHTML = ENGINEERS.map(eng => {
-        let p = 0, s = 0, m = 0, off = 0;
+        let p = 0, onsite = 0, s = 0, m = 0, off = 0;
         for (let d = 1; d <= daysInMonth; d++) {
-          const val = schedule[eng][d] || 'OFF';
-          if (val === 'PAGI') p++;
+          const val = (schedule[eng][d] || 'OFF').toUpperCase();
+          if (val === 'PAGI' || val === 'PAGI SOC' || val === 'BNC+SOC') p++;
+          else if (val === 'ONSITE') onsite++;
           else if (val === 'SIANG') s++;
           else if (val === 'MALAM') m++;
           else off++;
         }
 
-        const totalWorked = p + s + m;
+        const totalWorked = p + onsite + s + m;
         return `
-          <div style="background:rgba(0,0,0,0.25); padding:10px 14px; border-radius:var(--radius-md); border:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between;">
+          <div style="background:rgba(0,0,0,0.25); padding:10px 14px; border-radius:var(--radius-md); border:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
             <strong style="color:var(--text-main); font-size:13.5px;">${eng}</strong>
-            <div style="font-size:12px; font-family:var(--font-mono); display:flex; gap:6px; align-items:center;">
+            <div style="font-size:12px; font-family:var(--font-mono); display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
               <span class="badge shift-pagi">P: ${p}</span>
+              ${onsite ? `<span class="badge shift-onsite">On: ${onsite}</span>` : ''}
               <span class="badge shift-siang">S: ${s}</span>
               <span class="badge shift-malam">M: ${m}</span>
               <span class="badge shift-off">OFF: ${off}</span>
-              <span style="color:var(--text-main); font-weight:800; margin-left:8px;">(${totalWorked} hari)</span>
+              <span style="color:var(--text-main); font-weight:800; margin-left:4px;">(${totalWorked} hari)</span>
             </div>
           </div>
         `;
@@ -5774,10 +5915,11 @@
         const row = [idx + 1, eng];
         for (let d = 1; d <= daysInMonth; d++) {
           const val = schedule[eng][d] || 'OFF';
+          const up = val.toUpperCase();
           row.push(val);
-          if (val === 'PAGI') p++;
-          else if (val === 'SIANG') s++;
-          else if (val === 'MALAM') m++;
+          if (up === 'PAGI' || up === 'PAGI SOC' || up === 'BNC+SOC' || up === 'ONSITE') p++;
+          else if (up === 'SIANG') s++;
+          else if (up === 'MALAM') m++;
           else off++;
         }
         row.push(p, s, m, off);
@@ -6026,6 +6168,15 @@
       // Auto set Engineer in Daily Report
       const repEng = document.getElementById('d_engineer');
       if (repEng) repEng.value = eng;
+
+      // Auto-upload Official Proof Card to Google Drive if enabled & configured
+      const autoUp = document.getElementById('attAutoUploadDrive')?.checked;
+      if (autoUp) {
+        const cfg = getDriveConfig();
+        if (cfg.webhookUrl) {
+          uploadRecordToDrive(record.id, true);
+        }
+      }
     }
 
     function renderAttendanceTable() {
@@ -6048,6 +6199,10 @@
         const shiftClass = r.shift.toLowerCase() === 'pagi' ? 'shift-pagi' :
           r.shift.toLowerCase() === 'siang' ? 'shift-siang' : 'shift-malam';
 
+        const driveBadge = r.driveUploaded
+          ? `<span class="badge" style="background:rgba(16,185,129,0.15); color:#34d399; border:1px solid rgba(16,185,129,0.35); font-size:9.5px; margin-left:4px;" title="Tersimpan di Google Drive">☁️ Synced</span>`
+          : '';
+
         return `
           <tr>
             <td>
@@ -6068,10 +6223,12 @@
               <span style="font-size:11.5px; color:var(--text-muted);">${r.location}</span>
             </td>
             <td>
-              <div style="font-size:12px; color:var(--text-main);">${escapeHtml(r.notes)}</div>
+              <div style="font-size:12px; color:var(--text-main);">${escapeHtml(r.notes)}${driveBadge}</div>
               <div class="mono" style="font-size:10px; color:var(--text-dim); margin-top:2px;">Sign: #${r.hash} • ${r.status}</div>
             </td>
-            <td>
+            <td style="text-align:right; white-space:nowrap;">
+              <button class="btn btn-secondary btn-xs" onclick="uploadRecordToDrive('${r.id}')" title="Upload Kartu Bukti Resmi ke Google Drive" style="padding:4px 7px; border-color:rgba(16,185,129,0.45); color:#34d399;">☁️</button>
+              <button class="btn btn-outline btn-xs" onclick="downloadProofCard('${r.id}')" title="Download Kartu Bukti PNG (${buildAttendanceFilename(r)})" style="padding:4px 7px;">🪪</button>
               <button class="btn btn-danger btn-xs" onclick="deleteAttendanceRecord('${r.id}')" title="Hapus log">&times;</button>
             </td>
           </tr>
@@ -6144,29 +6301,244 @@
       document.getElementById('photoModalBackdrop').classList.remove('active');
     }
 
-    function exportAttendanceExcel() {
+    /* Helper: Convert any image/SVG dataURL into clean PNG dataURL for Excel & PDF */
+    function toPngDataUrl(src, maxW = 200, maxH = 150) {
+      return new Promise((resolve) => {
+        if (!src) return resolve(null);
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          try {
+            const ratio = Math.min(maxW / (img.width || maxW), maxH / (img.height || maxH), 1);
+            const w = Math.max(40, Math.round((img.width || maxW) * ratio));
+            const h = Math.max(40, Math.round((img.height || maxH) * ratio));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#0b1122';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/png'));
+          } catch (e) { resolve(null); }
+        };
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    function buildAttendanceFilename(r) {
+      const d = r.timestampIso ? new Date(r.timestampIso) : new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      const init = getEngineerInitial(r.engineer);
+      const sUp = (r.shift || '').toUpperCase();
+      const shiftLabel = sUp.includes('SIANG') ? 'Shift2' : sUp.includes('MALAM') ? 'Shift3' : 'Shift1';
+      const evLabel = r.eventType === 'CLOCK_OUT' ? 'Out' : 'In';
+      return `${dd}${mm}${yyyy}_${init}_${shiftLabel}_${evLabel}.png`;
+    }
+
+    /* Official High-Res Attendance Proof Card PNG Generator (1000x560) */
+    async function generateAttendanceProofCard(r) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1000;
+      canvas.height = 560;
+      const ctx = canvas.getContext('2d');
+
+      // Dark corporate SOC background
+      const grad = ctx.createLinearGradient(0, 0, 1000, 560);
+      grad.addColorStop(0, '#070b14');
+      grad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1000, 560);
+
+      // Subtle grid lines
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < 1000; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 560); ctx.stroke(); }
+      for (let y = 0; y < 560; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1000, y); ctx.stroke(); }
+
+      // Outer border
+      ctx.strokeStyle = 'rgba(0, 242, 254, 0.35)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(16, 16, 968, 528);
+
+      // Header bar
+      ctx.fillStyle = 'rgba(0, 242, 254, 0.1)';
+      ctx.fillRect(18, 18, 964, 68);
+      ctx.fillStyle = '#00f2fe';
+      ctx.font = 'bold 22px system-ui, sans-serif';
+      ctx.fillText('SOC-BNC // OFFICIAL DIGITAL ATTENDANCE PROOF', 42, 58);
+
+      const isClockIn = r.eventType === 'CLOCK_IN';
+      ctx.fillStyle = isClockIn ? '#10b981' : '#ef4444';
+      ctx.fillRect(770, 32, 185, 40);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 17px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(isClockIn ? 'CLOCK-IN (MASUK)' : 'CLOCK-OUT (KELUAR)', 862, 58);
+      ctx.textAlign = 'left';
+
+      // Photo frame on the left
+      ctx.fillStyle = '#060913';
+      ctx.fillRect(42, 112, 360, 360);
+      ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(42, 112, 360, 360);
+
+      const pngSrc = await toPngDataUrl(r.photo, 360, 360);
+      if (pngSrc) {
+        await new Promise((res) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(356 / img.width, 356 / img.height);
+            const dw = img.width * scale;
+            const dh = img.height * scale;
+            ctx.drawImage(img, 42 + (360 - dw) / 2, 112 + (360 - dh) / 2, dw, dh);
+            res();
+          };
+          img.onerror = res;
+          img.src = pngSrc;
+        });
+      }
+
+      // Details on the right
+      const shiftHoursMap = { PAGI: '09:00 - 17:00 WIB', SIANG: '17:00 - 01:00 WIB', MALAM: '01:00 - 09:00 WIB' };
+      const shiftHours = shiftHoursMap[(r.shift || '').toUpperCase()] || '09:00 - 17:00 WIB';
+
+      const rows = [
+        ['ENGINEER', `${r.engineer} (${getEngineerInitial(r.engineer)})`],
+        ['SHIFT TUGAS', `${r.shift} (${shiftHours})`],
+        ['WAKTU & TANGGAL', `${r.dateStr} — ${r.timeStr} WIB`],
+        ['STATUS HADIR', r.status || 'Tepat Waktu'],
+        ['LOKASI KERJA', r.location || 'Onsite SOC Center'],
+        ['CATATAN HANDOVER', (r.notes || '-').slice(0, 70)]
+      ];
+
+      let ry = 132;
+      rows.forEach(([label, val]) => {
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 12px monospace';
+        ctx.fillText(label, 435, ry);
+        ctx.fillStyle = '#f1f5f9';
+        ctx.font = 'bold 20px system-ui, sans-serif';
+        ctx.fillText(String(val), 435, ry + 24);
+        ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+        ctx.beginPath(); ctx.moveTo(435, ry + 36); ctx.lineTo(955, ry + 36); ctx.stroke();
+        ry += 58;
+      });
+
+      // Footer verification bar
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.fillRect(18, 494, 964, 48);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '13px monospace';
+      ctx.fillText(`FILE: ${buildAttendanceFilename(r)}   |   SHA-256 SIGN: #${r.hash || 'VERIFIED'}`, 42, 524);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    async function downloadProofCard(id) {
+      const r = attendanceRecords.find(x => x.id === id);
+      if (!r) return;
+      showToast('Membuat Kartu Bukti Presensi PNG...');
+      const cardDataUrl = await generateAttendanceProofCard(r);
+      const a = document.createElement('a');
+      a.href = cardDataUrl;
+      a.download = buildAttendanceFilename(r);
+      a.click();
+      showToast(`Kartu bukti ${buildAttendanceFilename(r)} berhasil didownload`);
+    }
+
+    async function exportAttendanceExcel() {
       if (attendanceRecords.length === 0) {
         alert('Belum ada data presensi untuk di-export.');
         return;
       }
-      const data = [
-        ['No', 'Tanggal', 'Waktu (WIB)', 'Nama Engineer', 'Shift', 'Tipe Event', 'Status', 'Lokasi', 'Catatan Handover', 'Security Hash']
-      ];
-      attendanceRecords.forEach((r, idx) => {
-        data.push([
-          idx + 1,
-          r.dateStr,
-          r.timeStr,
-          r.engineer,
-          r.shift,
-          r.eventType,
-          r.status,
-          r.location,
-          r.notes,
-          r.hash
-        ]);
-      });
+      showToast('Menyiapkan Rekap Excel (.xlsx) dengan bukti foto...');
+      try {
+        if (window.ExcelJS) {
+          const wb = new window.ExcelJS.Workbook();
+          wb.creator = 'BeX SOC-BNC Workbench';
+          const ws = wb.addWorksheet('Rekap_Presensi_SOC');
 
+          ws.columns = [
+            { header: 'No', key: 'no', width: 5 },
+            { header: 'Bukti Foto', key: 'photo', width: 15 },
+            { header: 'Tanggal', key: 'date', width: 15 },
+            { header: 'Waktu (WIB)', key: 'time', width: 13 },
+            { header: 'Nama Engineer', key: 'engineer', width: 16 },
+            { header: 'Shift', key: 'shift', width: 12 },
+            { header: 'Tipe Event', key: 'event', width: 13 },
+            { header: 'Status', key: 'status', width: 14 },
+            { header: 'Lokasi', key: 'location', width: 20 },
+            { header: 'Catatan Handover', key: 'notes', width: 38 },
+            { header: 'Security Hash', key: 'hash', width: 18 }
+          ];
+
+          // Style header row
+          const headerRow = ws.getRow(1);
+          headerRow.height = 26;
+          headerRow.eachCell((cell) => {
+            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
+            cell.font = { bold: true, color: { argb: 'FF00F2FE' }, size: 11 };
+            cell.alignment = { vertical: 'middle', horizontal: 'center' };
+            cell.border = { top: { style: 'thin' }, bottom: { style: 'thin' }, left: { style: 'thin' }, right: { style: 'thin' } };
+          });
+
+          for (let idx = 0; idx < attendanceRecords.length; idx++) {
+            const r = attendanceRecords[idx];
+            const row = ws.addRow({
+              no: idx + 1,
+              photo: '',
+              date: r.dateStr,
+              time: r.timeStr,
+              engineer: r.engineer,
+              shift: r.shift,
+              event: r.eventType,
+              status: r.status,
+              location: r.location,
+              notes: r.notes,
+              hash: r.hash
+            });
+            row.height = 56;
+            row.eachCell((cell) => {
+              cell.alignment = { vertical: 'middle', wrapText: true };
+              cell.border = { top: { style: 'thin', color: { argb: 'FFE2E8F0' } }, bottom: { style: 'thin', color: { argb: 'FFE2E8F0' } }, left: { style: 'thin', color: { argb: 'FFE2E8F0' } }, right: { style: 'thin', color: { argb: 'FFE2E8F0' } } };
+            });
+
+            const pngUrl = await toPngDataUrl(r.photo, 160, 120);
+            if (pngUrl) {
+              const base64 = pngUrl.split(',')[1];
+              const imgId = wb.addImage({ base64, extension: 'png' });
+              ws.addImage(imgId, {
+                tl: { col: 1.12, row: idx + 1.08 },
+                ext: { width: 72, height: 54 }
+              });
+            }
+          }
+
+          const buffer = await wb.xlsx.writeBuffer();
+          const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `Rekap_Presensi_SOC_${Date.now()}.xlsx`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Rekap presensi Excel (.xlsx) dengan foto berhasil didownload!');
+          return;
+        }
+      } catch (err) {
+        console.warn('ExcelJS fallback to SheetJS:', err);
+      }
+
+      // Fallback SheetJS if offline
+      const data = [['No', 'Tanggal', 'Waktu (WIB)', 'Nama Engineer', 'Shift', 'Tipe Event', 'Status', 'Lokasi', 'Catatan Handover', 'Security Hash']];
+      attendanceRecords.forEach((r, idx) => {
+        data.push([idx + 1, r.dateStr, r.timeStr, r.engineer, r.shift, r.eventType, r.status, r.location, r.notes, r.hash]);
+      });
       const ws = XLSX.utils.aoa_to_sheet(data);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, 'Rekap_Presensi_SOC');
@@ -6174,62 +6546,272 @@
       showToast('Rekap presensi Excel berhasil didownload');
     }
 
+    async function buildAttendancePdfDoc() {
+      const jsPDFClass = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+      if (!jsPDFClass) throw new Error('Library jsPDF belum terload.');
+      const pdf = new jsPDFClass({ unit: 'pt', format: 'a4' });
+
+      pdf.setFillColor(11, 15, 25);
+      pdf.rect(0, 0, 595, 78, 'F');
+      pdf.setFontSize(15);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setTextColor(0, 242, 254);
+      pdf.text('REKAPITULASI PRESENSI & BUKTI FOTO TIM SOC-BNC', 36, 36);
+
+      pdf.setFontSize(9.5);
+      pdf.setFont('helvetica', 'normal');
+      pdf.setTextColor(203, 213, 225);
+      pdf.text(`Waktu Cetak: ${new Date().toLocaleString('id-ID')} WIB   |   Total Catatan: ${attendanceRecords.length}`, 36, 56);
+
+      const drawTableHeader = (startY) => {
+        pdf.setFontSize(8.5);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFillColor(226, 232, 240);
+        pdf.rect(36, startY - 14, 523, 20, 'F');
+        pdf.setTextColor(15, 23, 42);
+        pdf.text('Foto', 44, startY);
+        pdf.text('Waktu & Tgl', 102, startY);
+        pdf.text('Engineer', 190, startY);
+        pdf.text('Shift', 255, startY);
+        pdf.text('Event', 308, startY);
+        pdf.text('Lokasi', 368, startY);
+        pdf.text('Catatan Handover', 442, startY);
+      };
+
+      let y = 104;
+      drawTableHeader(y);
+      y += 14;
+
+      const recordsToPrint = attendanceRecords.slice(0, 40);
+      for (let idx = 0; idx < recordsToPrint.length; idx++) {
+        const r = recordsToPrint[idx];
+        if (y > 760) {
+          pdf.addPage();
+          y = 48;
+          drawTableHeader(y);
+          y += 14;
+        }
+
+        const rowH = 44;
+        if (idx % 2 === 1) {
+          pdf.setFillColor(248, 250, 252);
+          pdf.rect(36, y, 523, rowH, 'F');
+        }
+        pdf.setDrawColor(226, 232, 240);
+        pdf.rect(36, y, 523, rowH);
+
+        // Embed Photo Thumbnail
+        const pngUrl = await toPngDataUrl(r.photo, 120, 90);
+        if (pngUrl) {
+          try {
+            pdf.addImage(pngUrl, 'PNG', 40, y + 4, 48, 36);
+          } catch (imgErr) { /* ignore */ }
+        }
+
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(8.5);
+        pdf.setTextColor(15, 23, 42);
+        pdf.text(`${r.timeStr} WIB`, 102, y + 16);
+        pdf.setFont('helvetica', 'normal');
+        pdf.setFontSize(7.5);
+        pdf.setTextColor(100, 116, 139);
+        pdf.text(r.dateStr || '', 102, y + 29);
+
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(8.5);
+        pdf.setTextColor(15, 23, 42);
+        pdf.text(r.engineer || '-', 190, y + 22);
+
+        pdf.setFont('helvetica', 'normal');
+        pdf.text(r.shift || '-', 255, y + 22);
+        pdf.text(r.eventType === 'CLOCK_IN' ? 'Clock-In' : 'Clock-Out', 308, y + 22);
+        pdf.text((r.location || '-').slice(0, 14), 368, y + 22);
+
+        const notesLines = pdf.splitTextToSize((r.notes || '-') + ` [#${r.hash || ''}]`, 112).slice(0, 3);
+        pdf.setFontSize(7.5);
+        pdf.text(notesLines, 442, y + 14);
+
+        y += rowH;
+      }
+
+      return pdf;
+    }
+
     async function exportAttendancePdf() {
       if (attendanceRecords.length === 0) {
         alert('Belum ada data presensi untuk di-export.');
         return;
       }
-      showToast('Menyiapkan PDF Rekap Presensi...');
+      showToast('Menyiapkan PDF Rekap Presensi + Bukti Foto...');
       try {
-        const jsPDFClass = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
-        if (!jsPDFClass) throw new Error('Library jsPDF belum terload.');
-        const pdf = new jsPDFClass({ unit: 'pt', format: 'a4' });
-
-        pdf.setFontSize(16);
-        pdf.setTextColor(15, 23, 42);
-        pdf.text('REKAPITULASI PRESENSI & KEHADIRAN TIM SOC', 40, 50);
-
-        pdf.setFontSize(10);
-        pdf.setTextColor(100, 116, 139);
-        pdf.text(`Waktu Cetak: ${new Date().toLocaleString('id-ID')} | Total Catatan: ${attendanceRecords.length}`, 40, 68);
-
-        let y = 100;
-        pdf.setFontSize(10);
-        pdf.setFont('helvetica', 'bold');
-        pdf.setFillColor(241, 245, 249);
-        pdf.rect(40, y - 14, 515, 20, 'F');
-        pdf.setTextColor(30, 41, 59);
-        pdf.text('Waktu', 45, y);
-        pdf.text('Engineer', 140, y);
-        pdf.text('Shift', 210, y);
-        pdf.text('Event', 265, y);
-        pdf.text('Lokasi', 345, y);
-        pdf.text('Catatan Handover', 430, y);
-
-        y += 20;
-        pdf.setFont('helvetica', 'normal');
-        pdf.setFontSize(9);
-
-        attendanceRecords.slice(0, 30).forEach((r, idx) => {
-          if (y > 780) {
-            pdf.addPage();
-            y = 50;
-          }
-          pdf.setTextColor(30, 41, 59);
-          pdf.text(`${r.dateStr} ${r.timeStr}`, 45, y);
-          pdf.text(r.engineer, 140, y);
-          pdf.text(r.shift, 210, y);
-          pdf.text(r.eventType === 'CLOCK_IN' ? 'Clock-In' : 'Clock-Out', 265, y);
-          pdf.text(r.location, 345, y);
-          pdf.text((r.notes || '').slice(0, 24), 430, y);
-          y += 18;
-        });
-
+        const pdf = await buildAttendancePdfDoc();
         pdf.save(`Rekap_Presensi_SOC_${Date.now()}.pdf`);
-        showToast('PDF Rekap Presensi berhasil didownload!');
+        showToast('PDF Rekap Presensi + Bukti Foto berhasil didownload!');
       } catch (e) {
         console.error(e);
         alert('Gagal export PDF presensi: ' + e.message);
+      }
+    }
+
+    /* ==========================================================================
+       GOOGLE DRIVE DIRECT SYNC (APPS SCRIPT BRIDGE)
+       ========================================================================== */
+    const DEFAULT_DRIVE_FOLDER_ID = '1XnsK2Iu17lm5lLpfzKag1hhHDAZ_OxmQ';
+
+    function getDriveConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('nexus_drive_sync_cfg') || '{}');
+        return {
+          folderId: saved.folderId || DEFAULT_DRIVE_FOLDER_ID,
+          subfolderMode: saved.subfolderMode || 'monthly',
+          webhookUrl: saved.webhookUrl || ''
+        };
+      } catch (e) {
+        return { folderId: DEFAULT_DRIVE_FOLDER_ID, subfolderMode: 'monthly', webhookUrl: '' };
+      }
+    }
+
+    function openDriveConfigModal() {
+      const cfg = getDriveConfig();
+      document.getElementById('cfgDriveFolderId').value = cfg.folderId;
+      document.getElementById('cfgDriveSubfolderMode').value = cfg.subfolderMode;
+      document.getElementById('cfgDriveWebhookUrl').value = cfg.webhookUrl;
+      document.getElementById('driveConfigModalBackdrop').classList.add('active');
+    }
+
+    function closeDriveConfigModal() {
+      document.getElementById('driveConfigModalBackdrop').classList.remove('active');
+    }
+
+    function saveDriveConfig() {
+      const cfg = {
+        folderId: document.getElementById('cfgDriveFolderId').value.trim() || DEFAULT_DRIVE_FOLDER_ID,
+        subfolderMode: document.getElementById('cfgDriveSubfolderMode').value,
+        webhookUrl: document.getElementById('cfgDriveWebhookUrl').value.trim()
+      };
+      localStorage.setItem('nexus_drive_sync_cfg', JSON.stringify(cfg));
+      closeDriveConfigModal();
+      showToast('☁️ Pengaturan Google Drive berhasil disimpan!');
+    }
+
+    function copyAppsScriptBridge() {
+      const code = `function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var rootFolder = DriveApp.getFolderById(data.folderId || '${DEFAULT_DRIVE_FOLDER_ID}');
+    var targetFolder = rootFolder;
+
+    if (data.subfolderPath && data.subfolderPath.length) {
+      for (var i = 0; i < data.subfolderPath.length; i++) {
+        var name = data.subfolderPath[i];
+        var existing = targetFolder.getFoldersByName(name);
+        targetFolder = existing.hasNext() ? existing.next() : targetFolder.createFolder(name);
+      }
+    }
+
+    var bytes = Utilities.base64Decode(data.base64);
+    var blob = Utilities.newBlob(bytes, data.mimeType || 'image/png', data.fileName);
+    var file = targetFolder.createFile(blob);
+
+    return ContentService.createTextOutput(JSON.stringify({
+      ok: true,
+      fileId: file.getId(),
+      url: file.getUrl(),
+      name: file.getName()
+    })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+      navigator.clipboard.writeText(code).then(() => {
+        showToast('📋 Kode Apps Script berhasil disalin ke clipboard!');
+      }).catch(() => {
+        prompt('Salin kode Apps Script berikut:', code);
+      });
+    }
+
+    function getDriveSubfolderPath(cfg, dateObj) {
+      if (cfg.subfolderMode === 'root') return [];
+      if (cfg.subfolderMode === 'ss_root') return ['SS Absensi In-Out'];
+      const monthsId = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const mLabel = `${monthsId[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+      return ['SS Absensi In-Out', mLabel];
+    }
+
+    async function uploadFileToDriveBridge(fileName, mimeType, base64Data, dateObj = new Date()) {
+      const cfg = getDriveConfig();
+      if (!cfg.webhookUrl) {
+        openDriveConfigModal();
+        showToast('⚙️ Masukkan Apps Script Web App URL dulu untuk upload otomatis ke Drive');
+        return false;
+      }
+
+      const payload = {
+        folderId: cfg.folderId,
+        subfolderPath: getDriveSubfolderPath(cfg, dateObj),
+        fileName: fileName,
+        mimeType: mimeType,
+        base64: base64Data
+      };
+
+      const res = await fetch(cfg.webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'Upload gagal');
+      return json;
+    }
+
+    async function uploadRecordToDrive(id, silent = false) {
+      const r = attendanceRecords.find(x => x.id === id);
+      if (!r) return;
+      const cfg = getDriveConfig();
+      if (!cfg.webhookUrl) {
+        if (!silent) openDriveConfigModal();
+        return;
+      }
+      if (!silent) showToast(`☁️ Mengunggah Kartu Bukti ${r.engineer} ke Google Drive...`);
+      try {
+        const cardDataUrl = await generateAttendanceProofCard(r);
+        const base64 = cardDataUrl.split(',')[1];
+        const fileName = buildAttendanceFilename(r);
+        const dObj = r.timestampIso ? new Date(r.timestampIso) : new Date();
+        await uploadFileToDriveBridge(fileName, 'image/png', base64, dObj);
+        r.driveUploaded = true;
+        localStorage.setItem('nexus_attendance_records', JSON.stringify(attendanceRecords));
+        renderAttendanceTable();
+        showToast(`✅ Berhasil upload ke Drive: ${fileName}`);
+      } catch (err) {
+        console.error(err);
+        showToast(`❌ Gagal upload ke Drive: ${err.message}`);
+      }
+    }
+
+    async function uploadAttendancePdfToDrive() {
+      if (attendanceRecords.length === 0) {
+        alert('Belum ada data presensi untuk di-upload.');
+        return;
+      }
+      const cfg = getDriveConfig();
+      if (!cfg.webhookUrl) {
+        openDriveConfigModal();
+        return;
+      }
+      showToast('☁️ Membuat & Mengunggah Rekap PDF ke Google Drive...');
+      try {
+        const pdf = await buildAttendancePdfDoc();
+        const dataUri = pdf.output('datauristring');
+        const base64 = dataUri.split(',')[1];
+        const now = new Date();
+        const fileName = `Rekap_Presensi_SOC_${now.toISOString().slice(0, 10)}.pdf`;
+        await uploadFileToDriveBridge(fileName, 'application/pdf', base64, now);
+        showToast(`✅ Rekap PDF berhasil diupload ke Drive: ${fileName}`);
+      } catch (err) {
+        console.error(err);
+        showToast(`❌ Gagal upload Rekap PDF: ${err.message}`);
       }
     }
 
@@ -6507,9 +7089,9 @@
 
     /* Shift & Report Automation Helpers */
     const SHIFT_HOURS = {
-      'Shift 1': '07:00 - 15:00',
-      'Shift 2': '15:00 - 23:00',
-      'Shift 3': '23:00 - 07:00'
+      'Shift 1': '09:00 - 17:00',
+      'Shift 2': '17:00 - 01:00',
+      'Shift 3': '01:00 - 09:00'
     };
 
     const ENGINEER_INITIALS = {
@@ -6523,7 +7105,8 @@
       'rama': 'RP',
       'rama pratama': 'RP',
       'akmal': 'MA',
-      'muhammad akmal': 'MA'
+      'muhammad akmal': 'MA',
+      'raddhyan': 'RD'
     };
 
     function getEngineerInitial(name) {
@@ -6583,19 +7166,19 @@
         timeInput.value = timeStr;
       }
 
-      // Auto-detect current Shift based on actual clock hour
+      // Auto-detect current Shift based on actual clock hour (09-17, 17-01, 01-09)
       const hour = now.getHours();
       let currentShift = 'Shift 2';
-      let currentShiftTime = '15:00 - 23:00';
-      if (hour >= 7 && hour < 15) {
+      let currentShiftTime = '17:00 - 01:00';
+      if (hour >= 9 && hour < 17) {
         currentShift = 'Shift 1';
-        currentShiftTime = '07:00 - 15:00';
-      } else if (hour >= 15 && hour < 23) {
+        currentShiftTime = '09:00 - 17:00';
+      } else if (hour >= 17 || hour < 1) {
         currentShift = 'Shift 2';
-        currentShiftTime = '15:00 - 23:00';
+        currentShiftTime = '17:00 - 01:00';
       } else {
         currentShift = 'Shift 3';
-        currentShiftTime = '23:00 - 07:00';
+        currentShiftTime = '01:00 - 09:00';
       }
 
       if (shiftSelect && (!shiftSelect.value || force)) {
@@ -6614,10 +7197,11 @@
         const curYear = now.getFullYear();
         const curMonth = now.getMonth() + 1;
         const curDay = now.getDate();
-        const sched = (curYear === 2026 && curMonth === 8) ? HISTORICAL_AUGUST_2026 : generateStandardRotation(curYear, curMonth);
+        const sched = getScheduleForMonth(curYear, curMonth);
         const shiftTag = currentShift === 'Shift 1' ? 'PAGI' : currentShift === 'Shift 2' ? 'SIANG' : 'MALAM';
         for (let eng of ENGINEERS) {
-          if (sched[eng] && sched[eng][curDay] === shiftTag) {
+          const val = (sched[eng] && sched[eng][curDay] ? sched[eng][curDay] : '').toUpperCase();
+          if (val === shiftTag || (shiftTag === 'PAGI' && (val === 'PAGI SOC' || val === 'BNC+SOC'))) {
             scheduledEng = eng;
             break;
           }
@@ -6691,10 +7275,11 @@
         const curYear = now.getFullYear();
         const curMonth = now.getMonth() + 1;
         const curDay = now.getDate();
-        const sched = (curYear === 2026 && curMonth === 8) ? HISTORICAL_AUGUST_2026 : generateStandardRotation(curYear, curMonth);
+        const sched = getScheduleForMonth(curYear, curMonth);
         const shiftTag = shift === 'Shift 1' ? 'PAGI' : shift === 'Shift 2' ? 'SIANG' : 'MALAM';
         for (let eng of ENGINEERS) {
-          if (sched[eng] && sched[eng][curDay] === shiftTag) {
+          const val = (sched[eng] && sched[eng][curDay] ? sched[eng][curDay] : '').toUpperCase();
+          if (val === shiftTag || (shiftTag === 'PAGI' && (val === 'PAGI SOC' || val === 'BNC+SOC'))) {
             document.getElementById('d_engineer').value = eng;
             document.getElementById('d_preparedby').value = eng;
             break;
@@ -6868,7 +7453,7 @@
         date,
         time,
         shift,
-        shifttime: g('d_shifttime') || '15:00 - 23:00',
+        shifttime: g('d_shifttime') || '17:00 - 01:00',
         engineer: g('d_engineer') || 'Bilal',
         location: g('d_location') || 'Onsite',
         status: g('d_status') || 'Medium',
