@@ -5012,9 +5012,9 @@
         <div>
           <label class="cyber-label">Struktur Subfolder Otomatis</label>
           <select class="cyber-select" id="cfgDriveSubfolderMode">
-            <option value="monthly" selected>SS Absensi In-Out / [Bulan Tahun] (Rekomendasi)</option>
+            <option value="monthly">SS Absensi In-Out / [Bulan Tahun]</option>
             <option value="ss_root">SS Absensi In-Out (Langsung)</option>
-            <option value="root">Langsung di Folder ID Target</option>
+            <option value="root" selected>Langsung di Folder ID Target (Default)</option>
           </select>
         </div>
         <div>
@@ -6646,6 +6646,8 @@
     const DEFAULT_DRIVE_FOLDER_ID = '1b1viHldbdZn8ut7N-cj2XOO8rlOWlnDl';
     // >>> TEMPEL URL Web App Apps Script (berakhiran /exec) DI SINI agar SEMUA perangkat otomatis terhubung
     // ke database bersama tanpa perlu setting satu per satu. Contoh: 'https://script.google.com/macros/s/XXXX/exec'
+    // Struktur subfolder berlaku untuk semua perangkat: 'root' = langsung di Folder ID target, 'ss_root' = SS Absensi In-Out, 'monthly' = SS Absensi In-Out / [Bulan Tahun]
+    const SHARED_SUBFOLDER_MODE = 'root';
     const SHARED_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxDBFt5_az2y3u_rhLGBtw6pkjPyI8i2cfrMOfQ_SGul4KVpcYBQR_h5ITZjlp3xj5DMQ/exec';
 
     function getDriveConfig() {
@@ -6656,7 +6658,7 @@
       if (!folderId || /^AKfycb/.test(folderId)) folderId = DEFAULT_DRIVE_FOLDER_ID;
       return {
         folderId: folderId,
-        subfolderMode: saved.subfolderMode || 'monthly',
+        subfolderMode: SHARED_SUBFOLDER_MODE || saved.subfolderMode || 'root',
         webhookUrl: String(SHARED_WEBHOOK_URL || saved.webhookUrl || '').trim()
       };
     }
