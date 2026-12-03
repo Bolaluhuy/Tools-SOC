@@ -6434,7 +6434,7 @@
       ctx.fillRect(18, 18, 964, 68);
       ctx.fillStyle = '#00f2fe';
       ctx.font = 'bold 22px system-ui, sans-serif';
-      ctx.fillText('SOC-BNC // OFFICIAL DIGITAL ATTENDANCE PROOF', 42, 58);
+      ctx.fillText('SOC // OFFICIAL DIGITAL ATTENDANCE PROOF', 42, 58);
 
       const isClockIn = r.eventType === 'CLOCK_IN';
       ctx.fillStyle = isClockIn ? '#10b981' : '#ef4444';
@@ -6525,7 +6525,7 @@
       try {
         if (window.ExcelJS) {
           const wb = new window.ExcelJS.Workbook();
-          wb.creator = 'BeX SOC-BNC Workbench';
+          wb.creator = 'BeX SOC Workbench';
           const ws = wb.addWorksheet('Rekap_Presensi_SOC');
 
           ws.columns = [
@@ -6621,7 +6621,7 @@
       pdf.setFontSize(15);
       pdf.setFont('helvetica', 'bold');
       pdf.setTextColor(0, 242, 254);
-      pdf.text('REKAPITULASI PRESENSI & BUKTI FOTO TIM SOC-BNC', 36, 36);
+      pdf.text('REKAPITULASI PRESENSI & BUKTI FOTO TIM SOC', 36, 36);
 
       pdf.setFontSize(9.5);
       pdf.setFont('helvetica', 'normal');
