@@ -2,6 +2,7 @@
 <html lang="id">
 
 <head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BeX // SOC Analyst Cyber Workbench &amp; Operations Suite v2.6</title>
@@ -6647,6 +6648,8 @@
     // >>> TEMPEL URL Web App Apps Script (berakhiran /exec) DI SINI agar SEMUA perangkat otomatis terhubung
     // ke database bersama tanpa perlu setting satu per satu. Contoh: 'https://script.google.com/macros/s/XXXX/exec'
     // Struktur subfolder berlaku untuk semua perangkat: 'root' = langsung di Folder ID target, 'ss_root' = SS Absensi In-Out, 'monthly' = SS Absensi In-Out / [Bulan Tahun]
+    // Kode rahasia: HARUS sama dengan API_TOKEN di Apps Script (ikut tersalin otomatis lewat tombol Copy Kode Apps Script)
+    const SHARED_API_TOKEN = 'a437048697cf512eee1e6319e9a7c3a4fbd82dac';
     const SHARED_SUBFOLDER_MODE = 'root';
     const SHARED_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxDBFt5_az2y3u_rhLGBtw6pkjPyI8i2cfrMOfQ_SGul4KVpcYBQR_h5ITZjlp3xj5DMQ/exec';
 
@@ -6690,6 +6693,7 @@
       const code = `var SHEET_NAME = 'Absensi';
 var HEADERS = ['id','engineer','shift','eventType','status','location','notes','timeStr','dateStr','timestampIso','hash','photo','driveUploaded','driveUrl'];
 var DEFAULT_FOLDER_ID = '${DEFAULT_DRIVE_FOLDER_ID}';
+var API_TOKEN = '${SHARED_API_TOKEN}';
 
 function out_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
@@ -6735,6 +6739,7 @@ function findRow_(sh, id) {
 function doGet(e) {
   try {
     var p = (e && e.parameter) || {};
+    if (p.token !== API_TOKEN) return out_({ ok: false, error: 'Unauthorized' });
     var action = p.action || 'list';
     if (action === 'list') {
       var sh = getSheet_();
@@ -6764,6 +6769,7 @@ function doPost(e) {
   try {
     lock.waitLock(30000);
     var data = JSON.parse(e.postData.contents);
+    if (data.token !== API_TOKEN) return out_({ ok: false, error: 'Unauthorized' });
     var action = data.action || 'upload';
 
     if (action === 'addRecord') {
@@ -6852,6 +6858,7 @@ function doPost(e) {
 
       const payload = {
         action: 'upload',
+        token: SHARED_API_TOKEN,
         recordId: recordId,
         folderId: cfg.folderId,
         subfolderPath: getDriveSubfolderPath(cfg, dateObj),
@@ -6975,7 +6982,7 @@ function doPost(e) {
       const res = await fetch(cfg.webhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(Object.assign({ folderId: cfg.folderId }, payload))
+        body: JSON.stringify(Object.assign({ folderId: cfg.folderId, token: SHARED_API_TOKEN }, payload))
       });
       return await res.json();
     }
@@ -7026,7 +7033,7 @@ function doPost(e) {
       attSyncBusy = true;
       try {
         const sep = cfg.webhookUrl.includes('?') ? '&' : '?';
-        const res = await fetch(cfg.webhookUrl + sep + 'action=list&limit=300&_=' + Date.now());
+        const res = await fetch(cfg.webhookUrl + sep + 'action=list&limit=300&token=' + encodeURIComponent(SHARED_API_TOKEN) + '&_=' + Date.now());
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || 'Gagal memuat');
 
