@@ -3688,6 +3688,8 @@
                 Buka Kamera</button>
               <button class="btn btn-primary btn-xs" style="flex:1; min-width:110px; display:none;" id="btnCapturePhoto"
                 onclick="captureWebcamSnapshot()">📸 Jepret Foto</button>
+              <button class="btn btn-outline btn-xs" id="btnSwitchCamera" style="display:none;" onclick="switchWebcamFacing()"
+                title="Ganti antara kamera depan dan belakang">🔄 Kamera Depan</button>
               <button class="btn btn-outline btn-xs" id="btnFlipCamera" onclick="toggleWebcamFlip()"
                 title="Balik kamera kiri-kanan (cermin)">↔️ Balik</button>
               <button class="btn btn-outline btn-xs" onclick="document.getElementById('uploadAttendancePhoto').click()"
@@ -5932,11 +5934,56 @@
       try { return localStorage.getItem('nexus_cam_flip') !== '0'; } catch (e) { return true; }
     })();
 
+    // Kamera aktif: 'user' = depan (selfie), 'environment' = belakang
+    let webcamFacing = (function () {
+      try { return localStorage.getItem('nexus_cam_facing') === 'environment' ? 'environment' : 'user'; } catch (e) { return 'user'; }
+    })();
+
+    // Balik kiri-kanan hanya berlaku untuk kamera depan
+    function effectiveWebcamFlip() { return webcamFlip && webcamFacing === 'user'; }
+
     function applyWebcamFlip() {
       const video = document.getElementById('webcamVideo');
-      if (video) video.classList.toggle('flip-h', webcamFlip);
+      if (video) video.classList.toggle('flip-h', effectiveWebcamFlip());
       const btn = document.getElementById('btnFlipCamera');
-      if (btn) btn.textContent = webcamFlip ? '↔️ Balik: ON' : '↔️ Balik: OFF';
+      if (btn) {
+        btn.textContent = webcamFlip ? '↔️ Balik: ON' : '↔️ Balik: OFF';
+        btn.style.display = webcamFacing === 'user' ? '' : 'none';
+      }
+      const sw = document.getElementById('btnSwitchCamera');
+      if (sw) sw.textContent = webcamFacing === 'user' ? '🔄 Kamera Belakang' : '🔄 Kamera Depan';
+    }
+
+    function openWebcamStream() {
+      return navigator.mediaDevices.getUserMedia({
+        video: {
+          width: { ideal: 640 }, height: { ideal: 480 },
+          facingMode: webcamFacing === 'environment' ? { ideal: 'environment' } : 'user'
+        },
+        audio: false
+      });
+    }
+
+    async function switchWebcamFacing() {
+      const video = document.getElementById('webcamVideo');
+      const prev = webcamFacing;
+      webcamFacing = prev === 'user' ? 'environment' : 'user';
+      try {
+        if (webcamStream) {
+          webcamStream.getTracks().forEach(t => t.stop());
+          webcamStream = await openWebcamStream();
+          video.srcObject = webcamStream;
+        }
+        try { localStorage.setItem('nexus_cam_facing', webcamFacing); } catch (e) {}
+        applyWebcamFlip();
+        showToast(webcamFacing === 'user' ? '🤳 Kamera depan aktif' : '📷 Kamera belakang aktif');
+      } catch (err) {
+        console.warn('Gagal ganti kamera:', err);
+        webcamFacing = prev;
+        try { webcamStream = await openWebcamStream(); video.srcObject = webcamStream; } catch (e2) {}
+        applyWebcamFlip();
+        showToast('❌ Tidak bisa mengganti kamera: ' + err.message);
+      }
     }
 
     function toggleWebcamFlip() {
@@ -5964,10 +6011,7 @@
           throw new Error('Akses kamera langsung dibatasi oleh browser. Gunakan tombol "📁 Upload" untuk memilih foto selfie.');
         }
 
-        webcamStream = await navigator.mediaDevices.getUserMedia({
-          video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' },
-          audio: false
-        });
+        webcamStream = await openWebcamStream();
 
         video.srcObject = webcamStream;
         applyWebcamFlip();
@@ -5978,6 +6022,8 @@
         btnStart.textContent = '⏹️ Matikan Kamera';
         btnStart.classList.replace('btn-secondary', 'btn-danger');
         btnCapture.style.display = 'inline-flex';
+        const btnSwitch = document.getElementById('btnSwitchCamera');
+        if (btnSwitch) btnSwitch.style.display = 'inline-flex';
         showToast('Kamera webcam aktif');
         playBeep(900, 'sine', 0.05);
       } catch (err) {
@@ -6001,6 +6047,8 @@
         btnStart.classList.replace('btn-danger', 'btn-secondary');
       }
       if (btnCapture) btnCapture.style.display = 'none';
+      const btnSwitchOff = document.getElementById('btnSwitchCamera');
+      if (btnSwitchOff) btnSwitchOff.style.display = 'none';
       if (reticle) reticle.style.display = 'none';
     }
 
@@ -6020,7 +6068,7 @@
 
       // Gambar frame webcam (dibalik kiri-kanan bila opsi ↔️ aktif; teks stamp di bawah tidak ikut terbalik)
       ctx.save();
-      if (webcamFlip) { ctx.translate(w, 0); ctx.scale(-1, 1); }
+      if (effectiveWebcamFlip()) { ctx.translate(w, 0); ctx.scale(-1, 1); }
       ctx.drawImage(video, 0, 0, w, h);
       ctx.restore();
 
