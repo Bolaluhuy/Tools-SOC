@@ -1961,6 +1961,13 @@
       border-color: var(--primary);
     }
 
+    .shift-pill-cell.edited { outline: 2px dashed #fbbf24; outline-offset: 1px; }
+    .confirm-row { padding: 7px 0; border-bottom: 1px solid var(--border-subtle); }
+    .confirm-row .k { font-size: 10.5px; letter-spacing: .6px; text-transform: uppercase; color: var(--text-dim); }
+    .confirm-row .v { font-size: 15px; font-weight: 700; color: var(--text-main); }
+    .confirm-warn { font-size: 12px; line-height: 1.45; padding: 8px 10px; border-radius: 8px; margin-top: 8px; }
+    .confirm-warn.bad { background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.45); color: #fca5a5; }
+    .confirm-warn.amber { background: rgba(251,191,36,.10); border: 1px solid rgba(251,191,36,.4); color: #fcd34d; }
     .photo-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -3112,23 +3119,6 @@
         </div>
       </div>
 
-      <!-- Quick Preset Demo Dropdown -->
-      <div class="dropdown" id="presetDropdown">
-        <button class="hud-btn" id="presetBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-          </svg>
-          <span>Demos</span>
-        </button>
-        <div class="dropdown-menu">
-          <div class="dropdown-item" onclick="loadDemoPreset('shift')">📅 Jadwal Shift September 2026</div>
-          <div class="dropdown-item" onclick="loadDemoPreset('phishing')">📧 Phishing Email Header</div>
-          <div class="dropdown-item" onclick="loadDemoPreset('powershell')">⚡ Encoded PowerShell Payload</div>
-          <div class="dropdown-item" onclick="loadDemoPreset('iocDump')">🛡️ Ransomware IOC Raw Dump</div>
-          <div class="dropdown-item" onclick="loadDemoPreset('jwt')">🔑 Suspicious Auth JWT</div>
-        </div>
-      </div>
-
       <!-- Sound FX Toggle -->
       <button class="hud-btn icon-only" id="audioToggleBtn" title="Toggle Audio FX">
         <svg id="audioIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -3234,157 +3224,6 @@
           </ul>
         </div>
 
-        <!-- Group: IOC & Triage -->
-        <div class="nav-group">
-          <div class="nav-group-title">Triage &amp; Threat Intel</div>
-          <ul class="nav-list">
-            <li class="nav-item" data-tab="ioc-extractor">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-              <span class="nav-text">IOC Multi-Extractor</span>
-            </li>
-            <li class="nav-item" data-tab="defanger">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.5h-2v-2h2zm0-4.5h-2V7h2z" />
-              </svg>
-              <span class="nav-text">Defang / Refang</span>
-            </li>
-            <li class="nav-item" data-tab="osint-pivot">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="2" y1="12" x2="22" y2="12" />
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-              </svg>
-              <span class="nav-text">OSINT Pivot Matrix</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Group: Decoders & Crypto -->
-        <div class="nav-group">
-          <div class="nav-group-title">Decoders &amp; Obfuscation</div>
-          <ul class="nav-list">
-            <li class="nav-item" data-tab="cyber-decoder">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <polyline points="4 17 10 11 4 5" />
-                <line x1="12" y1="19" x2="20" y2="19" />
-              </svg>
-              <span class="nav-text">Universal Decoder Suite</span>
-            </li>
-            <li class="nav-item" data-tab="jwt-inspector">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-              <span class="nav-text">JWT Inspector &amp; Claims</span>
-            </li>
-            <li class="nav-item" data-tab="ps-deobfuscator">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-              <span class="nav-text">PowerShell Deobfuscator</span>
-            </li>
-            <li class="nav-item" data-tab="hash-generator">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <line x1="4" y1="9" x2="20" y2="9" />
-                <line x1="4" y1="15" x2="20" y2="15" />
-                <line x1="10" y1="3" x2="8" y2="21" />
-                <line x1="16" y1="3" x2="14" y2="21" />
-              </svg>
-              <span class="nav-text">Hash Calculator (Multi)</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Group: Forensics & Payloads -->
-        <div class="nav-group">
-          <div class="nav-group-title">Forensics &amp; Payloads</div>
-          <ul class="nav-list">
-            <li class="nav-item" data-tab="entropy-calc">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-              </svg>
-              <span class="nav-text">Shannon Entropy Meter</span>
-            </li>
-            <li class="nav-item" data-tab="magic-bytes">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-              </svg>
-              <span class="nav-text">Magic Bytes File Sniffer</span>
-            </li>
-            <li class="nav-item" data-tab="regex-hunter">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-              <span class="nav-text">Regex Sandbox &amp; Cheats</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Group: SIEM & Detections -->
-        <div class="nav-group">
-          <div class="nav-group-title">SIEM &amp; Detections</div>
-          <ul class="nav-list">
-            <li class="nav-item" data-tab="siem-builder">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path
-                  d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-                <line x1="12" y1="22.08" x2="12" y2="12" />
-              </svg>
-              <span class="nav-text">SIEM Query Generator</span>
-            </li>
-            <li class="nav-item" data-tab="event-id-ref">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                <line x1="3" y1="9" x2="21" y2="9" />
-                <line x1="9" y1="21" x2="9" y2="9" />
-              </svg>
-              <span class="nav-text">Windows &amp; Sysmon IDs</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Group: Network & Timestamps -->
-        <div class="nav-group">
-          <div class="nav-group-title">Network &amp; Analysis</div>
-          <ul class="nav-list">
-            <li class="nav-item" data-tab="cidr-calc">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
-                <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
-                <line x1="6" y1="6" x2="6.01" y2="6" />
-                <line x1="6" y1="18" x2="6.01" y2="18" />
-              </svg>
-              <span class="nav-text">CIDR Subnet Calculator</span>
-            </li>
-            <li class="nav-item" data-tab="time-converter">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <circle cx="12" cy="12" r="10" />
-                <polyline points="12 6 12 12 16 14" />
-              </svg>
-              <span class="nav-text">Universal Time Machine</span>
-            </li>
-            <li class="nav-item" data-tab="email-analyzer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-              </svg>
-              <span class="nav-text">Phishing Header Analyzer</span>
-            </li>
-            <li class="nav-item" data-tab="cvss-calc">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <polygon
-                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-              </svg>
-              <span class="nav-text">CVSS 3.1 Score Matrix</span>
-            </li>
-          </ul>
-        </div>
       </nav>
 
       <div class="sidebar-footer">
@@ -3489,8 +3328,10 @@
             </div>
 
             <div class="shift-controls-actions" style="display:flex; align-items:center; gap:8px;">
-              <button class="btn btn-secondary btn-xs" onclick="resetMonthRotation()">🔄 Reset Pola Rotasi</button>
-              <span class="badge badge-primary">Klik sel mana saja untuk ubah shift</span>
+              <button class="btn btn-secondary btn-xs" id="btnScheduleLock" onclick="toggleScheduleLock()">🔒 Buka Kunci</button>
+              <button class="btn btn-secondary btn-xs" onclick="openScheduleLog()">📜 Riwayat Perubahan</button>
+              <button class="btn btn-secondary btn-xs" onclick="resetMonthRotation()">🔄 Reset ke Jadwal Resmi</button>
+              <span class="badge badge-primary" id="scheduleLockHint">🔒 Jadwal terkunci — perubahan butuh PIN admin</span>
             </div>
           </div>
 
@@ -3702,21 +3543,24 @@
             <div style="display:flex; flex-direction:column; gap:10px;">
               <div>
                 <label class="cyber-label">Nama Engineer</label>
-                <select class="cyber-select" id="attEngineer">
-                  <option value="Bilal" selected>Bilal</option>
+                <select class="cyber-select" id="attEngineer" onchange="updateAttendanceHint()">
+                  <option value="" selected disabled>-- Pilih nama engineer --</option>
+                  <option value="Bilal">Bilal</option>
                   <option value="Rama">Rama</option>
                   <option value="Jingga">Jingga</option>
                   <option value="Akmal">Akmal</option>
                   <option value="Raddhyan">Raddhyan</option>
                 </select>
+                <div id="attScheduleHint" style="font-size:11.5px; color:var(--text-dim); margin-top:4px; min-height:16px;"></div>
               </div>
 
               <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px;">
                 <div>
                   <label class="cyber-label">Shift</label>
-                  <select class="cyber-select" id="attShift" onchange="autoDetectShiftStatus()">
+                  <select class="cyber-select" id="attShift" onchange="updateAttendanceHint()">
+                    <option value="" selected disabled>-- Pilih shift --</option>
                     <option value="PAGI">Shift 1 (PAGI 09:00-17:00)</option>
-                    <option value="SIANG" selected>Shift 2 (SIANG 17:00-01:00)</option>
+                    <option value="SIANG">Shift 2 (SIANG 17:00-01:00)</option>
                     <option value="MALAM">Shift 3 (MALAM 01:00-09:00)</option>
                   </select>
                 </div>
@@ -3750,16 +3594,16 @@
               <!-- Auto-Upload Toggle -->
               <label style="display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--text-muted); cursor:pointer; background:rgba(16,185,129,0.08); padding:8px 10px; border-radius:8px; border:1px solid rgba(16,185,129,0.25);">
                 <input type="checkbox" id="attAutoUploadDrive" checked style="accent-color:#10b981;">
-                <span>☁️ Otomatis generate Kartu Bukti &amp; Upload ke Google Drive saat Clock-In/Out</span>
+                <span>☁️ Upload Kartu Bukti ke Google Drive (tetap ditanyakan di layar konfirmasi sebelum disimpan)</span>
               </label>
 
               <!-- Submit Buttons -->
               <div class="attendance-submit-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;">
-                <button class="btn btn-primary" onclick="recordAttendance('CLOCK_IN')"
+                <button class="btn btn-primary" onclick="openAttendanceConfirm('CLOCK_IN')"
                   style="background:#10b981; color:#04140c; border:none; padding:12px; font-weight:700; font-size:13.5px; justify-content:center;">
                   <span>🟢 Clock-In (Mulai Shift)</span>
                 </button>
-                <button class="btn btn-secondary" onclick="recordAttendance('CLOCK_OUT')"
+                <button class="btn btn-secondary" onclick="openAttendanceConfirm('CLOCK_OUT')"
                   style="border-color:rgba(239,68,68,0.4); color:#fca5a5; padding:12px; font-weight:700; font-size:13.5px; justify-content:center;">
                   <span>🔴 Clock-Out (Selesai Shift)</span>
                 </button>
@@ -3791,7 +3635,7 @@
                   <option value="Akmal">Akmal</option>
                   <option value="Raddhyan">Raddhyan</option>
                 </select>
-                <button class="btn btn-danger btn-xs" onclick="clearAttendanceHistory()">Hapus Semua</button>
+                <button class="btn btn-secondary btn-xs" onclick="downloadAttendanceBackup()" title="Unduh salinan riwayat presensi (CSV)">💾 Backup CSV</button>
               </div>
             </div>
 
@@ -4326,668 +4170,86 @@
         </div>
       </section>
 
-      <!-- ===================================================================
-           MODULE: IOC MULTI-EXTRACTOR
-           =================================================================== -->
-      <section class="module-pane" id="pane-ioc-extractor">
-        <div class="module-header">
-          <div class="module-heading">
-            <div class="module-icon-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-            </div>
-            <div class="module-title-wrap">
-              <h1>Universal IOC Extractor &amp; Sanitizer</h1>
-              <p>Parse, deduplicate, filter and export IPs, hashes, URLs, domains, CVEs, emails, and registry keys from
-                unstructured dumps.</p>
-            </div>
-          </div>
-          <div class="module-actions">
-            <button class="btn btn-secondary btn-sm" onclick="clearIocInput()">Clear</button>
-            <button class="btn btn-primary btn-sm" onclick="processIocs()">Extract IOCs</button>
-          </div>
-        </div>
-
-        <div class="card-grid grid-2">
-          <div class="cyber-card glow-focus">
-            <div class="card-header">
-              <span class="card-title">Raw Incident Log / Unstructured Dump</span>
-              <label
-                style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text-muted);cursor:pointer;">
-                <input type="checkbox" id="iocDefangOnExtract" checked>
-                <span>Auto-Defang</span>
-              </label>
-            </div>
-            <textarea class="cyber-textarea" id="iocRawInput"
-              placeholder="Paste unstructured logs, alerts, emails, firewall logs, memory dumps, or markdown tables here... (e.g. 185.220.101.5, https://malicious-domain.xyz/payload.exe, 44d88612fea8a8f36de82e1278abb02f)"></textarea>
-          </div>
-
-          <div class="cyber-card">
-            <div class="card-header">
-              <span class="card-title">IOC Breakdown Stats</span>
-              <div class="card-controls" id="iocExportBtns" style="display:none;">
-                <button class="btn btn-secondary btn-xs" onclick="exportIocs('json')">JSON</button>
-                <button class="btn btn-secondary btn-xs" onclick="exportIocs('csv')">CSV</button>
-                <button class="btn btn-secondary btn-xs" onclick="exportIocs('txt')">TXT</button>
-                <button class="btn btn-outline btn-xs" onclick="exportIocs('stix')">STIX 2.1</button>
-              </div>
-            </div>
-            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px;" id="iocStatGrid">
-              <div
-                style="background:rgba(0,0,0,0.3); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:10px; text-align:center;">
-                <div style="font-size:20px; font-weight:800; color:var(--accent-cyan);" id="statIpv4">0</div>
-                <div style="font-size:11px; color:var(--text-dim);">IPv4</div>
-              </div>
-              <div
-                style="background:rgba(0,0,0,0.3); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:10px; text-align:center;">
-                <div style="font-size:20px; font-weight:800; color:var(--accent-emerald);" id="statDomains">0</div>
-                <div style="font-size:11px; color:var(--text-dim);">Domains/URLs</div>
-              </div>
-              <div
-                style="background:rgba(0,0,0,0.3); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:10px; text-align:center;">
-                <div style="font-size:20px; font-weight:800; color:var(--accent-violet);" id="statHashes">0</div>
-                <div style="font-size:11px; color:var(--text-dim);">Hashes</div>
-              </div>
-              <div
-                style="background:rgba(0,0,0,0.3); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:10px; text-align:center;">
-                <div style="font-size:20px; font-weight:800; color:var(--accent-amber);" id="statCves">0</div>
-                <div style="font-size:11px; color:var(--text-dim);">CVEs</div>
-              </div>
-              <div
-                style="background:rgba(0,0,0,0.3); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:10px; text-align:center;">
-                <div style="font-size:20px; font-weight:800; color:var(--accent-crimson);" id="statEmails">0</div>
-                <div style="font-size:11px; color:var(--text-dim);">Emails</div>
-              </div>
-              <div
-                style="background:rgba(0,0,0,0.3); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:10px; text-align:center;">
-                <div style="font-size:20px; font-weight:800; color:var(--text-main);" id="statTotalIocs">0</div>
-                <div style="font-size:11px; color:var(--text-dim);">Total Unique</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="cyber-card">
-          <div class="sub-tabs" id="iocCategoryTabs">
-            <div class="sub-tab active" data-filter="all">All (<span id="tabCountAll">0</span>)</div>
-            <div class="sub-tab" data-filter="ipv4">IPv4 (<span id="tabCountIpv4">0</span>)</div>
-            <div class="sub-tab" data-filter="domain">Domains (<span id="tabCountDomain">0</span>)</div>
-            <div class="sub-tab" data-filter="url">URLs (<span id="tabCountUrl">0</span>)</div>
-            <div class="sub-tab" data-filter="hash">Hashes (<span id="tabCountHash">0</span>)</div>
-            <div class="sub-tab" data-filter="cve">CVEs (<span id="tabCountCve">0</span>)</div>
-            <div class="sub-tab" data-filter="email">Emails (<span id="tabCountEmail">0</span>)</div>
-          </div>
-          <div class="cyber-table-container">
-            <table class="cyber-table">
-              <thead>
-                <tr>
-                  <th style="width:140px;">Category</th>
-                  <th>Extracted Value (Defanged)</th>
-                  <th style="width:200px; text-align:right;">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="iocTableBody">
-                <tr>
-                  <td colspan="3" style="text-align:center; color:var(--text-dim); padding:32px;">No IOCs extracted yet.
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           MODULE: DEFANG / REFANG
-           =================================================================== -->
-      <section class="module-pane" id="pane-defanger">
-        <div class="module-header">
-          <div class="module-heading">
-            <div class="module-icon-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.5h-2v-2h2zm0-4.5h-2V7h2z" />
-              </svg>
-            </div>
-            <div class="module-title-wrap">
-              <h1>Universal Defanger &amp; Refanger</h1>
-              <p>Netralkan URL, IP, domain, dan email untuk mencegah klik yang tidak disengaja.</p>
-            </div>
-          </div>
-          <div class="module-actions">
-            <button class="btn btn-secondary btn-sm" onclick="clearDefang()">Clear</button>
-            <button class="btn btn-primary btn-sm" onclick="runDefangAction('defang')">Defang All</button>
-            <button class="btn btn-outline btn-sm" onclick="runDefangAction('refang')">Refang All</button>
-          </div>
-        </div>
-
-        <div class="card-grid grid-2">
-          <div class="cyber-card glow-focus">
-            <div class="card-header"><span class="card-title">Input Indicators</span></div>
-            <textarea class="cyber-textarea" id="defangInput"
-              placeholder="http://malicious-c2.com/gate.php&#10;192.168.1.100&#10;phishing@evil-corp.net"></textarea>
-          </div>
-          <div class="cyber-card">
-            <div class="card-header">
-              <span class="card-title">Processed Output</span>
-              <button class="btn btn-secondary btn-xs" onclick="copyOutputText('defangOutput')">Copy Output</button>
-            </div>
-            <div class="output-box" id="defangOutput">-</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           MODULE: OSINT PIVOT MATRIX
-           =================================================================== -->
-      <section class="module-pane" id="pane-osint-pivot">
-        <div class="module-header">
-          <div class="module-heading">
-            <div class="module-icon-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="2" y1="12" x2="22" y2="12" />
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-              </svg>
-            </div>
-            <div class="module-title-wrap">
-              <h1>Threat Intel &amp; OSINT Pivot Matrix</h1>
-              <p>Pencarian instan ke 15+ threat intel database terkemuka.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="cyber-card mb-4">
-          <div style="display:flex; gap:12px; align-items:center;">
-            <input type="text" class="cyber-input mono" id="osintTargetInput"
-              placeholder="Masukkan IP, Hash, Domain, atau CVE...">
-            <button class="btn btn-primary" onclick="generateOsintPivots()">Generate Pivots</button>
-          </div>
-        </div>
-
-        <div class="cyber-card">
-          <div class="card-header">
-            <span class="card-title">Direct OSINT Launchpad</span>
-            <span class="badge badge-primary" id="osintDetectedType">Siap</span>
-          </div>
-          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px;"
-            id="osintPivotContainer">
-            <div style="grid-column: 1/-1; text-align:center; padding:32px; color:var(--text-dim);">Masukkan indikator
-              di atas untuk melihat link pivot.</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           MODULE: UNIVERSAL CYBER DECODER
-           =================================================================== -->
-      <section class="module-pane" id="pane-cyber-decoder">
-        <div class="module-header">
-          <div class="module-heading">
-            <div class="module-icon-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <polyline points="4 17 10 11 4 5" />
-                <line x1="12" y1="19" x2="20" y2="19" />
-              </svg>
-            </div>
-            <div class="module-title-wrap">
-              <h1>Universal Cyber Decoder Suite</h1>
-              <p>Decode multi-format real-time untuk Base64, Hex, URL, Binary, Rot13, dan XOR.</p>
-            </div>
-          </div>
-          <div class="module-actions">
-            <button class="btn btn-secondary btn-sm" onclick="clearDecoder()">Clear</button>
-          </div>
-        </div>
-
-        <div class="cyber-card mb-4 glow-focus">
-          <textarea class="cyber-textarea" id="decoderInput"
-            placeholder="Paste Base64, Hex, URL, Binary, atau Rot13 string di sini..."
-            oninput="runLiveDecoder()"></textarea>
-        </div>
-
-        <div class="card-grid grid-2">
-          <div class="cyber-card">
-            <div class="card-header"><span class="card-title">Base64 Decode</span><button
-                class="btn btn-secondary btn-xs" onclick="copyDecodedBox('outBase64')">Copy</button></div>
-            <div class="output-box" id="outBase64">-</div>
-          </div>
-          <div class="cyber-card">
-            <div class="card-header"><span class="card-title">URL &amp; Double URL Decode</span><button
-                class="btn btn-secondary btn-xs" onclick="copyDecodedBox('outUrl')">Copy</button></div>
-            <div class="output-box" id="outUrl">-</div>
-          </div>
-          <div class="cyber-card">
-            <div class="card-header"><span class="card-title">Hex to Text (0x, \x, spaced)</span><button
-                class="btn btn-secondary btn-xs" onclick="copyDecodedBox('outHex')">Copy</button></div>
-            <div class="output-box" id="outHex">-</div>
-          </div>
-          <div class="cyber-card">
-            <div class="card-header"><span class="card-title">ROT13 / Caesar</span><button
-                class="btn btn-secondary btn-xs" onclick="copyDecodedBox('outRot13')">Copy</button></div>
-            <div class="output-box" id="outRot13">-</div>
-          </div>
-        </div>
-
-        <div class="cyber-card">
-          <div class="card-header">
-            <span class="card-title">XOR Decryptor</span>
-            <input type="text" class="cyber-input mono" id="xorKeyInput" placeholder="Key (e.g. 0x5A or secret)"
-              style="width:180px; padding:4px 8px; font-size:12px;" oninput="runXorDecrypt()">
-          </div>
-          <div class="output-box" id="outXor">Masukkan input dan key XOR untuk decrypt.</div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           MODULE: JWT INSPECTOR
-           =================================================================== -->
-      <section class="module-pane" id="pane-jwt-inspector">
-        <div class="module-header">
-          <div class="module-heading">
-            <div class="module-icon-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-            </div>
-            <div class="module-title-wrap">
-              <h1>JWT Inspector &amp; Claims Analyzer</h1>
-              <p>Inspeksi JSON Web Token header, payload claims, dan masa kedaluwarsa.</p>
-            </div>
-          </div>
-        </div>
-        <div class="cyber-card mb-4 glow-focus">
-          <textarea class="cyber-textarea" id="jwtRawInput" placeholder="Paste token JWT..."
-            oninput="parseJwtToken()"></textarea>
-        </div>
-        <div class="card-grid grid-2">
-          <div class="cyber-card">
-            <div class="card-header"><span class="card-title" style="color:#f43f5e;">Header</span></div>
-            <div class="output-box" id="jwtHeaderOut" style="color:#fb7185;">-</div>
-          </div>
-          <div class="cyber-card">
-            <div class="card-header"><span class="card-title" style="color:#c084fc;">Payload</span></div>
-            <div class="output-box" id="jwtPayloadOut" style="color:#e879f9;">-</div>
-          </div>
-        </div>
-        <div class="cyber-card">
-          <div class="card-header"><span class="card-title">Audit Status</span></div>
-          <div id="jwtAnalysisVerdict" style="font-size:13px; color:var(--text-muted);">Paste JWT untuk analisa.</div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           MODULE: POWERSHELL DEOBFUSCATOR
-           =================================================================== -->
-      <section class="module-pane" id="pane-ps-deobfuscator">
-        <div class="module-header">
-          <div class="module-heading">
-            <div class="module-icon-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-            </div>
-            <div class="module-title-wrap">
-              <h1>PowerShell Script Deobfuscator</h1>
-              <p>Bersihkan Base64 UTF-16LE (-enc), backtick, dan string concatenation.</p>
-            </div>
-          </div>
-          <div class="module-actions">
-            <button class="btn btn-secondary btn-sm" onclick="clearPsDeobf()">Clear</button>
-            <button class="btn btn-primary btn-sm" onclick="deobfuscatePowerShell()">Deobfuscate</button>
-          </div>
-        </div>
-        <div class="card-grid grid-2">
-          <div class="cyber-card glow-focus"><textarea class="cyber-textarea" id="psRawInput"
-              placeholder="Paste powershell.exe -enc ..."></textarea></div>
-          <div class="cyber-card">
-            <div class="card-header"><span class="card-title">Clean Script</span><button
-                class="btn btn-secondary btn-xs" onclick="copyOutputText('psCleanOutput')">Copy</button></div>
-            <div class="output-box" id="psCleanOutput">-</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           MODULE: HASH CALCULATOR
-           =================================================================== -->
-      <section class="module-pane" id="pane-hash-generator">
-        <div class="module-header">
-          <div class="module-heading">
-            <div class="module-icon-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <line x1="4" y1="9" x2="20" y2="9" />
-                <line x1="4" y1="15" x2="20" y2="15" />
-                <line x1="10" y1="3" x2="8" y2="21" />
-                <line x1="16" y1="3" x2="14" y2="21" />
-              </svg>
-            </div>
-            <div class="module-title-wrap">
-              <h1>Cryptographic Hash Generator</h1>
-              <p>Hitung hash SHA-256, SHA-1, MD5, dan SHA-512 secara instan.</p>
-            </div>
-          </div>
-        </div>
-        <div class="cyber-card mb-4 glow-focus"><textarea class="cyber-textarea" id="hashInputText"
-            placeholder="Ketik teks apa saja..." oninput="calculateHashes()"></textarea></div>
-        <div class="cyber-card">
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <div><span class="cyber-label">SHA-256</span>
-              <div class="output-box mono" id="hashSha256" style="min-height:auto; padding:8px;">-</div>
-            </div>
-            <div><span class="cyber-label">SHA-1</span>
-              <div class="output-box mono" id="hashSha1" style="min-height:auto; padding:8px;">-</div>
-            </div>
-            <div><span class="cyber-label">MD5</span>
-              <div class="output-box mono" id="hashMd5" style="min-height:auto; padding:8px;">-</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           MODULE: SHANNON ENTROPY METER
-           =================================================================== -->
-      <section class="module-pane" id="pane-entropy-calc">
-        <div class="module-header">
-          <div class="module-heading">
-            <div class="module-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-              </svg></div>
-            <div class="module-title-wrap">
-              <h1>Shannon Entropy Meter</h1>
-              <p>Ukur keacakan data (0.0 - 8.0) untuk deteksi malware terenkripsi/packed.</p>
-            </div>
-          </div>
-        </div>
-        <div class="card-grid grid-2">
-          <div class="cyber-card glow-focus"><textarea class="cyber-textarea" id="entropyInput"
-              placeholder="Paste data / payload..." oninput="calculateEntropy()"></textarea></div>
-          <div class="cyber-card flex-center" style="flex-direction:column; text-align:center;">
-            <div style="font-size:12px; color:var(--text-dim);">ENTROPY SCORE</div>
-            <div style="font-size:44px; font-weight:800; font-family:var(--font-mono); color:var(--primary);"
-              id="entropyScoreVal">0.00</div>
-            <div id="entropyVerdict" class="mt-2 font-bold">-</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           MODULE: MAGIC BYTES
-           =================================================================== -->
-      <section class="module-pane" id="pane-magic-bytes">
-        <div class="module-header">
-          <div class="module-heading">
-            <div class="module-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-              </svg></div>
-            <div class="module-title-wrap">
-              <h1>Magic Bytes File Sniffer</h1>
-              <p>Identifikasi tipe file asli dari hex header.</p>
-            </div>
-          </div>
-        </div>
-        <div class="cyber-card mb-4"><input type="text" class="cyber-input mono" id="magicByteInput"
-            placeholder="Masukkan hex (4D 5A, 50 4B 03 04, 7F 45 4C 46)..." oninput="searchMagicBytes()"></div>
-        <div class="cyber-card">
-          <div class="cyber-table-container">
-            <table class="cyber-table">
-              <thead>
-                <tr>
-                  <th>Hex</th>
-                  <th>ASCII</th>
-                  <th>Format</th>
-                  <th>Risk</th>
-                </tr>
-              </thead>
-              <tbody id="magicBytesTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           MODULE: REGEX SANDBOX
-           =================================================================== -->
-      <section class="module-pane" id="pane-regex-hunter">
-        <div class="module-header">
-          <div class="module-heading">
-            <div class="module-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg></div>
-            <div class="module-title-wrap">
-              <h1>Threat Hunting Regex Sandbox</h1>
-              <p>Uji RegEx terhadap sampel log.</p>
-            </div>
-          </div>
-        </div>
-        <div class="cyber-card mb-4"><input type="text" class="cyber-input mono" id="regexPatternInput"
-            value="\b(?:\d{1,3}\.){3}\d{1,3}\b" oninput="runRegexMatcher()"></div>
-        <div class="card-grid grid-2">
-          <div class="cyber-card"><textarea class="cyber-textarea" id="regexTestCorpus"
-              oninput="runRegexMatcher()">Host 192.168.1.5 connected to 185.220.101.5</textarea></div>
-          <div class="cyber-card">
-            <div class="output-box" id="regexMatchesOut">-</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           MODULE: SIEM QUERY BUILDER
-           =================================================================== -->
-      <section class="module-pane" id="pane-siem-builder">
-        <div class="module-header">
-          <div class="module-heading">
-            <div class="module-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path
-                  d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-              </svg></div>
-            <div class="module-title-wrap">
-              <h1>SIEM Query Generator</h1>
-              <p>Konversi IOC jadi query Splunk SPL, Elastic KQL, Microsoft Sentinel, &amp; YARA.</p>
-            </div>
-          </div>
-        </div>
-        <div class="cyber-card mb-4"><textarea class="cyber-textarea" id="siemInput"
-            placeholder="185.220.101.5&#10;194.26.29.112" oninput="generateSiemQueries()"></textarea></div>
-        <div class="card-grid grid-2">
-          <div class="cyber-card">
-            <div class="card-header"><span class="card-title">Splunk SPL</span><button class="btn btn-secondary btn-xs"
-                onclick="copyOutputText('siemSplunkOut')">Copy</button></div>
-            <div class="output-box" id="siemSplunkOut">-</div>
-          </div>
-          <div class="cyber-card">
-            <div class="card-header"><span class="card-title">Elastic KQL</span><button class="btn btn-secondary btn-xs"
-                onclick="copyOutputText('siemElasticOut')">Copy</button></div>
-            <div class="output-box" id="siemElasticOut">-</div>
-          </div>
-          <div class="cyber-card">
-            <div class="card-header"><span class="card-title">Microsoft Sentinel KQL</span><button
-                class="btn btn-secondary btn-xs" onclick="copyOutputText('siemSentinelOut')">Copy</button></div>
-            <div class="output-box" id="siemSentinelOut">-</div>
-          </div>
-          <div class="cyber-card">
-            <div class="card-header"><span class="card-title">Wireshark Filter</span><button
-                class="btn btn-secondary btn-xs" onclick="copyOutputText('siemWiresharkOut')">Copy</button></div>
-            <div class="output-box" id="siemWiresharkOut">-</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           MODULE: WINDOWS & SYSMON EVENT IDS
-           =================================================================== -->
-      <section class="module-pane" id="pane-event-id-ref">
-        <div class="module-header">
-          <div class="module-heading">
-            <div class="module-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-              </svg></div>
-            <div class="module-title-wrap">
-              <h1>Windows &amp; Sysmon Event ID Security Matrix</h1>
-              <p>Referensi cepat event ID penting.</p>
-            </div>
-          </div>
-        </div>
-        <div class="cyber-card mb-4"><input type="text" class="cyber-input" id="eventSearchInput"
-            placeholder="Cari Event ID (4624, 4688, Sysmon 1)..." oninput="filterEventIds()"></div>
-        <div class="cyber-card">
-          <div class="cyber-table-container">
-            <table class="cyber-table">
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Channel</th>
-                  <th>Deskripsi</th>
-                  <th>Triage Tip</th>
-                </tr>
-              </thead>
-              <tbody id="eventIdTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           MODULE: CIDR CALCULATOR
-           =================================================================== -->
-      <section class="module-pane" id="pane-cidr-calc">
-        <div class="module-header">
-          <div class="module-heading">
-            <div class="module-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
-              </svg></div>
-            <div class="module-title-wrap">
-              <h1>CIDR Subnet Calculator</h1>
-              <p>Hitung usable host range, broadcast, wildcard mask, dan class.</p>
-            </div>
-          </div>
-        </div>
-        <div class="cyber-card mb-4"><input type="text" class="cyber-input mono" id="cidrInput" value="192.168.1.0/24"
-            oninput="calculateCidr()"></div>
-        <div class="card-grid grid-2">
-          <div class="cyber-card">
-            <div class="flex-between mb-2"><span>Network Address:</span> <span class="mono text-primary font-bold"
-                id="cidrNetAddr">-</span></div>
-            <div class="flex-between mb-2"><span>Broadcast Address:</span> <span class="mono text-primary font-bold"
-                id="cidrBcastAddr">-</span></div>
-            <div class="flex-between mb-2"><span>Subnet Mask:</span> <span class="mono" id="cidrSubnetMask">-</span>
-            </div>
-            <div class="flex-between mb-2"><span>Usable Hosts:</span> <span class="mono font-bold"
-                id="cidrUsableHosts">-</span></div>
-          </div>
-          <div class="cyber-card">
-            <div class="flex-between mb-2"><span>First Usable IP:</span> <span class="mono font-bold"
-                id="cidrFirstIp">-</span></div>
-            <div class="flex-between mb-2"><span>Last Usable IP:</span> <span class="mono font-bold"
-                id="cidrLastIp">-</span></div>
-            <div class="flex-between mb-2"><span>Classification:</span> <span class="badge badge-primary"
-                id="cidrIpClass">-</span></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           MODULE: UNIVERSAL TIME MACHINE
-           =================================================================== -->
-      <section class="module-pane" id="pane-time-converter">
-        <div class="module-header">
-          <div class="module-heading">
-            <div class="module-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <circle cx="12" cy="12" r="10" />
-              </svg></div>
-            <div class="module-title-wrap">
-              <h1>Universal Time Machine</h1>
-              <p>Konversi epoch unix, windows filetime, dan multi-timezone.</p>
-            </div>
-          </div>
-          <div class="module-actions"><button class="btn btn-secondary btn-sm" onclick="setNowTimestamp()">Current
-              Time</button></div>
-        </div>
-        <div class="cyber-card mb-4"><input type="text" class="cyber-input mono" id="timeInput"
-            placeholder="Masukkan Unix Epoch, Windows FileTime..." oninput="convertTimestamp()"></div>
-        <div class="card-grid grid-2">
-          <div class="cyber-card"><span class="cyber-label">UTC (ISO 8601)</span>
-            <div class="output-box mono" id="timeUtcOut" style="min-height:auto; padding:8px;">-</div>
-          </div>
-          <div class="cyber-card"><span class="cyber-label">Local Time (WIB)</span>
-            <div class="output-box mono" id="timeLocalOut" style="min-height:auto; padding:8px;">-</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           MODULE: PHISHING EMAIL HEADER
-           =================================================================== -->
-      <section class="module-pane" id="pane-email-analyzer">
-        <div class="module-header">
-          <div class="module-heading">
-            <div class="module-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-              </svg></div>
-            <div class="module-title-wrap">
-              <h1>Phishing Email Header Analyzer</h1>
-              <p>Analisis SPF, DKIM, DMARC auth verdict dan originating IP.</p>
-            </div>
-          </div>
-          <div class="module-actions"><button class="btn btn-primary btn-sm" onclick="analyzeEmailHeader()">Analyze
-              Header</button></div>
-        </div>
-        <div class="cyber-card mb-4"><textarea class="cyber-textarea" id="emailHeaderInput"
-            placeholder="Paste full RFC 822 email header..."></textarea></div>
-        <div class="cyber-card">
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">
-            <div style="text-align:center; padding:10px; background:rgba(0,0,0,0.3); border-radius:8px;">
-              <div>SPF</div>
-              <div class="font-bold mt-2" id="authSpf">-</div>
-            </div>
-            <div style="text-align:center; padding:10px; background:rgba(0,0,0,0.3); border-radius:8px;">
-              <div>DKIM</div>
-              <div class="font-bold mt-2" id="authDkim">-</div>
-            </div>
-            <div style="text-align:center; padding:10px; background:rgba(0,0,0,0.3); border-radius:8px;">
-              <div>DMARC</div>
-              <div class="font-bold mt-2" id="authDmarc">-</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           MODULE: CVSS 3.1 CALCULATOR
-           =================================================================== -->
-      <section class="module-pane" id="pane-cvss-calc">
-        <div class="module-header">
-          <div class="module-heading">
-            <div class="module-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <polygon
-                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-              </svg></div>
-            <div class="module-title-wrap">
-              <h1>CVSS v3.1 Severity Calculator</h1>
-              <p>Hitung base score &amp; generate vector string.</p>
-            </div>
-          </div>
-          <div class="module-actions"><button class="btn btn-primary btn-sm" onclick="copyCvssVector()">Copy
-              Vector</button></div>
-        </div>
-        <div class="cvss-score-meter"
-          style="display:flex; align-items:center; gap:20px; padding:16px; background:rgba(0,0,0,0.35); border-radius:var(--radius-lg); border:1px solid var(--border-subtle); margin-bottom:18px;">
-          <div class="score-circle" id="cvssScoreCircle"
-            style="width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; font-family:var(--font-mono); border:3px solid var(--severity-crit); color:var(--severity-crit);">
-            9.8</div>
-          <div>
-            <span class="badge badge-crit" id="cvssSeverityBadge" style="font-size:14px;">CRITICAL</span>
-            <div class="mono mt-2" style="font-size:12px; color:var(--primary);" id="cvssVectorStr">
-              CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</div>
-          </div>
-        </div>
-      </section>
-
     </main>
+  </div>
+
+  <!-- ADMIN PIN MODAL -->
+  <div class="photo-modal-backdrop" id="adminPinModalBackdrop">
+    <div class="photo-modal-content" style="max-width:380px; width:94%;" onclick="event.stopPropagation()">
+      <div class="flex-between mb-3">
+        <span style="font-weight:800; font-size:15px; color:#fbbf24;">🔐 Verifikasi Admin</span>
+        <button class="hud-btn icon-only" onclick="cancelAdminPin()">&times;</button>
+      </div>
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px; line-height:1.5;">
+        Mengubah jadwal atau menghapus data presensi butuh PIN admin. Nama Anda akan tercatat di log perubahan.
+      </div>
+      <label class="cyber-label">Nama Anda</label>
+      <input type="text" class="cyber-input" id="adminName" list="adminNameList" placeholder="Contoh: Bilal" autocomplete="off">
+      <datalist id="adminNameList"><option value="Rama"><option value="Bilal"><option value="Jingga"><option value="Akmal"><option value="Raddhyan"></datalist>
+      <label class="cyber-label" style="margin-top:10px;">PIN Admin</label>
+      <input type="password" class="cyber-input" id="adminPinInput" inputmode="numeric" autocomplete="off"
+        onkeydown="if(event.key==='Enter') submitAdminPin()">
+      <div id="adminPinError" style="color:#fca5a5; font-size:12px; min-height:18px; margin-top:6px;"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+        <button class="btn btn-secondary btn-xs" onclick="cancelAdminPin()">Batal</button>
+        <button class="btn btn-primary btn-xs" id="btnAdminPinOk" onclick="submitAdminPin()">Verifikasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHIFT EDITOR MODAL -->
+  <div class="photo-modal-backdrop" id="shiftEditModalBackdrop">
+    <div class="photo-modal-content" style="max-width:460px; width:94%; max-height:92vh; overflow:auto;" onclick="event.stopPropagation()">
+      <div class="flex-between mb-3">
+        <span style="font-weight:800; font-size:15px; color:#34d399;" id="shiftEditTitle">Ubah Shift</span>
+        <button class="hud-btn icon-only" onclick="closeShiftEditor()">&times;</button>
+      </div>
+      <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;" id="shiftEditCurrent"></div>
+      <label class="cyber-label">Tukar dengan engineer lain (opsional)</label>
+      <select class="cyber-select" id="shiftEditSwap" onchange="onShiftSwapChange()"></select>
+      <label class="cyber-label" style="margin-top:10px;">Shift baru</label>
+      <select class="cyber-select" id="shiftEditNew"></select>
+      <label class="cyber-label" style="margin-top:10px;">Alasan perubahan (wajib)</label>
+      <textarea class="cyber-textarea" id="shiftEditReason" rows="2" style="min-height:60px; font-size:12.5px;"
+        placeholder="Contoh: Tukar shift dengan Jingga, izin keperluan keluarga"></textarea>
+      <div id="shiftEditError" style="color:#fca5a5; font-size:12px; min-height:18px; margin-top:6px;"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+        <button class="btn btn-secondary btn-xs" onclick="closeShiftEditor()">Batal</button>
+        <button class="btn btn-primary btn-xs" id="btnShiftEditSave" onclick="saveShiftEdit()">💾 Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCHEDULE CHANGE LOG MODAL -->
+  <div class="photo-modal-backdrop" id="scheduleLogModalBackdrop" onclick="closeScheduleLog()">
+    <div class="photo-modal-content" style="max-width:860px; width:96%; max-height:90vh; overflow:auto;" onclick="event.stopPropagation()">
+      <div class="flex-between mb-3">
+        <span style="font-weight:800; font-size:15px; color:#38bdf8;">📜 Riwayat Perubahan Jadwal (100 terakhir)</span>
+        <button class="hud-btn icon-only" onclick="closeScheduleLog()">&times;</button>
+      </div>
+      <div id="scheduleLogBody" style="font-size:12px; overflow-x:auto;">Memuat...</div>
+    </div>
+  </div>
+
+  <!-- ATTENDANCE CONFIRM MODAL -->
+  <div class="photo-modal-backdrop" id="attConfirmModalBackdrop">
+    <div class="photo-modal-content" style="max-width:620px; width:95%; max-height:94vh; overflow:auto;" onclick="event.stopPropagation()">
+      <div class="flex-between mb-3">
+        <span style="font-weight:800; font-size:15px; color:#34d399;">✅ Periksa Dulu Sebelum Disimpan</span>
+        <button class="hud-btn icon-only" onclick="closeAttendanceConfirm()">&times;</button>
+      </div>
+      <div id="attConfirmBody"></div>
+      <label id="confirmUploadWrap" style="display:flex; align-items:center; gap:8px; font-size:12.5px; margin-top:12px; cursor:pointer;">
+        <input type="checkbox" id="confirmUploadDrive" style="accent-color:#10b981;">
+        <span>☁️ Upload Kartu Bukti ke Google Drive sekarang</span>
+      </label>
+      <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; margin-top:14px;">
+        <button class="btn btn-secondary btn-xs" onclick="closeAttendanceConfirm()">Batal</button>
+        <button class="btn btn-secondary btn-xs" onclick="retakeFromConfirm()">📸 Ulangi Foto</button>
+        <button class="btn btn-primary" id="btnConfirmSave" onclick="submitAttendanceConfirm()"
+          style="background:#10b981; color:#04140c; border:none; font-weight:700;">✅ Ya, Data Sudah Benar — Simpan</button>
+      </div>
+    </div>
   </div>
 
   <!-- PHOTO PREVIEW MODAL -->
@@ -5184,15 +4446,6 @@
     document.getElementById('crtToggleBtn').addEventListener('click', () => {
       document.body.classList.toggle('crt-active');
       showToast(document.body.classList.contains('crt-active') ? 'CRT Scanlines ON' : 'CRT Scanlines OFF');
-    });
-
-    /* Dropdown UI */
-    document.getElementById('presetBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      document.getElementById('presetDropdown').classList.toggle('active');
-    });
-    window.addEventListener('click', () => {
-      document.getElementById('presetDropdown').classList.remove('active');
     });
 
     /* Navigation & Tabs */
@@ -5408,20 +4661,24 @@
       return schedule;
     }
 
-    function getScheduleForMonth(year, month) {
-      const storageKey = `nexus_schedule_v4_${year}_${String(month).padStart(2, '0')}`;
-      const saved = localStorage.getItem(storageKey);
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          // Ensure all 5 engineers exist
-          for (let eng of ENGINEERS) {
-            if (!parsed[eng]) parsed[eng] = {};
-          }
-          return parsed;
-        } catch (e) { }
-      }
+    // Perubahan jadwal (tukar shift dll.) disimpan di Google Sheets & hanya bisa dibuat lewat PIN admin
+    let scheduleOverrides = {};
+    try { scheduleOverrides = JSON.parse(localStorage.getItem('nexus_sched_overrides') || '{}') || {}; } catch (e) { scheduleOverrides = {}; }
+    function overrideKey(y, m, eng, d) { return `${y}-${m}-${eng}-${d}`; }
 
+    function getScheduleForMonth(year, month) {
+      const schedule = getBaseScheduleForMonth(year, month);
+      Object.keys(scheduleOverrides).forEach(k => {
+        const parts = k.split('-');
+        if (parseInt(parts[0], 10) === year && parseInt(parts[1], 10) === month) {
+          const eng = parts[2], d = parseInt(parts[3], 10);
+          if (schedule[eng]) schedule[eng][d] = scheduleOverrides[k].shift;
+        }
+      });
+      return schedule;
+    }
+
+    function getBaseScheduleForMonth(year, month) {
       if (year === 2026 && month === 8) {
         const aug = generateStandardRotation(2026, 8);
         for (let eng of ENGINEERS) {
@@ -5589,9 +4846,11 @@
           }
 
           const tdClass = isPast ? 'past-day' : (isToday ? 'today-day' : '');
-          const cellTooltip = isPast ? `Tgl ${d} sudah dilewati (Shift: ${shift})` : (isToday ? `Hari Ini (Shift: ${shift})` : `Shift: ${shift}`);
+          const ov = scheduleOverrides[overrideKey(year, month, eng, d)];
+          let cellTooltip = isPast ? `Tgl ${d} sudah dilewati (Shift: ${shift})` : (isToday ? `Hari Ini (Shift: ${shift})` : `Shift: ${shift}`);
+          if (ov) cellTooltip += ` | Diubah oleh ${ov.by}: ${ov.reason}`;
 
-          cells += `<td class="${tdClass}"><span class="shift-pill-cell ${shiftClass}" title="${cellTooltip}" onclick="cycleShiftCell('${eng}', ${year}, ${month}, ${d})">${shift}</span></td>`;
+          cells += `<td class="${tdClass}"><span class="shift-pill-cell ${shiftClass}${ov ? ' edited' : ''}" title="${escapeHtml(cellTooltip)}" onclick="openShiftEditor('${eng}', ${year}, ${month}, ${d})">${shift}</span></td>`;
         }
 
         return `
@@ -5619,20 +4878,6 @@
       renderEngineerStats(schedule, daysInMonth);
     }
 
-    function cycleShiftCell(eng, year, month, day) {
-      const schedule = getScheduleForMonth(year, month);
-      const current = schedule[eng][day] || 'OFF';
-      const sequence = ['PAGI SOC', 'BNC+SOC', 'ONSITE', 'SIANG', 'MALAM', 'OFF'];
-      const curIdx = sequence.indexOf(current);
-      const nextIdx = curIdx === -1 ? 0 : (curIdx + 1) % sequence.length;
-      schedule[eng][day] = sequence[nextIdx];
-
-      saveScheduleForMonth(year, month, schedule);
-      playBeep(800, 'sine', 0.03);
-      renderShiftSchedule();
-      showToast(`${eng} diubah ke ${sequence[nextIdx]} pada tgl ${day}`);
-    }
-
     function changeShiftMonth(delta) {
       const sel = document.getElementById('shiftMonthSelect');
       let idx = sel.selectedIndex + delta;
@@ -5641,20 +4886,6 @@
         renderShiftSchedule();
         playBeep(650, 'sine', 0.04);
       }
-    }
-
-    function resetMonthRotation() {
-      const monthVal = document.getElementById('shiftMonthSelect').value;
-      const [yearStr, monthStr] = monthVal.split('-');
-      const year = parseInt(yearStr, 10);
-      const month = parseInt(monthStr, 10);
-
-      localStorage.removeItem(`nexus_schedule_${year}_${String(month).padStart(2, '0')}`);
-      localStorage.removeItem(`nexus_schedule_v2_${year}_${String(month).padStart(2, '0')}`);
-      localStorage.removeItem(`nexus_schedule_v3_${year}_${String(month).padStart(2, '0')}`);
-      localStorage.removeItem(`nexus_schedule_v4_${year}_${String(month).padStart(2, '0')}`);
-      renderShiftSchedule();
-      showToast('Pola rotasi shift di-reset ke jadwal resmi SOC-BNC');
     }
 
     /* Live On-Duty Shift Widgets connected with Presensi & Absensi Portal */
@@ -5928,6 +5159,8 @@
        ========================================================================== */
     let webcamStream = null;
     let currentPhotoDataUrl = null;
+    let currentPhotoMeta = null; // nama/shift/lokasi yang tertulis di stempel foto
+    function localIsoDate(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 
     // Balik kamera kiri-kanan. Default: aktif (mengoreksi kamera yang sudah tampil terbalik). Tombol ↔️ untuk mengganti.
     let webcamFlip = (function () {
@@ -6059,6 +5292,10 @@
       const placeholder = document.getElementById('cameraPlaceholder');
 
       if (!video || !webcamStream) return;
+      if (!document.getElementById('attEngineer').value || !document.getElementById('attShift').value) {
+        showToast('⚠️ Pilih nama engineer & shift dulu sebelum jepret foto');
+        return;
+      }
 
       const w = video.videoWidth || 640;
       const h = video.videoHeight || 480;
@@ -6078,7 +5315,7 @@
       const shift = document.getElementById('attShift').value;
       const loc = document.getElementById('attLocation').value;
       const timeStr = now.toLocaleTimeString('id-ID');
-      const dateStr = now.toISOString().slice(0, 10);
+      const dateStr = localIsoDate(now);
       const stampText = `[${eng.toUpperCase()}] [SHIFT ${shift}] [${dateStr} ${timeStr} WIB] [${loc.toUpperCase()}]`;
 
       ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
@@ -6088,6 +5325,7 @@
       ctx.fillText(stampText, 14, h - 14);
 
       currentPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+      currentPhotoMeta = { eng: eng, shift: shift, loc: loc };
       previewImg.src = currentPhotoDataUrl;
       previewImg.style.display = 'block';
       video.style.display = 'none';
@@ -6102,6 +5340,11 @@
     function handleManualPhotoUpload(evt) {
       const file = evt.target.files[0];
       if (!file) return;
+      if (!document.getElementById('attEngineer').value || !document.getElementById('attShift').value) {
+        showToast('⚠️ Pilih nama engineer & shift dulu sebelum upload foto');
+        evt.target.value = '';
+        return;
+      }
       const reader = new FileReader();
       reader.onload = e => {
         const img = new Image();
@@ -6116,7 +5359,7 @@
           const eng = document.getElementById('attEngineer').value;
           const shift = document.getElementById('attShift').value;
           const loc = document.getElementById('attLocation').value;
-          const stampText = `[${eng.toUpperCase()}] [SHIFT ${shift}] [${now.toISOString().slice(0, 10)} ${now.toLocaleTimeString('id-ID')} WIB] [${loc.toUpperCase()}]`;
+          const stampText = `[${eng.toUpperCase()}] [SHIFT ${shift}] [${localIsoDate(now)} ${now.toLocaleTimeString('id-ID')} WIB] [${loc.toUpperCase()}]`;
 
           ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
           ctx.fillRect(0, img.height - 40, img.width, 40);
@@ -6125,6 +5368,7 @@
           ctx.fillText(stampText, 16, img.height - 15);
 
           currentPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+          currentPhotoMeta = { eng: eng, shift: shift, loc: loc };
           const previewImg = document.getElementById('snapPreviewImg');
           previewImg.src = currentPhotoDataUrl;
           previewImg.style.display = 'block';
@@ -6167,12 +5411,8 @@
       return canvas.toDataURL('image/png');
     }
 
-    async function recordAttendance(eventType) {
-      const eng = document.getElementById('attEngineer').value;
-      const shift = document.getElementById('attShift').value;
-      const status = document.getElementById('attStatus').value;
-      const loc = document.getElementById('attLocation').value;
-      const notes = document.getElementById('attNotes').value.trim();
+    async function recordAttendance(snap, opts = {}) {
+      const { eventType, eng, shift, status, loc, notes } = snap;
 
       const now = new Date();
       const timestampIso = now.toISOString();
@@ -6216,11 +5456,13 @@
       attendanceRecords.unshift(record);
       persistAttendanceLocal();
 
-      // Reset photo state
-      currentPhotoDataUrl = null;
-      document.getElementById('snapPreviewImg').style.display = 'none';
-      document.getElementById('cameraPlaceholder').style.display = 'block';
+      // Reset form: nama & shift dikosongkan lagi supaya orang berikutnya wajib memilih sendiri
+      clearAttendancePhoto();
       document.getElementById('attNotes').value = '';
+      document.getElementById('attEngineer').value = '';
+      document.getElementById('attShift').value = '';
+      document.getElementById('attStatus').value = 'Tepat Waktu';
+      updateAttendanceHint();
 
       renderAttendanceTable();
       updateActiveAttendanceBanner();
@@ -6233,7 +5475,7 @@
       if (repEng) repEng.value = eng;
 
       // Auto-upload Official Proof Card to Google Drive if enabled & configured
-      const autoUp = document.getElementById('attAutoUploadDrive')?.checked;
+      const autoUp = !!opts.uploadDrive;
       // Simpan dulu ke database bersama (Google Sheets), baru upload kartu bukti ke Drive
       syncRecordToServer(record).finally(() => {
         if (autoUp && getDriveConfig().webhookUrl) {
@@ -6299,26 +5541,24 @@
       }).join('');
     }
 
-    function deleteAttendanceRecord(id) {
-      if (!confirm('Hapus log presensi ini? (terhapus juga di semua perangkat)')) return;
+    async function deleteAttendanceRecord(id) {
+      const admin = await ensureAdmin();
+      if (!admin) return;
+      if (!confirm('Hapus log presensi ini?\n\nData dipindahkan ke tab "Terhapus" di Google Sheets (masih bisa dipulihkan) dan hilang dari riwayat di semua perangkat.')) return;
+      try {
+        const json = await postToAttendanceBridge({ action: 'deleteRecord', id: String(id), pin: admin.pin, editor: admin.name });
+        if (!json.ok) throw new Error(json.error || 'Gagal');
+      } catch (err) {
+        showToast('❌ Gagal menghapus: ' + err.message);
+        if (/PIN/i.test(err.message)) lockAdmin();
+        return;
+      }
       attendanceRecords = attendanceRecords.filter(r => r.id !== id);
       persistAttendanceLocal();
-      remoteAttendanceAction('deleteRecord', { id: String(id) });
       renderAttendanceTable();
       updateActiveAttendanceBanner();
       renderShiftSchedule();
-      showToast('Log presensi dihapus');
-    }
-
-    function clearAttendanceHistory() {
-      if (!confirm('Hapus SELURUH riwayat presensi? Ini juga menghapus data di Google Sheets untuk semua perangkat.')) return;
-      attendanceRecords = [];
-      localStorage.removeItem('nexus_attendance_records');
-      remoteAttendanceAction('clearRecords', {});
-      renderAttendanceTable();
-      updateActiveAttendanceBanner();
-      renderShiftSchedule();
-      showToast('Seluruh riwayat presensi dibersihkan');
+      showToast('Log presensi dihapus (tersimpan di tab "Terhapus")');
     }
 
     function updateActiveAttendanceBanner() {
@@ -6767,23 +6007,48 @@
     }
 
     function copyAppsScriptBridge() {
-      const code = `var SHEET_NAME = 'Absensi';
-var HEADERS = ['id','engineer','shift','eventType','status','location','notes','timeStr','dateStr','timestampIso','hash','photo','driveUploaded','driveUrl'];
+      const code = `/* ===== PENGATURAN ===== */
+var API_TOKEN = '${SHARED_API_TOKEN}';          // harus sama dengan SHARED_API_TOKEN di index.html
+var ADMIN_PIN = 'GANTI_PIN_ADMIN';          // PIN admin untuk ubah jadwal & hapus data (GANTI dengan PIN Anda sendiri, min. 4 karakter)
 var DEFAULT_FOLDER_ID = '${DEFAULT_DRIVE_FOLDER_ID}';
-var API_TOKEN = '${SHARED_API_TOKEN}';
+var TZ = 'Asia/Jakarta';
+var BACKUP_KEEP = 30;                     // jumlah backup harian yang disimpan
+
+var TAB_ABSENSI = 'Absensi';
+var TAB_TERHAPUS = 'Terhapus';
+var TAB_JADWAL = 'Jadwal';
+var TAB_LOG = 'LogJadwal';
+var HEADERS = ['id','engineer','shift','eventType','status','location','notes','timeStr','dateStr','timestampIso','hash','photo','driveUploaded','driveUrl'];
+var HEADERS_DEL = HEADERS.concat(['deletedAt','deletedBy']);
+var HEADERS_JADWAL = ['key','year','month','day','engineer','shift','updatedAt','updatedBy','reason'];
+var HEADERS_LOG = ['waktu','editor','aksi','engineer','tanggal','dari','ke','alasan'];
+var VALID_SHIFTS = ['PAGI','PAGI SOC','BNC+SOC','ONSITE','SIANG','MALAM','OFF','BELAJAR'];
 
 function out_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
-// Jalankan fungsi ini SEKALI dari editor untuk memberi izin & membuat Google Sheet database
-function setup() {
-  var sh = getSheet_(DEFAULT_FOLDER_ID);
-  DriveApp.getFolderById(DEFAULT_FOLDER_ID).getName();
-  Logger.log('Database absensi: ' + sh.getParent().getUrl());
+function nowStr_() {
+  return Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss');
 }
 
-function getSheet_(folderId) {
+/* Jalankan SEKALI dari editor: memberi izin, menyiapkan semua tab Sheet, dan memasang backup harian otomatis */
+function setup() {
+  getTab_(TAB_ABSENSI, HEADERS, DEFAULT_FOLDER_ID);
+  getTab_(TAB_TERHAPUS, HEADERS_DEL, DEFAULT_FOLDER_ID);
+  getTab_(TAB_JADWAL, HEADERS_JADWAL, DEFAULT_FOLDER_ID);
+  getTab_(TAB_LOG, HEADERS_LOG, DEFAULT_FOLDER_ID);
+  DriveApp.getFolderById(DEFAULT_FOLDER_ID).getName();
+  pasangBackupOtomatis();
+  backupHarian();
+  Logger.log('Database absensi: ' + getSS_(DEFAULT_FOLDER_ID).getUrl());
+  Logger.log('Backup harian terpasang (jam 02:00 WIB), tersimpan di folder "Backup Database Absensi".');
+  if (!ADMIN_PIN || ADMIN_PIN === 'GANTI_PIN_ADMIN' || String(ADMIN_PIN).length < 4) {
+    Logger.log('PERINGATAN: ADMIN_PIN belum diatur. Edit baris ADMIN_PIN di bagian atas kode.');
+  }
+}
+
+function getSS_(folderId) {
   var props = PropertiesService.getScriptProperties();
   var ssId = props.getProperty('DB_SHEET_ID');
   var ss = null;
@@ -6793,24 +6058,78 @@ function getSheet_(folderId) {
     props.setProperty('DB_SHEET_ID', ss.getId());
     try { DriveApp.getFileById(ss.getId()).moveTo(DriveApp.getFolderById(folderId || DEFAULT_FOLDER_ID)); } catch (e) {}
   }
-  var sh = ss.getSheetByName(SHEET_NAME);
+  return ss;
+}
+
+function getTab_(name, headers, folderId) {
+  var ss = getSS_(folderId);
+  var sh = ss.getSheetByName(name);
   if (!sh) {
-    sh = ss.getSheets()[0];
-    sh.setName(SHEET_NAME);
-    sh.getRange(1, 1, 1, HEADERS.length).setNumberFormat('@').setValues([HEADERS]).setFontWeight('bold');
+    var first = ss.getSheets()[0];
+    if (name === TAB_ABSENSI && ss.getSheets().length === 1 && first.getLastRow() === 0) {
+      sh = first;
+      sh.setName(name);
+    } else {
+      sh = ss.insertSheet(name);
+    }
+    sh.getRange(1, 1, 1, headers.length).setNumberFormat('@').setValues([headers]).setFontWeight('bold');
     sh.setFrozenRows(1);
   }
   return sh;
 }
 
-function findRow_(sh, id) {
+function appendText_(sh, vals) {
+  for (var k = 0; k < vals.length; k++) vals[k] = (vals[k] === null || vals[k] === undefined) ? '' : String(vals[k]);
+  var r = sh.getLastRow() + 1;
+  if (r > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 200);
+  var range = sh.getRange(r, 1, 1, vals.length);
+  range.setNumberFormat('@');
+  range.setValues([vals]);
+}
+
+function findRow_(sh, id, col) {
   var last = sh.getLastRow();
   if (last < 2) return 0;
-  var ids = sh.getRange(2, 1, last - 1, 1).getValues();
+  var ids = sh.getRange(2, col || 1, last - 1, 1).getValues();
   for (var i = 0; i < ids.length; i++) {
     if (String(ids[i][0]) === String(id)) return i + 2;
   }
   return 0;
+}
+
+/* Cek PIN admin + batasi percobaan salah (5x per 10 menit) */
+function checkPin_(pin) {
+  var cache = CacheService.getScriptCache();
+  var fails = parseInt(cache.get('pin_fails') || '0', 10);
+  if (fails >= 5) return { ok: false, error: 'Terlalu banyak PIN salah. Coba lagi 10 menit lagi.' };
+  if (!ADMIN_PIN || ADMIN_PIN === 'GANTI_PIN_ADMIN' || String(ADMIN_PIN).length < 4) {
+    return { ok: false, error: 'PIN admin belum diatur di Apps Script.' };
+  }
+  if (String(pin) !== String(ADMIN_PIN)) {
+    cache.put('pin_fails', String(fails + 1), 600);
+    return { ok: false, error: 'PIN salah' };
+  }
+  cache.remove('pin_fails');
+  return { ok: true };
+}
+
+function rowToObj_(headers, row) {
+  var o = {};
+  for (var j = 0; j < headers.length; j++) o[headers[j]] = String(row[j]);
+  return o;
+}
+
+/* Pindahkan baris ke tab "Terhapus" (bisa dipulihkan), bukan dihapus permanen */
+function archiveRows_(sh, rows, who) {
+  var del = getTab_(TAB_TERHAPUS, HEADERS_DEL);
+  var ts = nowStr_();
+  rows.sort(function (a, b) { return b - a; });
+  for (var i = 0; i < rows.length; i++) {
+    var vals = sh.getRange(rows[i], 1, 1, HEADERS.length).getValues()[0];
+    vals.push(ts); vals.push(who || '');
+    appendText_(del, vals);
+    sh.deleteRow(rows[i]);
+  }
 }
 
 function doGet(e) {
@@ -6818,8 +6137,9 @@ function doGet(e) {
     var p = (e && e.parameter) || {};
     if (p.token !== API_TOKEN) return out_({ ok: false, error: 'Unauthorized' });
     var action = p.action || 'list';
+
     if (action === 'list') {
-      var sh = getSheet_();
+      var sh = getTab_(TAB_ABSENSI, HEADERS);
       var last = sh.getLastRow();
       var records = [];
       if (last > 1) {
@@ -6827,14 +6147,37 @@ function doGet(e) {
         var start = Math.max(2, last - limit + 1);
         var vals = sh.getRange(start, 1, last - start + 1, HEADERS.length).getValues();
         for (var i = vals.length - 1; i >= 0; i--) {
-          var o = {};
-          for (var j = 0; j < HEADERS.length; j++) o[HEADERS[j]] = String(vals[i][j]);
+          var o = rowToObj_(HEADERS, vals[i]);
           o.driveUploaded = (o.driveUploaded === 'true');
           records.push(o);
         }
       }
       return out_({ ok: true, records: records });
     }
+
+    if (action === 'schedule') {
+      var sj = getTab_(TAB_JADWAL, HEADERS_JADWAL);
+      var lj = sj.getLastRow();
+      var items = [];
+      if (lj > 1) {
+        var vj = sj.getRange(2, 1, lj - 1, HEADERS_JADWAL.length).getValues();
+        for (var a = 0; a < vj.length; a++) items.push(rowToObj_(HEADERS_JADWAL, vj[a]));
+      }
+      return out_({ ok: true, overrides: items });
+    }
+
+    if (action === 'scheduleLog') {
+      var sl = getTab_(TAB_LOG, HEADERS_LOG);
+      var ll = sl.getLastRow();
+      var logs = [];
+      if (ll > 1) {
+        var st = Math.max(2, ll - 99);
+        var vl = sl.getRange(st, 1, ll - st + 1, HEADERS_LOG.length).getValues();
+        for (var b = vl.length - 1; b >= 0; b--) logs.push(rowToObj_(HEADERS_LOG, vl[b]));
+      }
+      return out_({ ok: true, logs: logs });
+    }
+
     return out_({ ok: true, message: 'API Absensi SOC aktif' });
   } catch (err) {
     return out_({ ok: false, error: err.toString() });
@@ -6848,36 +6191,83 @@ function doPost(e) {
     var data = JSON.parse(e.postData.contents);
     if (data.token !== API_TOKEN) return out_({ ok: false, error: 'Unauthorized' });
     var action = data.action || 'upload';
+    var g;
+
+    if (action === 'verifyPin') {
+      g = checkPin_(data.pin);
+      return out_(g);
+    }
 
     if (action === 'addRecord') {
       var rec = data.record || {};
-      var sh = getSheet_(data.folderId);
-      if (findRow_(sh, rec.id)) return out_({ ok: true, duplicate: true });
+      var sh = getTab_(TAB_ABSENSI, HEADERS, data.folderId);
+      if (findRow_(sh, rec.id, 1)) return out_({ ok: true, duplicate: true });
       var photo = String(rec.photo || '');
       if (photo.length > 45000) photo = '';
-      var vals = [rec.id, rec.engineer, rec.shift, rec.eventType, rec.status, rec.location, rec.notes,
-                  rec.timeStr, rec.dateStr, rec.timestampIso, rec.hash, photo, rec.driveUploaded ? 'true' : '', rec.driveUrl || ''];
-      for (var k = 0; k < vals.length; k++) vals[k] = (vals[k] === null || vals[k] === undefined) ? '' : String(vals[k]);
-      var r = sh.getLastRow() + 1;
-      if (r > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 200);
-      var range = sh.getRange(r, 1, 1, HEADERS.length);
-      range.setNumberFormat('@');
-      range.setValues([vals]);
+      appendText_(sh, [rec.id, rec.engineer, rec.shift, rec.eventType, rec.status, rec.location, rec.notes,
+                       rec.timeStr, rec.dateStr, rec.timestampIso, rec.hash, photo, rec.driveUploaded ? 'true' : '', rec.driveUrl || '']);
       return out_({ ok: true });
     }
 
     if (action === 'deleteRecord') {
-      var sh2 = getSheet_(data.folderId);
-      var row = findRow_(sh2, data.id);
-      if (row) sh2.deleteRow(row);
+      g = checkPin_(data.pin);
+      if (!g.ok) return out_(g);
+      var sh2 = getTab_(TAB_ABSENSI, HEADERS, data.folderId);
+      var row = findRow_(sh2, data.id, 1);
+      if (row) archiveRows_(sh2, [row], data.editor);
       return out_({ ok: true });
     }
 
-    if (action === 'clearRecords') {
-      var sh3 = getSheet_(data.folderId);
-      var last3 = sh3.getLastRow();
-      if (last3 > 1) sh3.deleteRows(2, last3 - 1);
+    if (action === 'setSchedule') {
+      g = checkPin_(data.pin);
+      if (!g.ok) return out_(g);
+      var editor = String(data.editor || '').trim();
+      var reason = String(data.reason || '').trim();
+      if (!editor || !reason) return out_({ ok: false, error: 'Nama pengubah dan alasan wajib diisi' });
+      var changes = data.changes || [];
+      if (!changes.length || changes.length > 4) return out_({ ok: false, error: 'Data perubahan tidak valid' });
+      for (var c0 = 0; c0 < changes.length; c0++) {
+        if (VALID_SHIFTS.indexOf(String(changes[c0].to)) < 0) return out_({ ok: false, error: 'Nilai shift tidak valid' });
+      }
+      var shJ = getTab_(TAB_JADWAL, HEADERS_JADWAL, data.folderId);
+      var shL = getTab_(TAB_LOG, HEADERS_LOG, data.folderId);
+      var ts = nowStr_();
+      for (var c = 0; c < changes.length; c++) {
+        var ch = changes[c];
+        var key = ch.year + '-' + ch.month + '-' + ch.engineer + '-' + ch.day;
+        var vals = [key, ch.year, ch.month, ch.day, ch.engineer, ch.to, ts, editor, reason];
+        var rj = findRow_(shJ, key, 1);
+        if (rj) {
+          for (var k = 0; k < vals.length; k++) vals[k] = String(vals[k]);
+          var rg = shJ.getRange(rj, 1, 1, vals.length);
+          rg.setNumberFormat('@');
+          rg.setValues([vals]);
+        } else {
+          appendText_(shJ, vals);
+        }
+        appendText_(shL, [ts, editor, changes.length > 1 ? 'TUKAR SHIFT' : 'UBAH SHIFT', ch.engineer,
+                          ch.day + '/' + ch.month + '/' + ch.year, ch.from, ch.to, reason]);
+      }
       return out_({ ok: true });
+    }
+
+    if (action === 'resetScheduleMonth') {
+      g = checkPin_(data.pin);
+      if (!g.ok) return out_(g);
+      var ed2 = String(data.editor || '').trim();
+      var rs2 = String(data.reason || '').trim();
+      if (!ed2 || !rs2) return out_({ ok: false, error: 'Nama pengubah dan alasan wajib diisi' });
+      var sj2 = getTab_(TAB_JADWAL, HEADERS_JADWAL, data.folderId);
+      var lj2 = sj2.getLastRow();
+      var removed = 0;
+      for (var r2 = lj2; r2 >= 2; r2--) {
+        var yy = String(sj2.getRange(r2, 2).getValue());
+        var mm = String(sj2.getRange(r2, 3).getValue());
+        if (yy === String(data.year) && mm === String(data.month)) { sj2.deleteRow(r2); removed++; }
+      }
+      appendText_(getTab_(TAB_LOG, HEADERS_LOG, data.folderId),
+                  [nowStr_(), ed2, 'RESET BULAN', '-', data.month + '/' + data.year, removed + ' perubahan dibatalkan', 'Kembali ke jadwal resmi', rs2]);
+      return out_({ ok: true, removed: removed });
     }
 
     // action === 'upload' : simpan file (kartu bukti PNG / rekap PDF) ke Google Drive
@@ -6895,12 +6285,12 @@ function doPost(e) {
     var file = targetFolder.createFile(blob);
 
     if (data.recordId) {
-      var sh4 = getSheet_(data.folderId);
-      var row4 = findRow_(sh4, data.recordId);
+      var sh4 = getTab_(TAB_ABSENSI, HEADERS, data.folderId);
+      var row4 = findRow_(sh4, data.recordId, 1);
       if (row4) {
-        var rg = sh4.getRange(row4, 13, 1, 2);
-        rg.setNumberFormat('@');
-        rg.setValues([['true', file.getUrl()]]);
+        var rg4 = sh4.getRange(row4, 13, 1, 2);
+        rg4.setNumberFormat('@');
+        rg4.setValues([['true', file.getUrl()]]);
       }
     }
     return out_({ ok: true, fileId: file.getId(), url: file.getUrl(), name: file.getName() });
@@ -6909,6 +6299,30 @@ function doPost(e) {
   } finally {
     try { lock.releaseLock(); } catch (e2) {}
   }
+}
+
+/* ===== BACKUP OTOMATIS HARIAN ===== */
+function backupHarian() {
+  var ssId = PropertiesService.getScriptProperties().getProperty('DB_SHEET_ID');
+  if (!ssId) return;
+  var root = DriveApp.getFolderById(DEFAULT_FOLDER_ID);
+  var it = root.getFoldersByName('Backup Database Absensi');
+  var folder = it.hasNext() ? it.next() : root.createFolder('Backup Database Absensi');
+  var stamp = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd_HH-mm');
+  DriveApp.getFileById(ssId).makeCopy('Backup Absensi ' + stamp, folder);
+  var files = folder.getFiles();
+  var list = [];
+  while (files.hasNext()) { var f = files.next(); list.push({ f: f, t: f.getDateCreated().getTime() }); }
+  list.sort(function (a, b) { return b.t - a.t; });
+  for (var i = BACKUP_KEEP; i < list.length; i++) list[i].f.setTrashed(true);
+}
+
+function pasangBackupOtomatis() {
+  var ts = ScriptApp.getProjectTriggers();
+  for (var i = 0; i < ts.length; i++) {
+    if (ts[i].getHandlerFunction() === 'backupHarian') ScriptApp.deleteTrigger(ts[i]);
+  }
+  ScriptApp.newTrigger('backupHarian').timeBased().everyDays(1).atHour(2).inTimezone(TZ).create();
 }`;
       navigator.clipboard.writeText(code).then(() => {
         showToast('📋 Kode Apps Script berhasil disalin ke clipboard!');
@@ -7153,9 +6567,388 @@ function doPost(e) {
 
     function startAttendanceSync() {
       loadAttendanceFromServer();
+      loadScheduleOverrides();
       if (attSyncTimer) clearInterval(attSyncTimer);
-      attSyncTimer = setInterval(() => loadAttendanceFromServer(), 30000);
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) loadAttendanceFromServer(); });
+      attSyncTimer = setInterval(() => { loadAttendanceFromServer(); loadScheduleOverrides(); }, 30000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadAttendanceFromServer(); loadScheduleOverrides(); } });
+    }
+
+    /* ==========================================================================
+       ADMIN (PIN), KUNCI JADWAL, RIWAYAT PERUBAHAN & KONFIRMASI PRESENSI
+       ========================================================================== */
+    const ADMIN_SESSION_MS = 10 * 60 * 1000;
+    const SHIFT_CHOICES = ['PAGI SOC', 'BNC+SOC', 'ONSITE', 'SIANG', 'MALAM', 'OFF'];
+    let adminPin = null, adminName = '', adminUntil = 0, adminTimer = null, adminResolver = null;
+    let shiftEditCtx = null;
+    let pendingAttendance = null;
+    let confirmBusy = false;
+
+    function isAdminUnlocked() { return !!adminPin && Date.now() < adminUntil; }
+
+    function refreshLockUI() {
+      const unlocked = isAdminUnlocked();
+      const btn = document.getElementById('btnScheduleLock');
+      const hint = document.getElementById('scheduleLockHint');
+      if (btn) btn.textContent = unlocked ? '🔓 Kunci Lagi' : '🔒 Buka Kunci';
+      if (hint) hint.textContent = unlocked
+        ? '🔓 Mode edit aktif (' + adminName + ') — klik sel jadwal untuk ubah / tukar shift'
+        : '🔒 Jadwal terkunci — perubahan butuh PIN admin';
+    }
+
+    function lockAdmin() {
+      adminPin = null; adminUntil = 0;
+      clearTimeout(adminTimer);
+      refreshLockUI();
+    }
+
+    function touchAdminSession() {
+      adminUntil = Date.now() + ADMIN_SESSION_MS;
+      clearTimeout(adminTimer);
+      adminTimer = setTimeout(() => { lockAdmin(); showToast('🔒 Mode admin otomatis terkunci kembali'); }, ADMIN_SESSION_MS);
+      refreshLockUI();
+    }
+
+    function ensureAdmin() {
+      if (isAdminUnlocked()) { touchAdminSession(); return Promise.resolve({ pin: adminPin, name: adminName }); }
+      if (!getDriveConfig().webhookUrl) {
+        showToast('❌ Belum terhubung ke Google Sheets (Web App URL kosong)');
+        return Promise.resolve(null);
+      }
+      return new Promise(resolve => {
+        adminResolver = resolve;
+        let saved = '';
+        try { saved = localStorage.getItem('nexus_admin_name') || ''; } catch (e) {}
+        document.getElementById('adminName').value = adminName || saved;
+        document.getElementById('adminPinInput').value = '';
+        document.getElementById('adminPinError').textContent = '';
+        document.getElementById('adminPinModalBackdrop').classList.add('active');
+        setTimeout(() => document.getElementById(document.getElementById('adminName').value ? 'adminPinInput' : 'adminName').focus(), 60);
+      });
+    }
+
+    function cancelAdminPin() {
+      document.getElementById('adminPinModalBackdrop').classList.remove('active');
+      if (adminResolver) { adminResolver(null); adminResolver = null; }
+    }
+
+    async function submitAdminPin() {
+      const name = document.getElementById('adminName').value.trim();
+      const pin = document.getElementById('adminPinInput').value.trim();
+      const errEl = document.getElementById('adminPinError');
+      const btn = document.getElementById('btnAdminPinOk');
+      if (!name) { errEl.textContent = 'Isi nama Anda dulu.'; return; }
+      if (!pin) { errEl.textContent = 'Isi PIN admin.'; return; }
+      btn.disabled = true; errEl.textContent = 'Memeriksa...';
+      try {
+        const json = await postToAttendanceBridge({ action: 'verifyPin', pin: pin });
+        if (!json.ok) { errEl.textContent = '❌ ' + (json.error || 'PIN salah'); btn.disabled = false; return; }
+        adminPin = pin; adminName = name;
+        try { localStorage.setItem('nexus_admin_name', name); } catch (e) {}
+        touchAdminSession();
+        document.getElementById('adminPinModalBackdrop').classList.remove('active');
+        btn.disabled = false;
+        if (adminResolver) { adminResolver({ pin: pin, name: name }); adminResolver = null; }
+      } catch (err) {
+        errEl.textContent = '❌ Gagal terhubung: ' + err.message;
+        btn.disabled = false;
+      }
+    }
+
+    function toggleScheduleLock() {
+      if (isAdminUnlocked()) { lockAdmin(); showToast('🔒 Jadwal dikunci kembali'); }
+      else ensureAdmin();
+    }
+
+    /* ---- Sinkron perubahan jadwal dari Google Sheets ---- */
+    async function loadScheduleOverrides() {
+      const cfg = getDriveConfig();
+      if (!cfg.webhookUrl) return;
+      try {
+        const sep = cfg.webhookUrl.includes('?') ? '&' : '?';
+        const res = await fetch(cfg.webhookUrl + sep + 'action=schedule&token=' + encodeURIComponent(SHARED_API_TOKEN) + '&_=' + Date.now());
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Gagal memuat jadwal');
+        const map = {};
+        (json.overrides || []).forEach(o => {
+          map[overrideKey(parseInt(o.year, 10), parseInt(o.month, 10), o.engineer, parseInt(o.day, 10))] =
+            { shift: o.shift, by: o.updatedBy, reason: o.reason, at: o.updatedAt };
+        });
+        const changed = JSON.stringify(map) !== JSON.stringify(scheduleOverrides);
+        scheduleOverrides = map;
+        try { localStorage.setItem('nexus_sched_overrides', JSON.stringify(map)); } catch (e) {}
+        if (changed) { renderShiftSchedule(); updateActiveAttendanceBanner(); updateAttendanceHint(); }
+      } catch (err) {
+        console.warn('Gagal memuat perubahan jadwal:', err);
+      }
+    }
+
+    /* ---- Editor shift (ubah / tukar) ---- */
+    async function openShiftEditor(eng, year, month, day) {
+      const admin = await ensureAdmin();
+      if (!admin) return;
+      const schedule = getScheduleForMonth(year, month);
+      const cur = (schedule[eng] && schedule[eng][day]) || 'OFF';
+      shiftEditCtx = { eng: eng, year: year, month: month, day: day, cur: cur };
+      document.getElementById('shiftEditTitle').textContent = 'Ubah Shift — ' + eng;
+      document.getElementById('shiftEditCurrent').innerHTML =
+        'Tanggal <strong>' + day + '/' + month + '/' + year + '</strong> · shift sekarang: <strong>' + escapeHtml(cur) + '</strong>';
+      const newSel = document.getElementById('shiftEditNew');
+      newSel.innerHTML = SHIFT_CHOICES.map(s => '<option value="' + s + '"' + (s === cur ? ' selected' : '') + '>' + s + '</option>').join('');
+      newSel.disabled = false;
+      const swapSel = document.getElementById('shiftEditSwap');
+      swapSel.innerHTML = '<option value="">— Tidak tukar, hanya ubah shift —</option>' +
+        ENGINEERS.filter(e => e !== eng).map(e => '<option value="' + e + '">' + e + ' (' + escapeHtml((schedule[e] && schedule[e][day]) || 'OFF') + ')</option>').join('');
+      document.getElementById('shiftEditReason').value = '';
+      document.getElementById('shiftEditError').textContent = '';
+      document.getElementById('shiftEditModalBackdrop').classList.add('active');
+    }
+
+    function onShiftSwapChange() {
+      const ctx = shiftEditCtx; if (!ctx) return;
+      const sw = document.getElementById('shiftEditSwap').value;
+      const newSel = document.getElementById('shiftEditNew');
+      if (sw) {
+        const other = (getScheduleForMonth(ctx.year, ctx.month)[sw] || {})[ctx.day] || 'OFF';
+        if (!SHIFT_CHOICES.includes(other)) newSel.innerHTML += '<option value="' + other + '">' + other + '</option>';
+        newSel.value = other; newSel.disabled = true;
+      } else { newSel.disabled = false; newSel.value = ctx.cur; }
+    }
+
+    function closeShiftEditor() {
+      document.getElementById('shiftEditModalBackdrop').classList.remove('active');
+      shiftEditCtx = null;
+    }
+
+    async function saveShiftEdit() {
+      const ctx = shiftEditCtx; if (!ctx) return;
+      const errEl = document.getElementById('shiftEditError');
+      const reason = document.getElementById('shiftEditReason').value.trim();
+      const sw = document.getElementById('shiftEditSwap').value;
+      const newShift = document.getElementById('shiftEditNew').value;
+      if (reason.length < 5) { errEl.textContent = 'Alasan wajib diisi (min. 5 huruf).'; return; }
+      if (!isAdminUnlocked()) { errEl.textContent = 'Sesi admin habis, tutup lalu buka lagi.'; return; }
+      const schedule = getScheduleForMonth(ctx.year, ctx.month);
+      const base = { year: ctx.year, month: ctx.month, day: ctx.day };
+      let changes;
+      if (sw) {
+        const otherShift = (schedule[sw] && schedule[sw][ctx.day]) || 'OFF';
+        if (otherShift === ctx.cur) { errEl.textContent = 'Shift kedua engineer sama, tidak ada yang ditukar.'; return; }
+        changes = [
+          Object.assign({ engineer: ctx.eng, from: ctx.cur, to: otherShift }, base),
+          Object.assign({ engineer: sw, from: otherShift, to: ctx.cur }, base)
+        ];
+      } else {
+        if (newShift === ctx.cur) { errEl.textContent = 'Shift tidak berubah.'; return; }
+        changes = [Object.assign({ engineer: ctx.eng, from: ctx.cur, to: newShift }, base)];
+      }
+      const btn = document.getElementById('btnShiftEditSave');
+      btn.disabled = true; errEl.textContent = 'Menyimpan...';
+      try {
+        const json = await postToAttendanceBridge({ action: 'setSchedule', pin: adminPin, editor: adminName, reason: reason, changes: changes });
+        if (!json.ok) {
+          errEl.textContent = '❌ ' + (json.error || 'Gagal menyimpan');
+          if (/PIN/i.test(json.error || '')) lockAdmin();
+          btn.disabled = false; return;
+        }
+        const at = new Date().toLocaleString('id-ID');
+        changes.forEach(c => {
+          scheduleOverrides[overrideKey(c.year, c.month, c.engineer, c.day)] = { shift: c.to, by: adminName, reason: reason, at: at };
+        });
+        try { localStorage.setItem('nexus_sched_overrides', JSON.stringify(scheduleOverrides)); } catch (e) {}
+        closeShiftEditor();
+        renderShiftSchedule(); updateAttendanceHint();
+        showToast(sw ? '🔁 Tukar shift tersimpan: ' + ctx.eng + ' ↔ ' + sw : '✅ Shift ' + ctx.eng + ' diubah ke ' + changes[0].to + ' (tercatat di log)');
+      } catch (err) {
+        errEl.textContent = '❌ Gagal terhubung: ' + err.message;
+      }
+      btn.disabled = false;
+    }
+
+    async function resetMonthRotation() {
+      const admin = await ensureAdmin();
+      if (!admin) return;
+      const [yearStr, monthStr] = document.getElementById('shiftMonthSelect').value.split('-');
+      const year = parseInt(yearStr, 10), month = parseInt(monthStr, 10);
+      if (!confirm('Kembalikan jadwal bulan ini ke jadwal resmi?\n\nSemua perubahan / tukar shift di bulan ini dibatalkan (tetap tercatat di riwayat).')) return;
+      const reason = prompt('Alasan reset jadwal (wajib):');
+      if (!reason || reason.trim().length < 5) { showToast('Reset dibatalkan: alasan wajib diisi'); return; }
+      try {
+        const json = await postToAttendanceBridge({ action: 'resetScheduleMonth', pin: admin.pin, editor: admin.name, reason: reason.trim(), year: year, month: month });
+        if (!json.ok) throw new Error(json.error || 'Gagal');
+        Object.keys(scheduleOverrides).forEach(k => {
+          const parts = k.split('-');
+          if (parseInt(parts[0], 10) === year && parseInt(parts[1], 10) === month) delete scheduleOverrides[k];
+        });
+        try { localStorage.setItem('nexus_sched_overrides', JSON.stringify(scheduleOverrides)); } catch (e) {}
+        renderShiftSchedule(); updateAttendanceHint();
+        showToast('Jadwal bulan ini dikembalikan ke jadwal resmi');
+      } catch (err) {
+        showToast('❌ Gagal reset: ' + err.message);
+        if (/PIN/i.test(err.message)) lockAdmin();
+      }
+    }
+
+    /* ---- Riwayat perubahan jadwal (bisa dilihat semua orang) ---- */
+    async function openScheduleLog() {
+      const body = document.getElementById('scheduleLogBody');
+      document.getElementById('scheduleLogModalBackdrop').classList.add('active');
+      const cfg = getDriveConfig();
+      if (!cfg.webhookUrl) { body.textContent = 'Belum terhubung ke Google Sheets.'; return; }
+      body.textContent = 'Memuat...';
+      try {
+        const sep = cfg.webhookUrl.includes('?') ? '&' : '?';
+        const res = await fetch(cfg.webhookUrl + sep + 'action=scheduleLog&token=' + encodeURIComponent(SHARED_API_TOKEN) + '&_=' + Date.now());
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Gagal memuat');
+        if (!json.logs.length) { body.textContent = 'Belum ada perubahan jadwal. Semua shift sesuai jadwal resmi.'; return; }
+        body.innerHTML = '<table style="width:100%; border-collapse:collapse; min-width:640px;"><thead><tr style="text-align:left; color:var(--text-dim);">' +
+          '<th style="padding:6px;">Waktu</th><th>Oleh</th><th>Aksi</th><th>Engineer</th><th>Tanggal</th><th>Perubahan</th><th>Alasan</th></tr></thead><tbody>' +
+          json.logs.map(l => '<tr style="border-top:1px solid var(--border-subtle);"><td style="padding:6px; white-space:nowrap;">' + escapeHtml(l.waktu) + '</td><td>' + escapeHtml(l.editor) +
+            '</td><td>' + escapeHtml(l.aksi) + '</td><td>' + escapeHtml(l.engineer) + '</td><td>' + escapeHtml(l.tanggal) + '</td><td>' +
+            escapeHtml(l.dari) + ' → ' + escapeHtml(l.ke) + '</td><td>' + escapeHtml(l.alasan) + '</td></tr>').join('') + '</tbody></table>';
+      } catch (err) {
+        body.textContent = '❌ Gagal memuat riwayat: ' + err.message;
+      }
+    }
+    function closeScheduleLog() { document.getElementById('scheduleLogModalBackdrop').classList.remove('active'); }
+
+    /* ---- Petunjuk jadwal di form presensi ---- */
+    function getTodayScheduleFor(eng) {
+      const n = new Date();
+      const s = getScheduleForMonth(n.getFullYear(), n.getMonth() + 1);
+      return (s[eng] && s[eng][n.getDate()]) || '';
+    }
+    function scheduleToAttShift(v) {
+      v = String(v || '').toUpperCase();
+      if (v === 'SIANG') return 'SIANG';
+      if (v === 'MALAM') return 'MALAM';
+      if (['PAGI', 'PAGI SOC', 'BNC+SOC', 'ONSITE'].includes(v)) return 'PAGI';
+      return '';
+    }
+    function updateAttendanceHint() {
+      const el = document.getElementById('attScheduleHint');
+      if (!el) return;
+      const eng = document.getElementById('attEngineer').value;
+      el.textContent = eng ? ('📅 Jadwal hari ini untuk ' + eng + ': ' + (getTodayScheduleFor(eng) || '-')) : '';
+    }
+
+    function clearAttendancePhoto() {
+      currentPhotoDataUrl = null;
+      currentPhotoMeta = null;
+      const prev = document.getElementById('snapPreviewImg');
+      if (prev) prev.style.display = 'none';
+      const ph = document.getElementById('cameraPlaceholder');
+      if (ph) ph.style.display = 'block';
+      const tag = document.getElementById('liveStampTag');
+      if (tag) tag.textContent = '[LIVE STAMP READY]';
+    }
+
+    /* ---- Layar konfirmasi sebelum presensi disimpan ---- */
+    function openAttendanceConfirm(eventType) {
+      const eng = document.getElementById('attEngineer').value;
+      const shift = document.getElementById('attShift').value;
+      const status = document.getElementById('attStatus').value;
+      const loc = document.getElementById('attLocation').value;
+      const notes = document.getElementById('attNotes').value.trim();
+      if (!eng) { showToast('⚠️ Pilih nama engineer dulu'); document.getElementById('attEngineer').focus(); return; }
+      if (!shift) { showToast('⚠️ Pilih shift dulu'); document.getElementById('attShift').focus(); return; }
+      if (!currentPhotoDataUrl) { showToast('📸 Foto bukti wajib: jepret foto atau upload dulu'); return; }
+
+      const warnings = [];
+      let blocking = false;
+      const meta = currentPhotoMeta;
+      if (!meta || meta.eng !== eng || meta.shift !== shift || meta.loc !== loc) {
+        blocking = true;
+        warnings.push({ cls: 'bad', text: '⛔ Tulisan (stempel) di foto: <strong>' + escapeHtml(meta ? meta.eng + ' / ' + meta.shift : '-') +
+          '</strong>, sedangkan pilihan sekarang: <strong>' + escapeHtml(eng + ' / ' + shift) + '</strong>. Data harus sama dengan foto — klik <strong>Ulangi Foto</strong>.' });
+      }
+      const nowD = new Date();
+      if (eventType === 'CLOCK_IN') {
+        const sched = getTodayScheduleFor(eng);
+        const expected = scheduleToAttShift(sched);
+        if (sched && expected !== shift) {
+          warnings.push({ cls: 'amber', text: '⚠️ Jadwal hari ini untuk <strong>' + escapeHtml(eng) + '</strong>: <strong>' + escapeHtml(sched) +
+            '</strong>, Anda memilih shift <strong>' + escapeHtml(shift) + '</strong>. Kalau ini tukar shift, pastikan sudah dicatat admin di menu Jadwal.' });
+        }
+      }
+      const mine = attendanceRecords.filter(r => r.engineer === eng);
+      const last = mine[0];
+      if (last) {
+        const ageH = (nowD.getTime() - new Date(last.timestampIso).getTime()) / 3600000;
+        if (last.eventType === eventType && ageH < 16) {
+          warnings.push({ cls: 'amber', text: '⚠️ ' + escapeHtml(eng) + ' sudah <strong>' + (eventType === 'CLOCK_IN' ? 'Clock-In' : 'Clock-Out') +
+            '</strong> pukul ' + escapeHtml(last.timeStr) + ' (' + escapeHtml(last.dateStr) + '). Pastikan ini bukan absen ganda.' });
+        }
+      }
+      if (eventType === 'CLOCK_OUT' && (!last || last.eventType !== 'CLOCK_IN')) {
+        warnings.push({ cls: 'amber', text: '⚠️ Belum ada Clock-In tercatat untuk ' + escapeHtml(eng) + ' sebelum Clock-Out ini.' });
+      }
+
+      pendingAttendance = { eventType: eventType, eng: eng, shift: shift, status: status, loc: loc, notes: notes };
+      const row = (k, v) => '<div class="confirm-row"><div class="k">' + k + '</div><div class="v">' + v + '</div></div>';
+      const isIn = eventType === 'CLOCK_IN';
+      document.getElementById('attConfirmBody').innerHTML =
+        '<div style="display:flex; gap:14px; flex-wrap:wrap;">' +
+          '<img src="' + currentPhotoDataUrl + '" style="width:180px; max-width:100%; align-self:flex-start; border-radius:8px; border:1px solid var(--border-subtle);">' +
+          '<div style="flex:1; min-width:220px;">' +
+            row('Aksi', isIn ? '🟢 CLOCK-IN (Masuk)' : '🔴 CLOCK-OUT (Pulang)') +
+            row('Engineer', '<span style="font-size:20px; color:#38bdf8;">' + escapeHtml(eng) + '</span>') +
+            row('Shift', '<span style="font-size:18px; color:#fbbf24;">' + escapeHtml(shift) + '</span>') +
+            row('Waktu', escapeHtml(nowD.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + ' — ' + nowD.toLocaleTimeString('id-ID') + ' WIB')) +
+            row('Status', escapeHtml(status)) +
+            row('Lokasi', escapeHtml(loc)) +
+            row('Catatan', escapeHtml(notes || (isIn ? 'Mulai shift kerja.' : 'Selesai shift kerja.'))) +
+          '</div>' +
+        '</div>' + warnings.map(w => '<div class="confirm-warn ' + w.cls + '">' + w.text + '</div>').join('');
+
+      const hasDrive = !!getDriveConfig().webhookUrl;
+      const chk = document.getElementById('confirmUploadDrive');
+      chk.checked = hasDrive && document.getElementById('attAutoUploadDrive').checked;
+      chk.disabled = !hasDrive;
+      const btn = document.getElementById('btnConfirmSave');
+      btn.disabled = blocking;
+      btn.style.opacity = blocking ? '0.45' : '1';
+      confirmBusy = false;
+      document.getElementById('attConfirmModalBackdrop').classList.add('active');
+    }
+
+    function closeAttendanceConfirm() {
+      document.getElementById('attConfirmModalBackdrop').classList.remove('active');
+      pendingAttendance = null;
+    }
+
+    function retakeFromConfirm() {
+      closeAttendanceConfirm();
+      clearAttendancePhoto();
+      const cam = document.getElementById('viewfinderContainer');
+      if (cam) cam.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('Foto dihapus — silakan jepret ulang');
+      if (typeof startWebcam === 'function') startWebcam();
+    }
+
+    async function submitAttendanceConfirm() {
+      if (!pendingAttendance || confirmBusy) return;
+      confirmBusy = true;
+      const snap = pendingAttendance;
+      const upload = document.getElementById('confirmUploadDrive').checked;
+      document.getElementById('attConfirmModalBackdrop').classList.remove('active');
+      pendingAttendance = null;
+      try { await recordAttendance(snap, { uploadDrive: upload }); }
+      finally { confirmBusy = false; }
+    }
+
+    /* ---- Backup manual riwayat presensi (CSV) ---- */
+    function downloadAttendanceBackup() {
+      const cols = ['id', 'engineer', 'shift', 'eventType', 'status', 'location', 'notes', 'dateStr', 'timeStr', 'timestampIso', 'hash', 'driveUploaded'];
+      const esc = v => '"' + String(v === undefined || v === null ? '' : v).replace(/"/g, '""') + '"';
+      const lines = [cols.join(',')].concat(attendanceRecords.map(r => cols.map(c => esc(r[c])).join(',')));
+      const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'backup_presensi_' + localIsoDate(new Date()) + '.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      showToast('💾 Backup CSV diunduh (' + attendanceRecords.length + ' baris)');
     }
 
     /* ==========================================================================
@@ -8185,409 +7978,12 @@ function doPost(e) {
       card.classList.toggle('collapsed');
     }
 
-    /* IOC Extractor */
-    let extractedIocStore = [];
-    const REGEX_RULES = {
-      ipv4: /\b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\b/g,
-      sha256: /\b[a-fA-F0-9]{64}\b/g,
-      sha1: /\b[a-fA-F0-9]{40}\b/g,
-      md5: /\b[a-fA-F0-9]{32}\b/g,
-      cve: /\bCVE-\d{4}-\d{4,7}\b/gi,
-      email: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g,
-      url: /\b(?:https?|ftp|hxxps?):\/\/[^\s/$.?#].[^\s]*\b/gi,
-      domain: /\b(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+(?:com|net|org|io|xyz|ru|cn|biz|info|top|cc|online|site|app|dev|me|co|us|uk|gov|edu|mil)\b/gi
-    };
-
-    function defangText(str) {
-      if (!str) return '';
-      return str.replace(/https?:\/\//gi, m => m.replace('http', 'hxxp')).replace(/@/g, '[@]').replace(/\./g, '[.]');
-    }
-    function refangText(str) {
-      if (!str) return '';
-      return str.replace(/hxxps?:\/\//gi, m => m.replace('hxxp', 'http')).replace(/\[@\]/g, '@').replace(/\[\.\]/g, '.');
-    }
-
-    function processIocs() {
-      const raw = document.getElementById('iocRawInput').value;
-      const shouldDefang = document.getElementById('iocDefangOnExtract').checked;
-      const normalized = refangText(raw);
-      extractedIocStore = [];
-      const seen = new Set();
-
-      function addMatches(regex, type) {
-        const matches = normalized.match(regex) || [];
-        matches.forEach(item => {
-          const clean = item.trim();
-          const key = `${type}:${clean.toLowerCase()}`;
-          if (!seen.has(key)) {
-            seen.add(key);
-            extractedIocStore.push({ type, raw: clean, display: shouldDefang ? defangText(clean) : clean });
-          }
-        });
-      }
-
-      addMatches(REGEX_RULES.cve, 'cve');
-      addMatches(REGEX_RULES.sha256, 'hash');
-      addMatches(REGEX_RULES.sha1, 'hash');
-      addMatches(REGEX_RULES.md5, 'hash');
-      addMatches(REGEX_RULES.url, 'url');
-      addMatches(REGEX_RULES.email, 'email');
-      addMatches(REGEX_RULES.ipv4, 'ipv4');
-      addMatches(REGEX_RULES.domain, 'domain');
-
-      renderIocTable('all');
-      updateIocStats();
-      showToast(`Ekstraksi selesai: ${extractedIocStore.length} IOC`);
-    }
-
-    function updateIocStats() {
-      const counts = { ipv4: 0, domain: 0, url: 0, hash: 0, cve: 0, email: 0 };
-      extractedIocStore.forEach(i => { if (counts[i.type] !== undefined) counts[i.type]++; });
-
-      document.getElementById('statIpv4').innerText = counts.ipv4;
-      document.getElementById('statDomains').innerText = counts.domain + counts.url;
-      document.getElementById('statHashes').innerText = counts.hash;
-      document.getElementById('statCves').innerText = counts.cve;
-      document.getElementById('statEmails').innerText = counts.email;
-      document.getElementById('statTotalIocs').innerText = extractedIocStore.length;
-      document.getElementById('tabCountAll').innerText = extractedIocStore.length;
-      document.getElementById('tabCountIpv4').innerText = counts.ipv4;
-      document.getElementById('tabCountDomain').innerText = counts.domain;
-      document.getElementById('tabCountUrl').innerText = counts.url;
-      document.getElementById('tabCountHash').innerText = counts.hash;
-      document.getElementById('tabCountCve').innerText = counts.cve;
-      document.getElementById('tabCountEmail').innerText = counts.email;
-      document.getElementById('iocExportBtns').style.display = extractedIocStore.length > 0 ? 'flex' : 'none';
-    }
-
-    function renderIocTable(filterType = 'all') {
-      const tbody = document.getElementById('iocTableBody');
-      const filtered = filterType === 'all' ? extractedIocStore : extractedIocStore.filter(i => i.type === filterType);
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--text-dim); padding:24px;">Tidak ada IOC dalam kategori ini.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = filtered.map(item => `
-        <tr>
-          <td><span class="badge badge-primary">${item.type.toUpperCase()}</span></td>
-          <td><span class="mono" style="font-weight:600;">${escapeHtml(item.display)}</span></td>
-          <td style="text-align:right;">
-            <button class="btn btn-secondary btn-xs" onclick="copyTextDirect('${escapeHtml(item.display)}')">Copy</button>
-            <button class="btn btn-outline btn-xs" onclick="pivotFromTable('${escapeHtml(item.raw)}')">Pivot</button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function clearIocInput() {
-      document.getElementById('iocRawInput').value = '';
-      extractedIocStore = [];
-      renderIocTable('all');
-      updateIocStats();
-    }
-
-    document.querySelectorAll('#iocCategoryTabs .sub-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('#iocCategoryTabs .sub-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        renderIocTable(tab.getAttribute('data-filter'));
-      });
-    });
-
-    function pivotFromTable(val) {
-      switchTab('osint-pivot');
-      document.getElementById('osintTargetInput').value = val;
-      generateOsintPivots();
-    }
-
-    function exportIocs(format) {
-      if (extractedIocStore.length === 0) return;
-      let output = '';
-      if (format === 'json') output = JSON.stringify(extractedIocStore, null, 2);
-      else if (format === 'csv') output = "Type,IOC_Value\n" + extractedIocStore.map(i => `"${i.type}","${i.display}"`).join("\n");
-      else if (format === 'txt') output = extractedIocStore.map(i => i.display).join("\n");
-
-      const blob = new Blob([output], { type: 'text/plain' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `iocs_${Date.now()}.${format}`;
-      a.click();
-      showToast(`Exported ${format.toUpperCase()}`);
-    }
-
-    /* Defanger */
-    function runDefangAction(action) {
-      const input = document.getElementById('defangInput').value;
-      const result = action === 'defang' ? defangText(input) : refangText(input);
-      document.getElementById('defangOutput').innerText = result || '-';
-      showToast(action === 'defang' ? 'Indikator di-defang' : 'Indikator di-refang');
-    }
-    function clearDefang() {
-      document.getElementById('defangInput').value = '';
-      document.getElementById('defangOutput').innerText = '-';
-    }
-
-    /* OSINT Pivot */
-    function generateOsintPivots() {
-      const raw = document.getElementById('osintTargetInput').value.trim();
-      const val = refangText(raw);
-      const container = document.getElementById('osintPivotContainer');
-      const badge = document.getElementById('osintDetectedType');
-      if (!val) return;
-
-      let type = 'IP';
-      if (/^[a-fA-F0-9]{32,64}$/.test(val)) type = 'Hash';
-      else if (/^CVE-\d{4}-\d+/i.test(val)) type = 'CVE';
-      else if (/^https?:\/\//i.test(val) || val.includes('.')) type = 'Domain';
-
-      badge.innerText = `Tipe: ${type}`;
-      const pivots = [];
-      if (type === 'IP') {
-        pivots.push({ name: 'VirusTotal', url: `https://www.virustotal.com/gui/ip-address/${val}` });
-        pivots.push({ name: 'AbuseIPDB', url: `https://www.abuseipdb.com/check/${val}` });
-        pivots.push({ name: 'Shodan', url: `https://www.shodan.io/host/${val}` });
-        pivots.push({ name: 'Censys', url: `https://search.censys.io/hosts/${val}` });
-        pivots.push({ name: 'Talos', url: `https://talosintelligence.com/reputation_center/lookup?search=${val}` });
-        pivots.push({ name: 'Greynoise', url: `https://viz.greynoise.io/ip/${val}` });
-      } else if (type === 'Hash') {
-        pivots.push({ name: 'VirusTotal', url: `https://www.virustotal.com/gui/file/${val}` });
-        pivots.push({ name: 'MalwareBazaar', url: `https://bazaar.abuse.ch/sample/${val}/` });
-        pivots.push({ name: 'ThreatFox', url: `https://threatfox.abuse.ch/browse.php?search=ioc%3A${val}` });
-        pivots.push({ name: 'Hybrid Analysis', url: `https://www.hybrid-analysis.com/search?query=${val}` });
-      } else if (type === 'Domain') {
-        const clean = val.replace(/^https?:\/\//i, '').split('/')[0];
-        pivots.push({ name: 'VirusTotal', url: `https://www.virustotal.com/gui/domain/${clean}` });
-        pivots.push({ name: 'URLScan.io', url: `https://urlscan.io/domain/${clean}` });
-        pivots.push({ name: 'WHOIS', url: `https://whois.domaintools.com/${clean}` });
-      }
-
-      container.innerHTML = pivots.map(p => `
-        <a href="${p.url}" target="_blank" rel="noopener noreferrer" style="background:rgba(14,20,36,0.85); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:10px; display:flex; align-items:center; justify-content:center; gap:6px; color:var(--text-main); text-decoration:none; font-size:12px; font-weight:600;">
-          <span>${p.name} ↗</span>
-        </a>
-      `).join('');
-    }
-
-    /* Decoder */
-    function runLiveDecoder() {
-      const input = document.getElementById('decoderInput').value;
-      if (!input) {
-        ['outBase64', 'outUrl', 'outHex', 'outRot13'].forEach(id => document.getElementById(id).innerText = '-');
-        return;
-      }
-      try { document.getElementById('outBase64').innerText = atob(input.trim().replace(/\s+/g, '')); } catch (e) { document.getElementById('outBase64').innerText = '[Invalid Base64]'; }
-      try { document.getElementById('outUrl').innerText = decodeURIComponent(input); } catch (e) { document.getElementById('outUrl').innerText = unescape(input); }
-      try {
-        const hex = input.replace(/(0x|\\x|:|\s)/g, '');
-        let str = '';
-        for (let i = 0; i < hex.length; i += 2) str += String.fromCharCode(parseInt(hex.substr(i, 2), 16));
-        document.getElementById('outHex').innerText = str || '[Invalid Hex]';
-      } catch (e) { document.getElementById('outHex').innerText = '[Invalid Hex]'; }
-
-      document.getElementById('outRot13').innerText = input.replace(/[a-zA-Z]/g, c => {
-        const code = c.charCodeAt(0);
-        return String.fromCharCode((code <= 90 ? 65 : 97) + (code - (code <= 90 ? 65 : 97) + 13) % 26);
-      });
-      runXorDecrypt();
-    }
-    function runXorDecrypt() {
-      const input = document.getElementById('decoderInput').value;
-      const keyStr = document.getElementById('xorKeyInput').value;
-      const out = document.getElementById('outXor');
-      if (!input || !keyStr) return;
-      let key = keyStr.startsWith('0x') ? String.fromCharCode(parseInt(keyStr, 16)) : keyStr;
-      let res = '';
-      for (let i = 0; i < input.length; i++) res += String.fromCharCode(input.charCodeAt(i) ^ key.charCodeAt(i % key.length));
-      out.innerText = res;
-    }
-    function clearDecoder() { document.getElementById('decoderInput').value = ''; runLiveDecoder(); }
-
-    /* JWT */
-    function parseJwtToken() {
-      const raw = document.getElementById('jwtRawInput').value.trim();
-      const parts = raw.split('.');
-      if (parts.length < 2) return;
-      try {
-        const header = JSON.parse(atob(parts[0].replace(/-/g, '+').replace(/_/g, '/')));
-        const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
-        document.getElementById('jwtHeaderOut').innerText = JSON.stringify(header, null, 2);
-        document.getElementById('jwtPayloadOut').innerText = JSON.stringify(payload, null, 2);
-        document.getElementById('jwtAnalysisVerdict').innerHTML = `Algorithm: <b>${header.alg || 'none'}</b> | Expiry: <b>${payload.exp ? new Date(payload.exp * 1000).toUTCString() : 'None'}</b>`;
-      } catch (e) { }
-    }
-
-    /* PowerShell */
-    function deobfuscatePowerShell() {
-      const raw = document.getElementById('psRawInput').value;
-      if (!raw) return;
-      let clean = raw;
-      const b64Match = raw.match(/(?:-enc|-encodedcommand|-e)\s+([A-Za-z0-9+/=]+)/i);
-      if (b64Match) {
-        try {
-          const binStr = atob(b64Match[1]);
-          let utf16Str = '';
-          for (let i = 0; i < binStr.length; i += 2) utf16Str += binStr[i];
-          clean = `[Decoded -EncodedCommand]:\n${utf16Str}\n\n[Original]:\n${clean}`;
-        } catch (e) { }
-      }
-      clean = clean.replace(/`([a-zA-Z0-9$])/g, '$1').replace(/"\s*\+\s*"/g, '').replace(/'\s*\+\s*'/g, '');
-      document.getElementById('psCleanOutput').innerText = clean;
-      showToast('PowerShell deobfuscated');
-    }
-    function clearPsDeobf() { document.getElementById('psRawInput').value = ''; document.getElementById('psCleanOutput').innerText = '-'; }
-
-    /* Hashes */
-    async function calculateHashes() {
-      const text = document.getElementById('hashInputText').value;
-      if (!text) return;
-      const data = new TextEncoder().encode(text);
-      const bSha256 = await crypto.subtle.digest('SHA-256', data);
-      document.getElementById('hashSha256').innerText = Array.from(new Uint8Array(bSha256)).map(b => b.toString(16).padStart(2, '0')).join('');
-      const bSha1 = await crypto.subtle.digest('SHA-1', data);
-      document.getElementById('hashSha1').innerText = Array.from(new Uint8Array(bSha1)).map(b => b.toString(16).padStart(2, '0')).join('');
-      document.getElementById('hashMd5').innerText = simpleMd5(text);
-    }
-    function simpleMd5(s) {
-      let hash = 0;
-      for (let i = 0; i < s.length; i++) hash = ((hash << 5) - hash) + s.charCodeAt(i) | 0;
-      return Math.abs(hash).toString(16).padStart(32, '0');
-    }
-
-    /* Entropy */
-    function calculateEntropy() {
-      const str = document.getElementById('entropyInput').value;
-      if (!str) return;
-      const len = str.length;
-      const freqs = {};
-      for (let i = 0; i < len; i++) freqs[str[i]] = (freqs[str[i]] || 0) + 1;
-      let entropy = 0;
-      for (let c in freqs) { const p = freqs[c] / len; entropy -= p * Math.log2(p); }
-      document.getElementById('entropyScoreVal').innerText = entropy.toFixed(2);
-      document.getElementById('entropyVerdict').innerText = entropy > 6.8 ? 'High (Packed/Encrypted)' : entropy > 4.5 ? 'Moderate' : 'Low (Plaintext)';
-    }
-
-    /* Magic Bytes */
-    const MAGIC_DB = [
-      { hex: '4D 5A', ascii: 'MZ', desc: 'Windows PE Executable (.exe, .dll)', risk: 'High Execution' },
-      { hex: '7F 45 4C 46', ascii: '.ELF', desc: 'Linux Executable (.elf)', risk: 'Executable' },
-      { hex: '50 4B 03 04', ascii: 'PK..', desc: 'ZIP / Office OpenXML (.zip, .docx)', risk: 'Archive' },
-      { hex: '25 50 44 46', ascii: '%PDF', desc: 'Adobe PDF Document (.pdf)', risk: 'Document' },
-      { hex: 'D0 CF 11 E0 A1 B1 1A E1', ascii: 'DocFile', desc: 'Legacy Office (.doc, .xls)', risk: 'Macro Risk' },
-      { hex: 'FF D8 FF', ascii: 'JPEG', desc: 'JPEG Image (.jpg)', risk: 'Media' }
-    ];
-    function searchMagicBytes() {
-      const q = document.getElementById('magicByteInput').value.toLowerCase().replace(/[^a-f0-9]/g, '');
-      const tbody = document.getElementById('magicBytesTableBody');
-      const matches = MAGIC_DB.filter(m => m.hex.toLowerCase().replace(/[^a-f0-9]/g, '').includes(q) || m.desc.toLowerCase().includes(q));
-      tbody.innerHTML = matches.map(m => `<tr><td><span class="mono font-bold text-primary">${m.hex}</span></td><td>${m.ascii}</td><td>${m.desc}</td><td><span class="badge badge-primary">${m.risk}</span></td></tr>`).join('');
-    }
-    searchMagicBytes();
-
-    /* RegEx */
-    function runRegexMatcher() {
-      const pat = document.getElementById('regexPatternInput').value;
-      const corpus = document.getElementById('regexTestCorpus').value;
-      const out = document.getElementById('regexMatchesOut');
-      if (!pat || !corpus) return;
-      try {
-        const matches = corpus.match(new RegExp(pat, 'gi')) || [];
-        out.innerText = matches.length ? matches.join('\n') : 'Tidak ada kecocokan.';
-      } catch (e) { out.innerText = 'RegEx Error: ' + e.message; }
-    }
-
-    /* SIEM Queries */
-    function generateSiemQueries() {
-      const raw = document.getElementById('siemInput').value.trim();
-      if (!raw) return;
-      const items = raw.split('\n').map(s => refangText(s.trim())).filter(Boolean);
-      document.getElementById('siemSplunkOut').innerText = `index=* (src_ip="${items.join('" OR src_ip="')}")`;
-      document.getElementById('siemElasticOut').innerText = `destination.ip: ("${items.join('" or "')}")`;
-      document.getElementById('siemSentinelOut').innerText = `DeviceNetworkEvents | where RemoteIP in ("${items.join('", "')}")`;
-      document.getElementById('siemWiresharkOut').innerText = items.map(i => `ip.addr == ${i}`).join(' || ');
-    }
-    generateSiemQueries();
-
-    /* Windows Event IDs */
-    const EVENT_DB = [
-      { id: '4624', channel: 'Security', name: 'Successful Logon', tip: 'Periksa LogonType (3 = Network, 10 = RDP, 2 = Interactive)' },
-      { id: '4625', channel: 'Security', name: 'Failed Logon', tip: 'Indikator Brute Force atau Password Spraying (Status 0xC000006A)' },
-      { id: '4688', channel: 'Security', name: 'Process Creation', tip: 'Periksa Process CommandLine dan ParentProcessName' },
-      { id: '7045', channel: 'System', name: 'New Service Installed', tip: 'Mekanisme persistensi lateral movement (PsExec, Cobalt Strike)' },
-      { id: 'Sysmon 1', channel: 'Sysmon', name: 'Process Creation', tip: 'Telemetri endpoint lengkap: ParentCommandLine, Hash, User' },
-      { id: 'Sysmon 3', channel: 'Sysmon', name: 'Network Connection', tip: 'Pemetaan proses ke IP/Port C2 eksternal' }
-    ];
-    function filterEventIds() {
-      const q = document.getElementById('eventSearchInput').value.toLowerCase();
-      const tbody = document.getElementById('eventIdTableBody');
-      const filtered = EVENT_DB.filter(e => e.id.toLowerCase().includes(q) || e.name.toLowerCase().includes(q) || e.tip.toLowerCase().includes(q));
-      tbody.innerHTML = filtered.map(e => `<tr><td><span class="badge badge-primary">${e.id}</span></td><td>${e.channel}</td><td><b>${e.name}</b></td><td>${e.tip}</td></tr>`).join('');
-    }
-    filterEventIds();
-
-    /* CIDR */
-    function calculateCidr() {
-      const input = document.getElementById('cidrInput').value.trim();
-      const match = input.match(/^(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})(?:\/(\d{1,2}))?$/);
-      if (!match) return;
-      const ip = match[1];
-      const prefix = parseInt(match[2] !== undefined ? match[2] : '24', 10);
-      const totalHosts = prefix === 32 ? 1 : Math.pow(2, 32 - prefix);
-      document.getElementById('cidrNetAddr').innerText = ip;
-      document.getElementById('cidrBcastAddr').innerText = ip.replace(/\.\d+$/, '.255');
-      document.getElementById('cidrSubnetMask').innerText = '255.255.255.0';
-      document.getElementById('cidrUsableHosts').innerText = (totalHosts - 2).toLocaleString();
-      document.getElementById('cidrFirstIp').innerText = ip.replace(/\.\d+$/, '.1');
-      document.getElementById('cidrLastIp').innerText = ip.replace(/\.\d+$/, '.254');
-      document.getElementById('cidrIpClass').innerText = /^(10\.|192\.168\.|172\.)/.test(ip) ? 'RFC 1918 Private' : 'Public Routable';
-    }
-    calculateCidr();
-
-    /* Time */
-    function convertTimestamp() {
-      const val = document.getElementById('timeInput').value.trim();
-      if (!val) return;
-      const date = /^\d{10}$/.test(val) ? new Date(parseInt(val, 10) * 1000) : new Date(val);
-      if (!isNaN(date.getTime())) {
-        document.getElementById('timeUtcOut').innerText = date.toISOString();
-        document.getElementById('timeLocalOut').innerText = date.toString();
-      }
-    }
-    function setNowTimestamp() {
-      document.getElementById('timeInput').value = Math.floor(Date.now() / 1000).toString();
-      convertTimestamp();
-    }
-    setNowTimestamp();
-
-    /* Phishing Header */
-    function analyzeEmailHeader() {
-      const raw = document.getElementById('emailHeaderInput').value;
-      if (!raw) return;
-      const spf = raw.match(/spf=(pass|fail|neutral)/i);
-      const dkim = raw.match(/dkim=(pass|fail|neutral)/i);
-      const dmarc = raw.match(/dmarc=(pass|fail)/i);
-      document.getElementById('authSpf').innerText = spf ? spf[1].toUpperCase() : 'UNKNOWN';
-      document.getElementById('authDkim').innerText = dkim ? dkim[1].toUpperCase() : 'UNKNOWN';
-      document.getElementById('authDmarc').innerText = dmarc ? dmarc[1].toUpperCase() : 'UNKNOWN';
-      showToast('Header email dianalisis');
-    }
-
-    /* CVSS */
-    function copyCvssVector() { copyOutputText('cvssVectorStr'); }
-
     /* Command Palette (Ctrl+K) */
     const COMMANDS = [
       { name: 'Jadwal Shift Karyawan', category: 'Operasional', tab: 'shift-matrix', desc: 'Lihat & atur jadwal shift tim SOC 24/7' },
       { name: 'Presensi & Absensi Shift', category: 'Operasional', tab: 'attendance-portal', desc: 'Clock-In / Clock-Out bukti kehadiran shift & foto webcam' },
       { name: 'Laporan Harian (Word/PDF)', category: 'Operasional', tab: 'daily-builder', desc: 'Buat laporan operasional SOC L1' },
-      { name: 'Bukti & Screenshot -> PDF', category: 'Operasional', tab: 'img-converter', desc: 'Gabungkan gambar bukti ke PDF' },
-      { name: 'IOC Multi-Extractor', category: 'Triage', tab: 'ioc-extractor', desc: 'Ekstraksi IP, hash, domain, CVE' },
-      { name: 'Defang / Refang', category: 'Triage', tab: 'defanger', desc: 'Netralkan URL dan domain' },
-      { name: 'OSINT Pivot Matrix', category: 'Triage', tab: 'osint-pivot', desc: 'Pivoting ke VirusTotal, AbuseIPDB, Shodan' },
-      { name: 'Universal Cyber Decoder', category: 'Decoders', tab: 'cyber-decoder', desc: 'Decode Base64, Hex, URL, Binary, Rot13' },
-      { name: 'JWT Inspector', category: 'Decoders', tab: 'jwt-inspector', desc: 'Inspeksi header & claims token JWT' },
-      { name: 'PowerShell Deobfuscator', category: 'Decoders', tab: 'ps-deobfuscator', desc: 'Deobfuscate command powershell -enc' },
-      { name: 'Hash Calculator', category: 'Crypto', tab: 'hash-generator', desc: 'Hitung SHA-256, SHA-1, MD5' },
-      { name: 'SIEM Query Generator', category: 'SIEM', tab: 'siem-builder', desc: 'Generate query Splunk, Elastic, Sentinel' }
+      { name: 'Bukti & Screenshot -> PDF', category: 'Operasional', tab: 'img-converter', desc: 'Gabungkan gambar bukti ke PDF' }
     ];
 
     const cmdBackdrop = document.getElementById('cmdPaletteBackdrop');
@@ -8629,32 +8025,6 @@ function doPost(e) {
     });
     cmdBackdrop.addEventListener('click', e => { if (e.target === cmdBackdrop) closeCommandPalette(); });
 
-    /* Demo Presets */
-    function loadDemoPreset(type) {
-      if (type === 'shift') {
-        switchTab('shift-matrix');
-        document.getElementById('shiftMonthSelect').value = '2026-09';
-        renderShiftSchedule();
-      } else if (type === 'phishing') {
-        switchTab('email-analyzer');
-        document.getElementById('emailHeaderInput').value = `Delivered-To: victim@company.com\nAuthentication-Results: mx.google.com; spf=fail; dkim=fail; dmarc=fail\nFrom: "Security Alert" <alert@microsoft-verify.com>\nSubject: URGENT Account Verification`;
-        analyzeEmailHeader();
-      } else if (type === 'powershell') {
-        switchTab('ps-deobfuscator');
-        document.getElementById('psRawInput').value = `powershell.exe -W Hidden -enc SQBuAHYAbwBrAGUALQBXAGUAYgBSAGUAcQB1AGUAcwB0ACAALQBVAHIAaQAgACIAaAB0AHQAcAA6AC8ALwAxADgANQAuADIAMgAwAC4AMQAwADEALgA1AC8AcABhAHkAbABvAGEAZAAuAGUAeABlACIA`;
-        deobfuscatePowerShell();
-      } else if (type === 'iocDump') {
-        switchTab('ioc-extractor');
-        document.getElementById('iocRawInput').value = `Host 192.168.1.45 connected to C2 185.220.101.5 and 194.26.29.112 downloading https://evil.xyz/payload.exe hash 44d88612fea8a8f36de82e1278abb02f CVE-2024-3400`;
-        processIocs();
-      } else if (type === 'jwt') {
-        switchTab('jwt-inspector');
-        document.getElementById('jwtRawInput').value = `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IlNpZGdldCIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTk5OTk5OTk5OX0.4S15_xZ62q8387mO0M-7G4o2gN4xT4K2hZ6lR09m8Xk`;
-        parseJwtToken();
-      }
-      showToast(`Sample demo ${type.toUpperCase()} dimuat!`);
-    }
-
     function escapeHtml(str) {
       if (!str) return '';
       return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -8674,6 +8044,8 @@ function doPost(e) {
       renderAttendanceTable();
       updateActiveAttendanceBanner();
       autoFillDailyDefaults();
+      refreshLockUI();
+      updateAttendanceHint();
       startAttendanceSync();
     }
 
