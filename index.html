@@ -5,16 +5,17 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060b18">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Absensi SOC">
+  <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>BeX // SOC Analyst Cyber Workbench &amp; Operations Suite v2.6</title>
   <meta name="description"
     content="Ultra-modern, offline-ready SOC Analyst Intelligence Workbench. IOC Extraction, Cyber Decoders, SIEM Query Builder, L1 Daily Report Builder (Word/PDF), Shift Schedule Matrix, Phishing Header Analyzer, and Threat Triage Suite.">
 
-  <!-- External Libraries for Export -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/7.1.0/docx.js"></script>
+  <!-- Library ekspor (Excel/PDF) dimuat otomatis saat tombol ekspor ditekan, bukan saat halaman dibuka -->
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3128,6 +3129,7 @@
       </button>
 
       <!-- CRT Scanline Toggle -->
+      <button class="hud-btn icon-only" id="btnInstallPwa" style="display:none;" title="Pasang sebagai aplikasi di HP / komputer">📲</button>
       <button class="hud-btn icon-only" id="crtToggleBtn" title="Toggle Cyber Scanlines">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
           <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
@@ -4384,6 +4386,38 @@
       } catch (e) { }
     }
 
+    /* ---- Pemuat library ekspor (lazy-load) ---- */
+    const LIB_URLS = {
+      xlsx: 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+      exceljs: 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js',
+      jspdf: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+      html2canvas: 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'
+    };
+    const LIB_READY = {
+      xlsx: () => window.XLSX, exceljs: () => window.ExcelJS,
+      jspdf: () => window.jspdf || window.jsPDF, html2canvas: () => window.html2canvas
+    };
+    const libPromises = {};
+    function loadLib(name) {
+      if (LIB_READY[name]()) return Promise.resolve();
+      if (libPromises[name]) return libPromises[name];
+      libPromises[name] = new Promise((resolve, reject) => {
+        const el = document.createElement('script');
+        el.src = LIB_URLS[name];
+        el.onload = () => resolve();
+        el.onerror = () => { delete libPromises[name]; el.remove(); reject(new Error('Gagal memuat fitur ' + name + ' (cek koneksi internet)')); };
+        document.head.appendChild(el);
+      });
+      return libPromises[name];
+    }
+    async function needLibs() {
+      const names = Array.from(arguments);
+      if (names.every(n => LIB_READY[n]())) return true;
+      showToast('⏳ Menyiapkan fitur ekspor...');
+      try { await Promise.all(names.map(loadLib)); return true; }
+      catch (err) { showToast('❌ ' + err.message); return false; }
+    }
+
     function showToast(message, icon = '✓') {
       playBeep(1200, 'sine', 0.05);
       const container = document.getElementById('toastContainer');
@@ -5116,7 +5150,8 @@
       }).join('');
     }
 
-    function exportShiftExcel() {
+    async function exportShiftExcel() {
+      if (!(await needLibs('xlsx'))) return;
       const monthVal = document.getElementById('shiftMonthSelect').value;
       const [yearStr, monthStr] = monthVal.split('-');
       const year = parseInt(yearStr, 10);
@@ -5158,6 +5193,7 @@
        PRESENSI & ABSENSI SHIFT SOC PORTAL LOGIC
        ========================================================================== */
     let webcamStream = null;
+    const PHOTO_PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56"><rect width="56" height="56" rx="8" fill="#0f172a"/><circle cx="28" cy="22" r="8" fill="#334155"/><rect x="14" y="34" width="28" height="12" rx="6" fill="#334155"/></svg>');
     let currentPhotoDataUrl = null;
     let currentPhotoMeta = null; // nama/shift/lokasi yang tertulis di stempel foto
     function localIsoDate(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
@@ -5511,7 +5547,7 @@
         return `
           <tr>
             <td>
-              <img src="${r.photo}" class="attendance-thumb" onclick="openPhotoModal('${r.id}')" title="Klik untuk perbesar bukti foto">
+              <img src="${r.photo || PHOTO_PLACEHOLDER}" class="attendance-thumb" onclick="openPhotoModal('${r.id}')" title="Klik untuk perbesar bukti foto">
             </td>
             <td>
               <div style="font-weight:700; color:var(--text-main);">${r.timeStr} WIB</div>
@@ -5757,6 +5793,7 @@
     }
 
     async function exportAttendanceExcel() {
+      if (!(await needLibs('exceljs', 'xlsx'))) return;
       if (attendanceRecords.length === 0) {
         alert('Belum ada data presensi untuk di-export.');
         return;
@@ -5852,6 +5889,7 @@
     }
 
     async function buildAttendancePdfDoc() {
+      if (!(await needLibs('jspdf'))) return;
       const jsPDFClass = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
       if (!jsPDFClass) throw new Error('Library jsPDF belum terload.');
       const pdf = new jsPDFClass({ unit: 'pt', format: 'a4' });
@@ -5968,7 +6006,7 @@
     // Kode rahasia: HARUS sama dengan API_TOKEN di Apps Script (ikut tersalin otomatis lewat tombol Copy Kode Apps Script)
     const SHARED_API_TOKEN = 'a437048697cf512eee1e6319e9a7c3a4fbd82dac';
     const SHARED_SUBFOLDER_MODE = 'root';
-    const SHARED_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzXBDmRt2h7KtMIWMmXO5SC7Q14A6y8UiYJHuD9qUjzNRQ5DAkt5shpfXJslnPEOPkMdw/exec';
+    const SHARED_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzOz6Yb2rAvcE3Bdvp3ALZmtEWgKfulNm96SULPXX3agX4vXZyHEqWLoZ8pSS1MjOc/exec';
 
     function getDriveConfig() {
       let saved = {};
@@ -6010,8 +6048,11 @@
       const code = `/* ===== PENGATURAN ===== */
 var API_TOKEN = '${SHARED_API_TOKEN}';          // harus sama dengan SHARED_API_TOKEN di index.html
 var ADMIN_PIN = 'GANTI_PIN_ADMIN';          // PIN admin untuk ubah jadwal & hapus data (GANTI dengan PIN Anda sendiri, min. 4 karakter)
-var DEFAULT_FOLDER_ID = '${DEFAULT_DRIVE_FOLDER_ID}';
+var DEFAULT_FOLDER_ID = '${DEFAULT_DRIVE_FOLDER_ID}';   // folder TUJUAN UPLOAD Kartu Bukti PNG & Rekap PDF (harus bisa diedit akun ini)
+var DB_FOLDER_ID = '19szXUj_auCbRR9XbyER0FgAMUj8chUVm';    // folder untuk Google Sheet database + backup harian (milik akun ini)
 var TZ = 'Asia/Jakarta';
+// Hanya diisi bila script ini dipasang di akun Google BARU: isi dengan ID Google Sheet database (salinan) milik akun baru
+var EXISTING_SHEET_ID = '';
 var BACKUP_KEEP = 30;                     // jumlah backup harian yang disimpan
 
 var TAB_ABSENSI = 'Absensi';
@@ -6028,6 +6069,14 @@ function out_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
+/* Penanda versi data: dipakai halaman untuk mengecek "ada data baru atau tidak" tanpa mengunduh semuanya */
+function bumpVer_(name) {
+  PropertiesService.getScriptProperties().setProperty('ver_' + name, String(new Date().getTime()));
+}
+function getVer_(name) {
+  return PropertiesService.getScriptProperties().getProperty('ver_' + name) || '0';
+}
+
 function nowStr_() {
   return Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss');
 }
@@ -6038,10 +6087,12 @@ function setup() {
   getTab_(TAB_TERHAPUS, HEADERS_DEL, DEFAULT_FOLDER_ID);
   getTab_(TAB_JADWAL, HEADERS_JADWAL, DEFAULT_FOLDER_ID);
   getTab_(TAB_LOG, HEADERS_LOG, DEFAULT_FOLDER_ID);
-  DriveApp.getFolderById(DEFAULT_FOLDER_ID).getName();
+  Logger.log('Folder upload  : ' + DriveApp.getFolderById(DEFAULT_FOLDER_ID).getName());
+  Logger.log('Folder database: ' + DriveApp.getFolderById(DB_FOLDER_ID).getName());
   pasangBackupOtomatis();
   backupHarian();
-  Logger.log('Database absensi: ' + getSS_(DEFAULT_FOLDER_ID).getUrl());
+  Logger.log('Database absensi: ' + getSS_(DB_FOLDER_ID).getUrl());
+  Logger.log('Jalankan juga fungsi cekDatabase untuk memastikan database yang aktif berisi data absensi lama.');
   Logger.log('Backup harian terpasang (jam 02:00 WIB), tersimpan di folder "Backup Database Absensi".');
   if (!ADMIN_PIN || ADMIN_PIN === 'GANTI_PIN_ADMIN' || String(ADMIN_PIN).length < 4) {
     Logger.log('PERINGATAN: ADMIN_PIN belum diatur. Edit baris ADMIN_PIN di bagian atas kode.');
@@ -6050,15 +6101,55 @@ function setup() {
 
 function getSS_(folderId) {
   var props = PropertiesService.getScriptProperties();
-  var ssId = props.getProperty('DB_SHEET_ID');
+  var ssId = EXISTING_SHEET_ID || props.getProperty('DB_SHEET_ID');
   var ss = null;
-  if (ssId) { try { ss = SpreadsheetApp.openById(ssId); } catch (e) { ss = null; } }
+  if (ssId) { try { ss = SpreadsheetApp.openById(ssId); props.setProperty('DB_SHEET_ID', ssId); } catch (e) { ss = null; } }
+  if (!ss) {
+    // belum ada database terpasang: pakai salinan database yang sudah ada di folder database (yang barisnya terbanyak)
+    var found = listDb_();
+    if (found.length) {
+      try { ss = SpreadsheetApp.openById(found[0].id); props.setProperty('DB_SHEET_ID', found[0].id); } catch (e) { ss = null; }
+    }
+  }
   if (!ss) {
     ss = SpreadsheetApp.create('Database Absensi SOC');
     props.setProperty('DB_SHEET_ID', ss.getId());
-    try { DriveApp.getFileById(ss.getId()).moveTo(DriveApp.getFolderById(folderId || DEFAULT_FOLDER_ID)); } catch (e) {}
+    try { DriveApp.getFileById(ss.getId()).moveTo(DriveApp.getFolderById(DB_FOLDER_ID)); } catch (e) {}
   }
   return ss;
+}
+
+/* Daftar Google Sheet "Database Absensi..." di folder database, diurutkan dari yang barisnya terbanyak */
+function listDb_() {
+  var out = [];
+  try {
+    var files = DriveApp.getFolderById(DB_FOLDER_ID).getFilesByType(MimeType.GOOGLE_SHEETS);
+    while (files.hasNext()) {
+      var f = files.next();
+      var n = f.getName();
+      if (n.indexOf('Database Absensi') < 0 || n.indexOf('Backup') === 0) continue;
+      var rows = 0;
+      try {
+        var sh = SpreadsheetApp.openById(f.getId()).getSheetByName(TAB_ABSENSI);
+        rows = sh ? Math.max(0, sh.getLastRow() - 1) : 0;
+      } catch (e) {}
+      out.push({ id: f.getId(), name: n, rows: rows, t: f.getLastUpdated().getTime() });
+    }
+  } catch (e) {}
+  out.sort(function (a, b) { return (b.rows - a.rows) || (b.t - a.t); });
+  return out;
+}
+
+/* Jalankan dari editor untuk melihat database mana yang AKTIF dan berapa baris absensinya */
+function cekDatabase() {
+  var aktif = PropertiesService.getScriptProperties().getProperty('DB_SHEET_ID') || '';
+  Logger.log('Database aktif: ' + (aktif || '(belum ada)'));
+  var list = listDb_();
+  if (!list.length) Logger.log('Tidak ada Google Sheet "Database Absensi..." di folder database.');
+  for (var i = 0; i < list.length; i++) {
+    Logger.log(list[i].name + ' | ID: ' + list[i].id + ' | baris absensi: ' + list[i].rows + (list[i].id === aktif ? '   <== AKTIF' : ''));
+  }
+  Logger.log('Bila yang AKTIF bukan yang berisi data lama: isi EXISTING_SHEET_ID di bagian atas dengan ID yang benar, simpan, lalu jalankan cekDatabase lagi.');
 }
 
 function getTab_(name, headers, folderId) {
@@ -6138,6 +6229,26 @@ function doGet(e) {
     if (p.token !== API_TOKEN) return out_({ ok: false, error: 'Unauthorized' });
     var action = p.action || 'list';
 
+    if (action === 'ping') {
+      return out_({ ok: true, ver: { absensi: getVer_('absensi'), jadwal: getVer_('jadwal') } });
+    }
+
+    if (action === 'photos') {
+      var ids = String(p.ids || '').split(',').slice(0, 25);
+      var shp = getTab_(TAB_ABSENSI, HEADERS);
+      var lastp = shp.getLastRow();
+      var photos = {};
+      if (lastp > 1) {
+        var idv = shp.getRange(2, 1, lastp - 1, 1).getValues();
+        var pos = {};
+        for (var q = 0; q < idv.length; q++) pos[String(idv[q][0])] = q + 2;
+        for (var z = 0; z < ids.length; z++) {
+          if (pos[ids[z]]) photos[ids[z]] = String(shp.getRange(pos[ids[z]], 12).getValue());
+        }
+      }
+      return out_({ ok: true, photos: photos });
+    }
+
     if (action === 'list') {
       var sh = getTab_(TAB_ABSENSI, HEADERS);
       var last = sh.getLastRow();
@@ -6149,6 +6260,7 @@ function doGet(e) {
         for (var i = vals.length - 1; i >= 0; i--) {
           var o = rowToObj_(HEADERS, vals[i]);
           o.driveUploaded = (o.driveUploaded === 'true');
+          if (p.photo === '0') { o.hasPhoto = o.photo.length > 0; o.photo = ''; }
           records.push(o);
         }
       }
@@ -6206,6 +6318,7 @@ function doPost(e) {
       if (photo.length > 45000) photo = '';
       appendText_(sh, [rec.id, rec.engineer, rec.shift, rec.eventType, rec.status, rec.location, rec.notes,
                        rec.timeStr, rec.dateStr, rec.timestampIso, rec.hash, photo, rec.driveUploaded ? 'true' : '', rec.driveUrl || '']);
+      bumpVer_('absensi');
       return out_({ ok: true });
     }
 
@@ -6215,6 +6328,7 @@ function doPost(e) {
       var sh2 = getTab_(TAB_ABSENSI, HEADERS, data.folderId);
       var row = findRow_(sh2, data.id, 1);
       if (row) archiveRows_(sh2, [row], data.editor);
+      bumpVer_('absensi');
       return out_({ ok: true });
     }
 
@@ -6248,6 +6362,7 @@ function doPost(e) {
         appendText_(shL, [ts, editor, changes.length > 1 ? 'TUKAR SHIFT' : 'UBAH SHIFT', ch.engineer,
                           ch.day + '/' + ch.month + '/' + ch.year, ch.from, ch.to, reason]);
       }
+      bumpVer_('jadwal');
       return out_({ ok: true });
     }
 
@@ -6267,6 +6382,7 @@ function doPost(e) {
       }
       appendText_(getTab_(TAB_LOG, HEADERS_LOG, data.folderId),
                   [nowStr_(), ed2, 'RESET BULAN', '-', data.month + '/' + data.year, removed + ' perubahan dibatalkan', 'Kembali ke jadwal resmi', rs2]);
+      bumpVer_('jadwal');
       return out_({ ok: true, removed: removed });
     }
 
@@ -6291,6 +6407,7 @@ function doPost(e) {
         var rg4 = sh4.getRange(row4, 13, 1, 2);
         rg4.setNumberFormat('@');
         rg4.setValues([['true', file.getUrl()]]);
+        bumpVer_('absensi');
       }
     }
     return out_({ ok: true, fileId: file.getId(), url: file.getUrl(), name: file.getName() });
@@ -6305,7 +6422,7 @@ function doPost(e) {
 function backupHarian() {
   var ssId = PropertiesService.getScriptProperties().getProperty('DB_SHEET_ID');
   if (!ssId) return;
-  var root = DriveApp.getFolderById(DEFAULT_FOLDER_ID);
+  var root = DriveApp.getFolderById(DB_FOLDER_ID);
   var it = root.getFoldersByName('Backup Database Absensi');
   var folder = it.hasNext() ? it.next() : root.createFolder('Backup Database Absensi');
   var stamp = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd_HH-mm');
@@ -6516,33 +6633,70 @@ function pasangBackupOtomatis() {
       }
     }
 
-    async function loadAttendanceFromServer(manual) {
+    let attLastVer = null;     // versi data absensi terakhir yang sudah dimuat
+    let schedLastVer = null;   // versi jadwal terakhir yang sudah dimuat
+    let photoFetchBusy = false;
+
+    // Cek "ada data baru atau tidak" (sangat kecil). null = server versi lama / gagal -> pakai cara lama
+    async function getServerVersions() {
+      const cfg = getDriveConfig();
+      if (!cfg.webhookUrl) return null;
+      try {
+        const sep = cfg.webhookUrl.includes('?') ? '&' : '?';
+        const res = await fetch(cfg.webhookUrl + sep + 'action=ping&token=' + encodeURIComponent(SHARED_API_TOKEN) + '&_=' + Date.now());
+        const json = await res.json();
+        return (json && json.ok && json.ver) ? json.ver : null;
+      } catch (e) { return null; }
+    }
+
+    async function loadAttendanceFromServer(manual, ver) {
       const isManual = manual === false; // tombol 🔄 memanggil dengan false
       const cfg = getDriveConfig();
       if (!cfg.webhookUrl) { setSyncStatus('💾 Mode lokal (belum terhubung ke Google)', null); return false; }
       if (attSyncBusy) return false;
       attSyncBusy = true;
       try {
+        if (ver === undefined) ver = await getServerVersions();
+        const hasPending = attendanceRecords.some(r => r.synced !== true);
+        const t0 = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        // Tidak ada data baru -> tidak perlu mengunduh apa pun
+        if (!isManual && ver && attLastVer && ver.absensi === attLastVer && !hasPending) {
+          setSyncStatus('☁️ Tersinkron ' + t0, true);
+          return true;
+        }
         const sep = cfg.webhookUrl.includes('?') ? '&' : '?';
-        const res = await fetch(cfg.webhookUrl + sep + 'action=list&limit=300&token=' + encodeURIComponent(SHARED_API_TOKEN) + '&_=' + Date.now());
+        const lite = !!ver; // server baru: daftar tanpa foto (foto diambil terpisah hanya yang belum ada)
+        const res = await fetch(cfg.webhookUrl + sep + 'action=list&limit=300' + (lite ? '&photo=0' : '') +
+          '&token=' + encodeURIComponent(SHARED_API_TOKEN) + '&_=' + Date.now());
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || 'Gagal memuat');
 
-        const serverRecs = (json.records || []).map(r => Object.assign({}, r, {
-          id: String(r.id), synced: true, driveUploaded: r.driveUploaded === true || r.driveUploaded === 'true'
-        }));
-        const serverIds = new Set(serverRecs.map(r => r.id));
         const localById = new Map(attendanceRecords.map(r => [String(r.id), r]));
-        serverRecs.forEach(r => { const l = localById.get(r.id); if (l && l.photoFull) r.photoFull = l.photoFull; });
+        const needPhoto = [];
+        const serverRecs = (json.records || []).map(r => {
+          const rec = Object.assign({}, r, {
+            id: String(r.id), synced: true, driveUploaded: r.driveUploaded === true || r.driveUploaded === 'true'
+          });
+          const l = localById.get(rec.id);
+          if (l && l.photoFull) rec.photoFull = l.photoFull;
+          if (lite) {
+            if (l && l.photo) rec.photo = l.photo;
+            else if (rec.hasPhoto) needPhoto.push(rec.id);
+          }
+          delete rec.hasPhoto;
+          return rec;
+        });
+        const serverIds = new Set(serverRecs.map(r => r.id));
 
         // Catatan lokal yang belum ada di server (belum sempat terkirim / data lama) -> kirim ulang
         const pending = attendanceRecords.filter(r => r.synced !== true && !serverIds.has(String(r.id)));
-        const sig = list => list.map(r => r.id + (r.driveUploaded ? 'd' : '') + (r.synced ? 's' : '')).join(',');
+        const sig = list => list.map(r => r.id + (r.driveUploaded ? 'd' : '') + (r.synced ? 's' : '') + (r.photo ? 'p' : '')).join(',');
         const before = sig(attendanceRecords);
 
         attendanceRecords = pending.concat(serverRecs)
           .sort((a, b) => String(b.timestampIso || '').localeCompare(String(a.timestampIso || '')));
         persistAttendanceLocal();
+        if (ver) attLastVer = ver.absensi;
 
         if (sig(attendanceRecords) !== before) {
           renderAttendanceTable();
@@ -6550,6 +6704,7 @@ function pasangBackupOtomatis() {
           renderShiftSchedule();
         }
         for (const p of pending) await syncRecordToServer(p);
+        if (needPhoto.length) fetchMissingPhotos(needPhoto);
 
         const t = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
         setSyncStatus('☁️ Tersinkron ' + t, true);
@@ -6565,12 +6720,63 @@ function pasangBackupOtomatis() {
       }
     }
 
+    // Ambil foto kecil yang belum ada di perangkat ini (per 20 foto, di latar belakang, hanya sekali per foto)
+    async function fetchMissingPhotos(ids) {
+      if (photoFetchBusy) return;
+      photoFetchBusy = true;
+      const cfg = getDriveConfig();
+      try {
+        for (let i = 0; i < ids.length; i += 20) {
+          if (document.hidden) break;
+          const batch = ids.slice(i, i + 20);
+          const sep = cfg.webhookUrl.includes('?') ? '&' : '?';
+          const res = await fetch(cfg.webhookUrl + sep + 'action=photos&ids=' + encodeURIComponent(batch.join(',')) +
+            '&token=' + encodeURIComponent(SHARED_API_TOKEN));
+          const json = await res.json();
+          if (!json.ok) break;
+          let changed = false;
+          attendanceRecords.forEach(r => { if (json.photos[r.id] && !r.photo) { r.photo = json.photos[r.id]; changed = true; } });
+          if (changed) { persistAttendanceLocal(); renderAttendanceTable(); }
+          await new Promise(r => setTimeout(r, 250));
+        }
+      } catch (e) { console.warn('Gagal memuat foto:', e); }
+      photoFetchBusy = false;
+    }
+
+    async function pollServer(force) {
+      if (document.hidden && !force) return;
+      const ver = await getServerVersions();
+      await loadAttendanceFromServer(undefined, ver);
+      await loadScheduleOverrides(ver);
+    }
+
+    /* ---- Aplikasi yang bisa dipasang (PWA) ---- */
+    let deferredInstallPrompt = null;
+    function setupPwa() {
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        navigator.serviceWorker.register('sw.js').catch(err => console.warn('Service worker gagal:', err));
+      }
+      const btn = document.getElementById('btnInstallPwa');
+      if (!btn) return;
+      const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+      if (standalone) return;
+      window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault(); deferredInstallPrompt = e; btn.style.display = '';
+      });
+      window.addEventListener('appinstalled', () => { btn.style.display = 'none'; showToast('✅ Aplikasi terpasang'); });
+      if (/iphone|ipad|ipod/i.test(navigator.userAgent)) btn.style.display = '';
+      btn.addEventListener('click', async () => {
+        if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; btn.style.display = 'none'; }
+        else alert('Cara memasang di iPhone/iPad:\n1. Buka halaman ini di Safari\n2. Ketuk tombol Bagikan (kotak dengan panah ke atas)\n3. Pilih "Tambah ke Layar Utama"');
+      });
+    }
+
     function startAttendanceSync() {
-      loadAttendanceFromServer();
-      loadScheduleOverrides();
+      pollServer(true);
       if (attSyncTimer) clearInterval(attSyncTimer);
-      attSyncTimer = setInterval(() => { loadAttendanceFromServer(); loadScheduleOverrides(); }, 30000);
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadAttendanceFromServer(); loadScheduleOverrides(); } });
+      attSyncTimer = setInterval(() => pollServer(false), 30000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) pollServer(true); });
+      window.addEventListener('online', () => pollServer(true));
     }
 
     /* ==========================================================================
@@ -6660,10 +6866,11 @@ function pasangBackupOtomatis() {
     }
 
     /* ---- Sinkron perubahan jadwal dari Google Sheets ---- */
-    async function loadScheduleOverrides() {
+    async function loadScheduleOverrides(ver) {
       const cfg = getDriveConfig();
       if (!cfg.webhookUrl) return;
       try {
+        if (ver && schedLastVer && ver.jadwal === schedLastVer) return; // tidak ada perubahan jadwal
         const sep = cfg.webhookUrl.includes('?') ? '&' : '?';
         const res = await fetch(cfg.webhookUrl + sep + 'action=schedule&token=' + encodeURIComponent(SHARED_API_TOKEN) + '&_=' + Date.now());
         const json = await res.json();
@@ -6675,6 +6882,7 @@ function pasangBackupOtomatis() {
         });
         const changed = JSON.stringify(map) !== JSON.stringify(scheduleOverrides);
         scheduleOverrides = map;
+        if (ver) schedLastVer = ver.jadwal;
         try { localStorage.setItem('nexus_sched_overrides', JSON.stringify(map)); } catch (e) {}
         if (changed) { renderShiftSchedule(); updateActiveAttendanceBanner(); updateAttendanceHint(); }
       } catch (err) {
@@ -7018,7 +7226,8 @@ function pasangBackupOtomatis() {
       coverImgType = /jpe?g$/i.test(file.type) || /\.jpe?g$/i.test(file.name) ? 'jpg' : 'png';
     }
 
-    function handleXlsx(evtOrFile) {
+    async function handleXlsx(evtOrFile) {
+      if (!(await needLibs('xlsx'))) return;
       const file = (evtOrFile instanceof File) ? evtOrFile : evtOrFile.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -7762,6 +7971,7 @@ function pasangBackupOtomatis() {
     }
 
     async function downloadDailyPdf() {
+      if (!(await needLibs('jspdf', 'html2canvas'))) return;
       const btnEl = document.getElementById('btnDownloadPdf');
       if (btnEl) { btnEl.textContent = '⏳ Menyiapkan PDF...'; btnEl.disabled = true; }
 
@@ -7927,6 +8137,7 @@ function pasangBackupOtomatis() {
     }
 
     async function exportImagesToPdf() {
+      if (!(await needLibs('jspdf'))) return;
       if (imgItems.length === 0) return;
       const jsPDFClass = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
       if (!jsPDFClass) {
@@ -8046,6 +8257,7 @@ function pasangBackupOtomatis() {
       autoFillDailyDefaults();
       refreshLockUI();
       updateAttendanceHint();
+      setupPwa();
       startAttendanceSync();
     }
 
