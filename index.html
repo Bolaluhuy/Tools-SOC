@@ -6090,10 +6090,9 @@ function setup() {
   Logger.log('Folder upload  : ' + DriveApp.getFolderById(DEFAULT_FOLDER_ID).getName());
   Logger.log('Folder database: ' + DriveApp.getFolderById(DB_FOLDER_ID).getName());
   pasangBackupOtomatis();
-  backupHarian();
   Logger.log('Database absensi: ' + getSS_(DB_FOLDER_ID).getUrl());
   Logger.log('Jalankan juga fungsi cekDatabase untuk memastikan database yang aktif berisi data absensi lama.');
-  Logger.log('Backup harian terpasang (jam 02:00 WIB), tersimpan di folder "Backup Database Absensi".');
+  Logger.log('Backup harian terpasang (jam 02:00 WIB). Untuk mencoba sekarang, jalankan fungsi backupHarian sekali.');
   if (!ADMIN_PIN || ADMIN_PIN === 'GANTI_PIN_ADMIN' || String(ADMIN_PIN).length < 4) {
     Logger.log('PERINGATAN: ADMIN_PIN belum diatur. Edit baris ADMIN_PIN di bagian atas kode.');
   }
@@ -6112,11 +6111,68 @@ function getSS_(folderId) {
     }
   }
   if (!ss) {
+    var bk = listBackups_();
+    if (bk.length && bk[0].rows > 0) {
+      throw new Error('Database aktif tidak ditemukan, tetapi ada backup berisi data. Jalankan fungsi pulihkanDariBackup di editor Apps Script.');
+    }
     ss = SpreadsheetApp.create('Database Absensi SOC');
     props.setProperty('DB_SHEET_ID', ss.getId());
     try { DriveApp.getFileById(ss.getId()).moveTo(DriveApp.getFolderById(DB_FOLDER_ID)); } catch (e) {}
   }
   return ss;
+}
+
+/* Kumpulkan folder backup: folder database + subfolder ber-nama "Backup" (sampai 3 tingkat), juga yang lama di folder upload */
+function collectBackupFolders_(folder, depth, acc, includeSelf) {
+  if (includeSelf) acc.push(folder);
+  if (depth <= 0) return;
+  var it = folder.getFolders();
+  while (it.hasNext()) {
+    var sub = it.next();
+    if (sub.getName().indexOf('Backup') >= 0) collectBackupFolders_(sub, depth - 1, acc, true);
+  }
+}
+
+/* Semua file "Backup Absensi ..." yang bisa dibaca, diurutkan: baris absensi terbanyak dulu, lalu terbaru */
+function listBackups_() {
+  var folders = [];
+  try { collectBackupFolders_(DriveApp.getFolderById(DB_FOLDER_ID), 3, folders, true); } catch (e) {}
+  try { collectBackupFolders_(DriveApp.getFolderById(DEFAULT_FOLDER_ID), 2, folders, false); } catch (e) {}
+  var out = [], seen = {};
+  for (var i = 0; i < folders.length; i++) {
+    var files = folders[i].getFilesByType(MimeType.GOOGLE_SHEETS);
+    while (files.hasNext()) {
+      var f = files.next();
+      var n = f.getName();
+      if (n.indexOf('Backup Absensi') !== 0 || seen[f.getId()]) continue;
+      seen[f.getId()] = true;
+      var rows = -1;
+      try {
+        var sh = SpreadsheetApp.openById(f.getId()).getSheetByName(TAB_ABSENSI);
+        rows = sh ? Math.max(0, sh.getLastRow() - 1) : 0;
+      } catch (e) { rows = -1; }
+      if (rows >= 0) out.push({ id: f.getId(), name: n, rows: rows, t: f.getLastUpdated().getTime() });
+    }
+  }
+  out.sort(function (a, b) { return (b.rows - a.rows) || (b.t - a.t); });
+  return out;
+}
+
+/* PEMULIHAN: salin backup yang barisnya terbanyak menjadi database aktif */
+function pulihkanDariBackup() {
+  var list = listBackups_();
+  if (!list.length) throw new Error('Tidak ada file backup yang bisa dibaca. Pastikan akun ini punya akses ke folder backup.');
+  var best = list[0];
+  if (best.rows < 1) throw new Error('Semua backup yang ditemukan kosong (0 baris absensi).');
+  var nama = 'Database Absensi SOC (pulihan ' + Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH-mm') + ')';
+  var copy = DriveApp.getFileById(best.id).makeCopy(nama, DriveApp.getFolderById(DB_FOLDER_ID));
+  PropertiesService.getScriptProperties().setProperty('DB_SHEET_ID', copy.getId());
+  bumpVer_('absensi');
+  bumpVer_('jadwal');
+  Logger.log('Dipulihkan dari: ' + best.name + ' (' + best.rows + ' baris absensi)');
+  Logger.log('Database aktif sekarang: ' + nama);
+  Logger.log('ID: ' + copy.getId());
+  Logger.log('Catatan: pastikan EXISTING_SHEET_ID di bagian atas kode KOSONG, karena kalau terisi akan mengalahkan pemulihan ini.');
 }
 
 /* Daftar Google Sheet "Database Absensi..." di folder database, diurutkan dari yang barisnya terbanyak */
@@ -6149,7 +6205,12 @@ function cekDatabase() {
   for (var i = 0; i < list.length; i++) {
     Logger.log(list[i].name + ' | ID: ' + list[i].id + ' | baris absensi: ' + list[i].rows + (list[i].id === aktif ? '   <== AKTIF' : ''));
   }
-  Logger.log('Bila yang AKTIF bukan yang berisi data lama: isi EXISTING_SHEET_ID di bagian atas dengan ID yang benar, simpan, lalu jalankan cekDatabase lagi.');
+  var bk = listBackups_();
+  Logger.log('--- Backup yang ditemukan (' + bk.length + ') ---');
+  for (var j = 0; j < Math.min(bk.length, 12); j++) {
+    Logger.log(bk[j].name + ' | baris absensi: ' + bk[j].rows);
+  }
+  Logger.log('Bila database AKTIF kosong tetapi ada backup berisi data: jalankan fungsi pulihkanDariBackup.');
 }
 
 function getTab_(name, headers, folderId) {
@@ -6423,9 +6484,19 @@ function backupHarian() {
   var ssId = PropertiesService.getScriptProperties().getProperty('DB_SHEET_ID');
   if (!ssId) return;
   var root = DriveApp.getFolderById(DB_FOLDER_ID);
-  var it = root.getFoldersByName('Backup Database Absensi');
-  var folder = it.hasNext() ? it.next() : root.createFolder('Backup Database Absensi');
+  var folder = root;
+  if (root.getName().indexOf('Backup') < 0) {
+    var it = root.getFoldersByName('Backup Database Absensi');
+    folder = it.hasNext() ? it.next() : root.createFolder('Backup Database Absensi');
+  }
   var stamp = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd_HH-mm');
+  var sh = SpreadsheetApp.openById(ssId).getSheetByName(TAB_ABSENSI);
+  var rowsNow = sh ? Math.max(0, sh.getLastRow() - 1) : 0;
+  var existing = listBackups_();
+  if (rowsNow === 0 && existing.length && existing[0].rows > 0) {
+    Logger.log('Backup dilewati: database aktif kosong, sementara sudah ada backup berisi data. Jalankan pulihkanDariBackup bila perlu.');
+    return;
+  }
   DriveApp.getFileById(ssId).makeCopy('Backup Absensi ' + stamp, folder);
   var files = folder.getFiles();
   var list = [];
