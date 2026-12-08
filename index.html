@@ -4386,6 +4386,60 @@
       } catch (e) { }
     }
 
+    /* ---- Waktu WIB & "tanggal shift" ----
+       Satu HARI KERJA berjalan dari 09:00 tanggal D sampai 09:00 tanggal D+1:
+         Shift 1 (PAGI)  : D 09:00 - 17:00
+         Shift 2 (SIANG) : D 17:00 - D+1 01:00
+         Shift 3 (MALAM) : D+1 01:00 - 09:00   (di jadwal tertulis pada tanggal D)
+       Tanggal shift = tanggal D (sesuai tanggal di jadwal), dipakai untuk nama file Drive, widget jaga, dan penanda di tabel. */
+    const WIB_TZ = 'Asia/Jakarta';
+    const WIB_FMT = new Intl.DateTimeFormat('en-CA', { timeZone: WIB_TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' });
+    function wibParts(date) {
+      const p = {};
+      WIB_FMT.formatToParts(date).forEach(x => { p[x.type] = x.value; });
+      let h = parseInt(p.hour, 10); if (h === 24) h = 0;
+      return { y: parseInt(p.year, 10), m: parseInt(p.month, 10), d: parseInt(p.day, 10), h: h };
+    }
+    function ymdKey(y, m, d) { return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
+    function wibDateKey(date) { const q = wibParts(date); return ymdKey(q.y, q.m, q.d); }
+    function addDaysKey(key, delta) {
+      const a = key.split('-').map(Number);
+      const dt = new Date(Date.UTC(a[0], a[1] - 1, a[2] + delta));
+      return ymdKey(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+    }
+    function keyParts(key) { const a = key.split('-').map(Number); return { y: a[0], m: a[1], d: a[2] }; }
+    const MONTHS_ID_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    function formatKeyId(key) { const q = keyParts(key); return q.d + ' ' + MONTHS_ID_SHORT[q.m - 1] + ' ' + q.y; }
+
+    function recTime(r) {
+      if (!r || !r.timestampIso) return null;
+      const t = new Date(r.timestampIso);
+      return isNaN(t.getTime()) ? null : t;
+    }
+    function recTimeMs(r) { const t = recTime(r); return t ? t.getTime() : 0; }
+
+    function getShiftDateKey(rec, list) {
+      const t = recTime(rec);
+      if (!t) return null;
+      const sh = String(rec.shift || '').toUpperCase();
+      if (rec.eventType === 'CLOCK_OUT') {
+        // pasangkan dengan Clock-In terakhir (engineer & shift sama, maksimal 20 jam sebelumnya)
+        let best = null;
+        for (const x of (list || attendanceRecords)) {
+          if (x.engineer !== rec.engineer || x.eventType !== 'CLOCK_IN' || String(x.shift || '').toUpperCase() !== sh) continue;
+          const xt = recTime(x);
+          if (!xt || xt > t || (t - xt) > 20 * 3600 * 1000) continue;
+          if (!best || xt > best.t) best = { t: xt, rec: x };
+        }
+        if (best) return getShiftDateKey(best.rec, []);
+      }
+      const q = wibParts(t);
+      const base = ymdKey(q.y, q.m, q.d);
+      // SIANG & MALAM yang tercatat setelah tengah malam (sebelum jam 12) milik jadwal HARI SEBELUMNYA
+      if ((sh.includes('SIANG') || sh.includes('MALAM')) && q.h < 12) return addDaysKey(base, -1);
+      return base;   // PAGI, dan SIANG/MALAM yang datang lebih awal sebelum tengah malam: tanggal yang sama
+    }
+
     /* ---- Pemuat library ekspor (lazy-load) ---- */
     const LIB_URLS = {
       xlsx: 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
@@ -4925,39 +4979,43 @@
     /* Live On-Duty Shift Widgets connected with Presensi & Absensi Portal */
     function updateOnDutyWidget(schedule, year, month) {
       const now = new Date();
-      const todayDay = now.getDate();
-      const curYear = now.getFullYear();
-      const curMonth = now.getMonth() + 1;
-      const curHour = now.getHours();
+      const np = wibParts(now);
+      const curHour = np.h;
+      const todayKey = ymdKey(np.y, np.m, np.d);
+      const prevKey = addDaysKey(todayKey, -1);
+      // Hari kerja berganti jam 09:00. Sebelum jam 09:00, kartu SIANG & MALAM masih menunjukkan jadwal HARI SEBELUMNYA
+      // (SIANG selesai 01:00, MALAM 01:00-09:00 dihitung tanggal kemarin). Kartu PAGI selalu tanggal hari ini.
+      const siangDayKey = curHour < 9 ? prevKey : todayKey;
+      const malamDayKey = curHour < 9 ? prevKey : todayKey;
 
-      // Today's actual date string ISO
-      const todayIsoDate = `${curYear}-${String(curMonth).padStart(2, '0')}-${String(todayDay).padStart(2, '0')}`;
-      const todaySchedule = getScheduleForMonth(curYear, curMonth);
-
-      // Determine scheduled engineers for today
-      let scheduled = { PAGI: [], ONSITE: [], SIANG: [], MALAM: [], OFF: [] };
-      for (let eng of ENGINEERS) {
-        const s = (todaySchedule[eng] && todaySchedule[eng][todayDay] ? todaySchedule[eng][todayDay] : 'OFF').toUpperCase();
-        if (s === 'PAGI' || s === 'PAGI SOC' || s === 'BNC+SOC') scheduled.PAGI.push(eng);
-        else if (s === 'ONSITE') scheduled.ONSITE.push(eng);
-        else if (s === 'SIANG') scheduled.SIANG.push(eng);
-        else if (s === 'MALAM') scheduled.MALAM.push(eng);
-        else scheduled.OFF.push(eng);
+      function scheduledOn(key) {
+        const kp = keyParts(key);
+        const sc = getScheduleForMonth(kp.y, kp.m);
+        const out = { PAGI: [], ONSITE: [], SIANG: [], MALAM: [], OFF: [] };
+        for (let eng of ENGINEERS) {
+          const v = (sc[eng] && sc[eng][kp.d] ? sc[eng][kp.d] : 'OFF').toUpperCase();
+          if (v === 'PAGI' || v === 'PAGI SOC' || v === 'BNC+SOC') out.PAGI.push(eng);
+          else if (v === 'ONSITE') out.ONSITE.push(eng);
+          else if (v === 'SIANG') out.SIANG.push(eng);
+          else if (v === 'MALAM') out.MALAM.push(eng);
+          else out.OFF.push(eng);
+        }
+        return out;
       }
+      const scheduled = scheduledOn(todayKey);
+      const scheduledSiang = scheduledOn(siangDayKey);
+      const scheduledMalam = scheduledOn(malamDayKey);
 
       // Update date badge
       const badgeEl = document.getElementById('dutyLiveDateBadge');
       if (badgeEl) {
-        badgeEl.textContent = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+        badgeEl.textContent = formatKeyId(todayKey);
       }
-
-      // Query today's attendance records
-      const todayRecords = (attendanceRecords || []).filter(r => r.timestampIso && r.timestampIso.startsWith(todayIsoDate));
 
       // Shift configurations (09:00-17:00, 17:00-01:00, 01:00-09:00)
       const pagiEng = scheduled.PAGI[0] || scheduled.ONSITE[0] || '-';
-      const siangEng = scheduled.SIANG[0] || '-';
-      const malamEng = scheduled.MALAM[0] || '-';
+      const siangEng = scheduledSiang.SIANG[0] || '-';
+      const malamEng = scheduledMalam.MALAM[0] || '-';
 
       const shiftConfigs = [
         {
@@ -4969,6 +5027,7 @@
           scheduledEng: pagiEng,
           extraNote: scheduled.ONSITE.length && scheduled.PAGI.length ? `Onsite: ${scheduled.ONSITE.join(', ')}` : '',
           cardClass: 'pagi',
+          dayKey: todayKey,
           isActiveHour: curHour >= 9 && curHour < 17
         },
         {
@@ -4980,6 +5039,7 @@
           scheduledEng: siangEng,
           extraNote: '',
           cardClass: 'siang',
+          dayKey: siangDayKey,
           isActiveHour: curHour >= 17 || curHour < 1
         },
         {
@@ -4991,6 +5051,7 @@
           scheduledEng: malamEng,
           extraNote: '',
           cardClass: 'malam',
+          dayKey: malamDayKey,
           isActiveHour: curHour >= 1 && curHour < 9
         }
       ];
@@ -5000,8 +5061,10 @@
 
       let cardsHtml = shiftConfigs.map(cfg => {
         // Find latest attendance event for this shift
-        const record = todayRecords.find(r => (r.shift || '').toUpperCase() === cfg.key) ||
-                       todayRecords.find(r => r.engineer === cfg.scheduledEng);
+        // Catatan terbaru untuk shift ini pada TANGGAL SHIFT-nya (Clock-Out lewat tengah malam ikut tanggal mulai shift)
+        const record = attendanceRecords
+          .filter(r => String(r.shift || '').toUpperCase() === cfg.key && getShiftDateKey(r) === cfg.dayKey)
+          .sort((x, y) => recTimeMs(y) - recTimeMs(x))[0];
 
         const isClockIn = record && record.eventType === 'CLOCK_IN';
         const isClockOut = record && record.eventType === 'CLOCK_OUT';
@@ -5196,7 +5259,7 @@
     const PHOTO_PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56"><rect width="56" height="56" rx="8" fill="#0f172a"/><circle cx="28" cy="22" r="8" fill="#334155"/><rect x="14" y="34" width="28" height="12" rx="6" fill="#334155"/></svg>');
     let currentPhotoDataUrl = null;
     let currentPhotoMeta = null; // nama/shift/lokasi yang tertulis di stempel foto
-    function localIsoDate(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function localIsoDate(d) { return wibDateKey(d); }
 
     // Balik kamera kiri-kanan. Default: aktif (mengoreksi kamera yang sudah tampil terbalik). Tombol ↔️ untuk mengganti.
     let webcamFlip = (function () {
@@ -5350,7 +5413,7 @@
       const eng = document.getElementById('attEngineer').value;
       const shift = document.getElementById('attShift').value;
       const loc = document.getElementById('attLocation').value;
-      const timeStr = now.toLocaleTimeString('id-ID');
+      const timeStr = now.toLocaleTimeString('id-ID', { timeZone: WIB_TZ });
       const dateStr = localIsoDate(now);
       const stampText = `[${eng.toUpperCase()}] [SHIFT ${shift}] [${dateStr} ${timeStr} WIB] [${loc.toUpperCase()}]`;
 
@@ -5395,7 +5458,7 @@
           const eng = document.getElementById('attEngineer').value;
           const shift = document.getElementById('attShift').value;
           const loc = document.getElementById('attLocation').value;
-          const stampText = `[${eng.toUpperCase()}] [SHIFT ${shift}] [${localIsoDate(now)} ${now.toLocaleTimeString('id-ID')} WIB] [${loc.toUpperCase()}]`;
+          const stampText = `[${eng.toUpperCase()}] [SHIFT ${shift}] [${localIsoDate(now)} ${now.toLocaleTimeString('id-ID', { timeZone: WIB_TZ })} WIB] [${loc.toUpperCase()}]`;
 
           ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
           ctx.fillRect(0, img.height - 40, img.width, 40);
@@ -5452,8 +5515,8 @@
 
       const now = new Date();
       const timestampIso = now.toISOString();
-      const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+      const timeStr = now.toLocaleTimeString('id-ID', { timeZone: WIB_TZ, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const dateStr = now.toLocaleDateString('id-ID', { timeZone: WIB_TZ, day: 'numeric', month: 'short', year: 'numeric' });
 
       const photoFull = currentPhotoDataUrl || getEngineerDefaultAvatar(eng, shift);
       const photo = await makeAttendanceThumb(photoFull);
@@ -5552,6 +5615,7 @@
             <td>
               <div style="font-weight:700; color:var(--text-main);">${r.timeStr} WIB</div>
               <div style="font-size:11px; color:var(--text-dim);">${r.dateStr}</div>
+              ${(() => { const t = recTime(r), sk = getShiftDateKey(r); return (t && sk && sk !== wibDateKey(t)) ? `<div style="font-size:10px; color:#fbbf24;" title="Clock-Out lewat tengah malam tetap dihitung pada tanggal shift dimulai">↩ shift ${formatKeyId(sk)}</div>` : ''; })()}
             </td>
             <td>
               <strong style="color:var(--primary); font-size:13px;">${r.engineer}</strong>
@@ -5598,16 +5662,18 @@
     }
 
     function updateActiveAttendanceBanner() {
-      const todayIsoDate = new Date().toISOString().slice(0, 10);
-      const todayRecords = attendanceRecords.filter(r => r.timestampIso && r.timestampIso.startsWith(todayIsoDate));
-
+      // Aktif = catatan TERAKHIR engineer itu adalah Clock-In dan belum lebih dari 16 jam (aman melewati tengah malam)
+      const nowMs = Date.now();
+      const latest = {};
+      attendanceRecords.forEach(r => {
+        const ms = recTimeMs(r);
+        if (!ms) return;
+        if (!latest[r.engineer] || ms > latest[r.engineer].ms) latest[r.engineer] = { r: r, ms: ms };
+      });
       const activeMap = {};
-      todayRecords.slice().reverse().forEach(r => {
-        if (r.eventType === 'CLOCK_IN') {
-          activeMap[r.engineer] = r;
-        } else if (r.eventType === 'CLOCK_OUT') {
-          delete activeMap[r.engineer];
-        }
+      Object.keys(latest).forEach(eng => {
+        const x = latest[eng];
+        if (x.r.eventType === 'CLOCK_IN' && (nowMs - x.ms) < 16 * 3600 * 1000) activeMap[eng] = x.r;
       });
 
       const activeList = Object.values(activeMap);
@@ -5669,15 +5735,13 @@
     }
 
     function buildAttendanceFilename(r) {
-      const d = r.timestampIso ? new Date(r.timestampIso) : new Date();
-      const dd = String(d.getDate()).padStart(2, '0');
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const yyyy = d.getFullYear();
+      const key = getShiftDateKey(r) || wibDateKey(new Date());   // tanggal SHIFT, bukan tanggal jam klik
+      const q = keyParts(key);
       const init = getEngineerInitial(r.engineer);
       const sUp = (r.shift || '').toUpperCase();
       const shiftLabel = sUp.includes('SIANG') ? 'Shift2' : sUp.includes('MALAM') ? 'Shift3' : 'Shift1';
       const evLabel = r.eventType === 'CLOCK_OUT' ? 'Out' : 'In';
-      return `${dd}${mm}${yyyy}_${init}_${shiftLabel}_${evLabel}.png`;
+      return `${String(q.d).padStart(2, '0')}${String(q.m).padStart(2, '0')}${q.y}_${init}_${shiftLabel}_${evLabel}.png`;
     }
 
     /* Official High-Res Attendance Proof Card PNG Generator (1000x560) */
@@ -5750,7 +5814,7 @@
 
       const rows = [
         ['ENGINEER', `${r.engineer} (${getEngineerInitial(r.engineer)})`],
-        ['SHIFT TUGAS', `${r.shift} (${shiftHours})`],
+        [`SHIFT TUGAS  ·  TGL SHIFT ${formatKeyId(getShiftDateKey(r) || wibDateKey(new Date())).toUpperCase()}`, `${r.shift} (${shiftHours})`],
         ['WAKTU & TANGGAL', `${r.dateStr} — ${r.timeStr} WIB`],
         ['STATUS HADIR', r.status || 'Tepat Waktu'],
         ['LOKASI KERJA', r.location || 'Onsite SOC Center'],
@@ -6267,7 +6331,11 @@ function checkPin_(pin) {
 
 function rowToObj_(headers, row) {
   var o = {};
-  for (var j = 0; j < headers.length; j++) o[headers[j]] = String(row[j]);
+  for (var j = 0; j < headers.length; j++) {
+    var v = row[j];
+    // Jaga-jaga: kalau Google Sheets mengubah teks waktu menjadi tanggal, kembalikan dalam format ISO
+    o[headers[j]] = (v instanceof Date) ? v.toISOString() : String(v);
+  }
   return o;
 }
 
@@ -6511,6 +6579,46 @@ function pasangBackupOtomatis() {
     if (ts[i].getHandlerFunction() === 'backupHarian') ScriptApp.deleteTrigger(ts[i]);
   }
   ScriptApp.newTrigger('backupHarian').timeBased().everyDays(1).atHour(2).inTimezone(TZ).create();
+}
+
+/* ===== MERAPIKAN NAMA FILE LAMA DI DRIVE =====
+   Aturan: tanggal pada nama file = tanggal JADWAL shift (satu hari kerja = 09:00 tanggal D s/d 09:00 tanggal D+1).
+   File lama diberi tanggal saat tombol ditekan, jadi yang tercatat SETELAH tengah malam (sebelum jam 12 siang) harus mundur 1 hari:
+     - ..._Shift2_Out.png  (Clock-Out Shift Siang jam 01:00)
+     - ..._Shift3_In.png dan ..._Shift3_Out.png  (Shift Malam 01:00 - 09:00)
+   1) Jalankan rapikanNamaFile_cek  -> hanya menampilkan rencana di Log (tidak mengubah apa pun)
+   2) Bila daftar sudah benar, jalankan rapikanNamaFile -> benar-benar mengganti nama
+   Aman dijalankan ulang: file yang sudah benar tidak disentuh, dan nama yang sudah terpakai tidak ditimpa. */
+function rapikanNamaFile_cek() { rapikanNama_(true); }
+function rapikanNamaFile() { rapikanNama_(false); }
+
+function rapikanNama_(dry) {
+  var folder = DriveApp.getFolderById(DEFAULT_FOLDER_ID);
+  var files = folder.getFiles();
+  var list = [];
+  var names = {};
+  while (files.hasNext()) { var f = files.next(); list.push(f); names[f.getName()] = true; }
+  // proses dari yang paling lama, supaya nama tujuan yang baru dikosongkan bisa dipakai file berikutnya
+  list.sort(function (a, b) { return a.getDateCreated().getTime() - b.getDateCreated().getTime(); });
+  var n = 0, skip = 0;
+  for (var i = 0; i < list.length; i++) {
+    var m = /^(\\d{2})(\\d{2})(\\d{4})_(.+)_(Shift2_Out|Shift3_In|Shift3_Out)\\.png$/.exec(list[i].getName());
+    if (!m) continue;
+    var created = list[i].getDateCreated();
+    var hour = parseInt(Utilities.formatDate(created, TZ, 'H'), 10);
+    if (hour >= 12) continue;  // tercatat sore/malam hari itu sendiri: sudah benar
+    if (m[1] + m[2] + m[3] !== Utilities.formatDate(created, TZ, 'ddMMyyyy')) continue;  // nama tidak sama dengan tanggal file: sudah benar / lewati
+    var prev = new Date(created.getTime() - 24 * 3600 * 1000);
+    var newName = Utilities.formatDate(prev, TZ, 'ddMMyyyy') + '_' + m[4] + '_' + m[5] + '.png';
+    if (names[newName]) { skip++; Logger.log('LEWATI (nama tujuan sudah ada): ' + list[i].getName() + ' -> ' + newName); continue; }
+    Logger.log((dry ? '[RENCANA] ' : 'DIGANTI: ') + list[i].getName() + '  ->  ' + newName);
+    delete names[list[i].getName()];
+    names[newName] = true;
+    if (!dry) list[i].setName(newName);
+    n++;
+  }
+  Logger.log('Selesai. ' + (dry ? 'Akan diganti: ' : 'Diganti: ') + n + ' file, dilewati: ' + skip + '.');
+  if (dry) Logger.log('Belum ada yang diubah. Jalankan rapikanNamaFile untuk mengganti nama.');
 }`;
       navigator.clipboard.writeText(code).then(() => {
         showToast('📋 Kode Apps Script berhasil disalin ke clipboard!');
@@ -6569,7 +6677,8 @@ function pasangBackupOtomatis() {
         const cardDataUrl = await generateAttendanceProofCard(r);
         const base64 = cardDataUrl.split(',')[1];
         const fileName = buildAttendanceFilename(r);
-        const dObj = r.timestampIso ? new Date(r.timestampIso) : new Date();
+        const sk = keyParts(getShiftDateKey(r) || wibDateKey(new Date()));
+        const dObj = new Date(sk.y, sk.m - 1, sk.d);
         await uploadFileToDriveBridge(fileName, 'image/png', base64, dObj, r.id);
         r.driveUploaded = true;
         persistAttendanceLocal();
@@ -6597,7 +6706,7 @@ function pasangBackupOtomatis() {
         const dataUri = pdf.output('datauristring');
         const base64 = dataUri.split(',')[1];
         const now = new Date();
-        const fileName = `Rekap_Presensi_SOC_${now.toISOString().slice(0, 10)}.pdf`;
+        const fileName = `Rekap_Presensi_SOC_${wibDateKey(now)}.pdf`;
         await uploadFileToDriveBridge(fileName, 'application/pdf', base64, now);
         showToast(`✅ Rekap PDF berhasil diupload ke Drive: ${fileName}`);
       } catch (err) {
@@ -6765,7 +6874,7 @@ function pasangBackupOtomatis() {
         const before = sig(attendanceRecords);
 
         attendanceRecords = pending.concat(serverRecs)
-          .sort((a, b) => String(b.timestampIso || '').localeCompare(String(a.timestampIso || '')));
+          .sort((a, b) => recTimeMs(b) - recTimeMs(a));
         persistAttendanceLocal();
         if (ver) attLastVer = ver.absensi;
 
@@ -7092,10 +7201,15 @@ function pasangBackupOtomatis() {
     function closeScheduleLog() { document.getElementById('scheduleLogModalBackdrop').classList.remove('active'); }
 
     /* ---- Petunjuk jadwal di form presensi ---- */
-    function getTodayScheduleFor(eng) {
-      const n = new Date();
-      const s = getScheduleForMonth(n.getFullYear(), n.getMonth() + 1);
-      return (s[eng] && s[eng][n.getDate()]) || '';
+    function getScheduleValueOn(eng, key) {
+      const kp = keyParts(key);
+      const sc = getScheduleForMonth(kp.y, kp.m);
+      return (sc[eng] && sc[eng][kp.d]) || '';
+    }
+    function getTodayScheduleFor(eng) { return getScheduleValueOn(eng, wibDateKey(new Date())); }
+    // Jadwal yang berlaku untuk Clock-In SEKARANG pada shift yang dipilih (MALAM jam 01:00 = jadwal tanggal kemarin)
+    function getScheduleKeyForClockIn(eng, shift) {
+      return getShiftDateKey({ engineer: eng, shift: shift, eventType: 'CLOCK_IN', timestampIso: new Date().toISOString() }, []);
     }
     function scheduleToAttShift(v) {
       v = String(v || '').toUpperCase();
@@ -7108,7 +7222,15 @@ function pasangBackupOtomatis() {
       const el = document.getElementById('attScheduleHint');
       if (!el) return;
       const eng = document.getElementById('attEngineer').value;
-      el.textContent = eng ? ('📅 Jadwal hari ini untuk ' + eng + ': ' + (getTodayScheduleFor(eng) || '-')) : '';
+      if (!eng) { el.textContent = ''; return; }
+      const nowD = new Date();
+      const todayKey = wibDateKey(nowD);
+      let txt = '📅 Jadwal ' + eng + ' — hari ini (tgl ' + keyParts(todayKey).d + '): ' + (getScheduleValueOn(eng, todayKey) || '-');
+      if (wibParts(nowD).h < 9) {
+        const pk = addDaysKey(todayKey, -1);
+        txt += ' · kemarin (tgl ' + keyParts(pk).d + '): ' + (getScheduleValueOn(eng, pk) || '-') + ' (shift dini hari ikut tanggal kemarin)';
+      }
+      el.textContent = txt;
     }
 
     function clearAttendancePhoto() {
@@ -7143,10 +7265,11 @@ function pasangBackupOtomatis() {
       }
       const nowD = new Date();
       if (eventType === 'CLOCK_IN') {
-        const sched = getTodayScheduleFor(eng);
+        const skey = getScheduleKeyForClockIn(eng, shift);
+        const sched = getScheduleValueOn(eng, skey);
         const expected = scheduleToAttShift(sched);
         if (sched && expected !== shift) {
-          warnings.push({ cls: 'amber', text: '⚠️ Jadwal hari ini untuk <strong>' + escapeHtml(eng) + '</strong>: <strong>' + escapeHtml(sched) +
+          warnings.push({ cls: 'amber', text: '⚠️ Jadwal <strong>' + escapeHtml(eng) + '</strong> pada tgl ' + escapeHtml(formatKeyId(skey)) + ': <strong>' + escapeHtml(sched) +
             '</strong>, Anda memilih shift <strong>' + escapeHtml(shift) + '</strong>. Kalau ini tukar shift, pastikan sudah dicatat admin di menu Jadwal.' });
         }
       }
@@ -7173,6 +7296,7 @@ function pasangBackupOtomatis() {
             row('Aksi', isIn ? '🟢 CLOCK-IN (Masuk)' : '🔴 CLOCK-OUT (Pulang)') +
             row('Engineer', '<span style="font-size:20px; color:#38bdf8;">' + escapeHtml(eng) + '</span>') +
             row('Shift', '<span style="font-size:18px; color:#fbbf24;">' + escapeHtml(shift) + '</span>') +
+            row('Tanggal shift (nama file)', escapeHtml(formatKeyId(getScheduleKeyForClockIn(eng, shift)))) +
             row('Waktu', escapeHtml(nowD.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + ' — ' + nowD.toLocaleTimeString('id-ID') + ' WIB')) +
             row('Status', escapeHtml(status)) +
             row('Lokasi', escapeHtml(loc)) +
