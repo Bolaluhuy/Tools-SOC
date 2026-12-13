@@ -4,14 +4,15 @@
 <head>
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta charset="UTF-8">
+  <script>(function(){try{var m=localStorage.getItem("soc_theme");if(!m){m=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.setAttribute("data-mode",m);}catch(e){document.documentElement.setAttribute("data-mode","light");}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#060b18">
+  <meta name="theme-color" content="#f3f1ec">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Absensi SOC">
   <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <title>BeX // SOC Analyst Cyber Workbench &amp; Operations Suite v2.6</title>
+  <title>SOCTeam — Presensi &amp; Jadwal Shift</title>
   <meta name="description"
     content="Ultra-modern, offline-ready SOC Analyst Intelligence Workbench. IOC Extraction, Cyber Decoders, SIEM Query Builder, L1 Daily Report Builder (Word/PDF), Shift Schedule Matrix, Phishing Header Analyzer, and Threat Triage Suite.">
 
@@ -28,82 +29,15 @@
     /* ==========================================================================
        DESIGN SYSTEM & CSS VARIABLES
        ========================================================================== */
-    :root {
-      --bg-deep: #06080e;
-      --bg-surface: #0b0f19;
-      --bg-card: rgba(16, 22, 38, 0.8);
-      --bg-card-hover: rgba(22, 30, 52, 0.92);
-      --bg-glass: rgba(14, 20, 35, 0.7);
-      --bg-input: rgba(8, 12, 22, 0.92);
+    
 
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --border-glow: rgba(0, 242, 254, 0.3);
-      --border-card: rgba(255, 255, 255, 0.14);
+    
 
-      --accent-cyan: #00f2fe;
-      --accent-emerald: #00f5a0;
-      --accent-violet: #a855f7;
-      --accent-amber: #f6c90e;
-      --accent-crimson: #ff3366;
-      --accent-blue: #3b82f6;
+    
 
-      /* Primary dynamic accent */
-      --primary: var(--accent-cyan);
-      --primary-glow: rgba(0, 242, 254, 0.35);
-      --primary-dim: rgba(0, 242, 254, 0.12);
+    
 
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-
-      --shift-pagi: #00f2fe;
-      --shift-siang: #f59e0b;
-      --shift-malam: #a855f7;
-      --shift-off: #64748b;
-      --shift-belajar: #10b981;
-
-      --severity-low: #10b981;
-      --severity-med: #f59e0b;
-      --severity-high: #f97316;
-      --severity-crit: #ef4444;
-
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
-
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 18px;
-      --radius-full: 9999px;
-
-      --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-      --transition-smooth: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
-      --shadow-neon: 0 0 20px -3px var(--primary-glow);
-    }
-
-    [data-theme="violet"] {
-      --primary: var(--accent-violet);
-      --primary-glow: rgba(168, 85, 247, 0.35);
-      --primary-dim: rgba(168, 85, 247, 0.12);
-    }
-
-    [data-theme="emerald"] {
-      --primary: var(--accent-emerald);
-      --primary-glow: rgba(0, 245, 160, 0.35);
-      --primary-dim: rgba(0, 245, 160, 0.12);
-    }
-
-    [data-theme="amber"] {
-      --primary: var(--accent-amber);
-      --primary-glow: rgba(246, 201, 14, 0.35);
-      --primary-dim: rgba(246, 201, 14, 0.12);
-    }
-
-    [data-theme="crimson"] {
-      --primary: var(--accent-crimson);
-      --primary-glow: rgba(255, 51, 102, 0.35);
-      --primary-dim: rgba(255, 51, 102, 0.12);
-    }
+    
 
     /* ==========================================================================
        RESET & BASE STYLES
@@ -146,11 +80,11 @@
     }
 
     ::-webkit-scrollbar-track {
-      background: rgba(0, 0, 0, 0.2);
+      background: transparent;
     }
 
     ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.2);
+      background: transparent;
       border-radius: var(--radius-full);
     }
 
@@ -224,8 +158,8 @@
       z-index: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        linear-gradient(transparent 1px, transparent 1px),
+        linear-gradient(90deg, transparent 1px, transparent 1px);
       background-size: 36px 36px;
       mask-image: radial-gradient(ellipse 70% 60% at 50% 10%, #000 40%, transparent 95%);
     }
@@ -235,7 +169,7 @@
       inset: 0;
       z-index: 999;
       pointer-events: none;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+      background: linear-gradient(transparent 50%, transparent 50%);
       background-size: 100% 4px;
       opacity: 0.35;
       display: none;
@@ -253,7 +187,7 @@
       top: 0;
       z-index: 50;
       height: 64px;
-      background: rgba(8, 12, 22, 0.88);
+      background: transparent;
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border-subtle);
@@ -276,7 +210,7 @@
       width: 38px;
       height: 38px;
       border-radius: var(--radius-md);
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(168, 85, 247, 0.2));
+      background: linear-gradient(135deg, color-mix(in srgb, var(--info) 20%, transparent), color-mix(in srgb, var(--shift-malam) 20%, transparent));
       border: 1px solid var(--primary);
       display: flex;
       align-items: center;
@@ -351,8 +285,8 @@
       font-size: 10.5px;
       padding: 2px 6px;
       border-radius: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--text-main);
     }
 
@@ -367,7 +301,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      background: rgba(14, 20, 35, 0.8);
+      background: transparent;
       border: 1px solid var(--border-subtle);
       padding: 6px 14px;
       border-radius: var(--radius-md);
@@ -392,7 +326,7 @@
     }
 
     .time-sep {
-      color: rgba(255, 255, 255, 0.2);
+      color: transparent;
     }
 
     .hud-btn {
@@ -440,12 +374,12 @@
       top: calc(100% + 8px);
       right: 0;
       min-width: 220px;
-      background: rgba(14, 20, 36, 0.95);
+      background: transparent;
       backdrop-filter: blur(24px);
       border: 1px solid var(--border-card);
       border-radius: var(--radius-md);
       padding: 6px;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 12px 36px transparent;
       display: none;
       flex-direction: column;
       gap: 2px;
@@ -479,7 +413,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      background: rgba(0, 0, 0, 0.3);
+      background: transparent;
       padding: 4px;
       border-radius: var(--radius-full);
       border: 1px solid var(--border-subtle);
@@ -491,7 +425,7 @@
       border-radius: 50%;
       cursor: pointer;
       transition: transform 0.15s ease;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid transparent;
     }
 
     .theme-dot:hover {
@@ -531,7 +465,7 @@
     /* Sidebar Navigation */
     .sidebar {
       width: 290px;
-      background: rgba(10, 14, 25, 0.8);
+      background: transparent;
       backdrop-filter: blur(20px);
       border-right: 1px solid var(--border-subtle);
       display: flex;
@@ -636,7 +570,7 @@
     }
 
     .nav-item:hover {
-      background: rgba(255, 255, 255, 0.04);
+      background: transparent;
       color: var(--text-main);
     }
 
@@ -834,7 +768,7 @@
     }
 
     .cyber-card:hover {
-      border-color: rgba(255, 255, 255, 0.22);
+      border-color: transparent;
     }
 
     .cyber-card.glow-focus:focus-within {
@@ -949,14 +883,14 @@
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
+      background: transparent;
       border-color: var(--border-subtle);
       color: var(--text-main);
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.25);
+      background: transparent;
+      border-color: transparent;
     }
 
     .btn-outline {
@@ -970,13 +904,13 @@
     }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      border-color: rgba(239, 68, 68, 0.3);
-      color: #fca5a5;
+      background: color-mix(in srgb, var(--bad) 15%, transparent);
+      border-color: color-mix(in srgb, var(--bad) 30%, transparent);
+      color: var(--bad);
     }
 
     .btn-danger:hover {
-      background: rgba(239, 68, 68, 0.25);
+      background: color-mix(in srgb, var(--bad) 25%, transparent);
     }
 
     .btn-xs {
@@ -1010,27 +944,27 @@
     }
 
     .badge-low {
-      background: rgba(16, 185, 129, 0.12);
+      background: color-mix(in srgb, var(--ok) 12%, transparent);
       color: var(--severity-low);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      border: 1px solid color-mix(in srgb, var(--ok) 30%, transparent);
     }
 
     .badge-med {
-      background: rgba(245, 158, 11, 0.12);
+      background: color-mix(in srgb, var(--warn) 12%, transparent);
       color: var(--severity-med);
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
     }
 
     .badge-high {
-      background: rgba(249, 115, 22, 0.12);
+      background: color-mix(in srgb, var(--warn) 12%, transparent);
       color: var(--severity-high);
-      border: 1px solid rgba(249, 115, 22, 0.3);
+      border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
     }
 
     .badge-crit {
-      background: rgba(239, 68, 68, 0.12);
+      background: color-mix(in srgb, var(--bad) 12%, transparent);
       color: var(--severity-crit);
-      border: 1px solid rgba(239, 68, 68, 0.3);
+      border: 1px solid color-mix(in srgb, var(--bad) 30%, transparent);
     }
 
     /* Results Table & Lists */
@@ -1038,7 +972,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       overflow-x: auto;
-      background: rgba(0, 0, 0, 0.25);
+      background: transparent;
     }
 
     .cyber-table {
@@ -1049,7 +983,7 @@
     }
 
     .cyber-table th {
-      background: rgba(16, 22, 38, 0.85);
+      background: transparent;
       padding: 10px 14px;
       font-weight: 700;
       color: var(--text-muted);
@@ -1062,14 +996,14 @@
 
     .cyber-table td {
       padding: 8px 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid transparent;
       color: var(--text-main);
       font-size: 12.5px;
       vertical-align: middle;
     }
 
     .cyber-table tr:hover td {
-      background: rgba(255, 255, 255, 0.03);
+      background: transparent;
     }
 
     /* Output Box with Quick Copy */
@@ -1084,7 +1018,7 @@
       padding: 14px;
       font-family: var(--font-mono);
       font-size: 12px;
-      color: #38bdf8;
+      color: var(--info);
       min-height: 100px;
       max-height: 360px;
       overflow-y: auto;
@@ -1133,9 +1067,9 @@
       overflow-x: auto;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      background: rgba(0, 0, 0, 0.45);
+      background: transparent;
       margin-top: 14px;
-      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+      box-shadow: inset 0 0 20px transparent;
     }
 
     .shift-table {
@@ -1148,20 +1082,20 @@
 
     .shift-table th,
     .shift-table td {
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid transparent;
       padding: 8px 6px;
       min-width: 56px;
     }
 
     .shift-table th {
-      background: rgba(16, 24, 44, 0.9);
+      background: color-mix(in srgb, var(--info) 90%, transparent);
       color: var(--text-muted);
       font-weight: 700;
       font-size: 11px;
     }
 
     .shift-table th.week-header {
-      background: rgba(0, 242, 254, 0.15);
+      background: color-mix(in srgb, var(--info) 15%, transparent);
       color: var(--primary);
       font-size: 11.5px;
       font-weight: 800;
@@ -1176,8 +1110,8 @@
     }
 
     .shift-table th.sunday {
-      color: #f87171;
-      background: rgba(239, 68, 68, 0.1);
+      color: var(--bad);
+      background: color-mix(in srgb, var(--bad) 10%, transparent);
     }
 
     .shift-table td.eng-name {
@@ -1192,7 +1126,7 @@
       min-width: 170px;
       white-space: nowrap;
       border-right: 2px solid var(--border-card);
-      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.5);
+      box-shadow: 4px 0 12px transparent;
     }
 
     .shift-pill-cell {
@@ -1217,52 +1151,52 @@
     }
 
     .shift-pagi {
-      background: rgba(0, 242, 254, 0.18);
-      color: #38bdf8;
-      border: 1px solid rgba(0, 242, 254, 0.45);
+      background: color-mix(in srgb, var(--info) 18%, transparent);
+      color: var(--info);
+      border: 1px solid color-mix(in srgb, var(--info) 45%, transparent);
     }
 
     .shift-siang {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: color-mix(in srgb, var(--warn) 18%, transparent);
+      color: var(--warn);
+      border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent);
     }
 
     .shift-malam {
-      background: rgba(168, 85, 247, 0.18);
-      color: #c084fc;
-      border: 1px solid rgba(168, 85, 247, 0.45);
+      background: color-mix(in srgb, var(--shift-malam) 18%, transparent);
+      color: var(--shift-malam);
+      border: 1px solid color-mix(in srgb, var(--shift-malam) 45%, transparent);
     }
 
     .shift-off {
-      background: rgba(100, 116, 139, 0.2);
+      background: color-mix(in srgb, var(--info) 20%, transparent);
       color: #94a3b8;
-      border: 1px solid rgba(100, 116, 139, 0.35);
+      border: 1px solid color-mix(in srgb, var(--info) 35%, transparent);
     }
 
     .shift-belajar {
-      background: rgba(16, 185, 129, 0.18);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: color-mix(in srgb, var(--ok) 18%, transparent);
+      color: var(--ok);
+      border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent);
     }
 
     .shift-bnc-soc {
-      background: rgba(59, 130, 246, 0.18);
-      color: #60a5fa;
-      border: 1px solid rgba(59, 130, 246, 0.45);
+      background: color-mix(in srgb, var(--info) 18%, transparent);
+      color: var(--info);
+      border: 1px solid color-mix(in srgb, var(--info) 45%, transparent);
     }
 
     .shift-onsite {
-      background: rgba(20, 184, 166, 0.18);
-      color: #2dd4bf;
-      border: 1px solid rgba(20, 184, 166, 0.45);
+      background: color-mix(in srgb, var(--ok) 18%, transparent);
+      color: var(--ok);
+      border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent);
     }
 
     /* Past Days Grayed Out (Setelah Melewati Tanggal Hari Ini) */
     .shift-pill-cell.shift-past {
-      background: rgba(30, 41, 59, 0.35) !important;
+      background: color-mix(in srgb, var(--info) 35%, transparent) !important;
       color: #64748b !important;
-      border: 1px dashed rgba(148, 163, 184, 0.22) !important;
+      border: 1px dashed color-mix(in srgb, var(--info) 22%, transparent) !important;
       box-shadow: none !important;
       opacity: 0.58;
       filter: grayscale(1);
@@ -1271,23 +1205,23 @@
     .shift-pill-cell.shift-past:hover {
       opacity: 0.88;
       filter: grayscale(0.3);
-      border-color: rgba(148, 163, 184, 0.5) !important;
+      border-color: color-mix(in srgb, var(--info) 50%, transparent) !important;
       color: #94a3b8 !important;
     }
 
     .shift-table th.past-day {
       opacity: 0.55;
-      background: rgba(11, 15, 25, 0.7) !important;
+      background: transparent !important;
       color: #64748b !important;
     }
 
     .shift-table td.past-day {
-      background: rgba(11, 15, 25, 0.35) !important;
+      background: transparent !important;
     }
 
     /* Today Column Highlight */
     .shift-table th.today-day {
-      background: rgba(0, 242, 254, 0.14) !important;
+      background: color-mix(in srgb, var(--info) 14%, transparent) !important;
       border-top: 2px solid var(--primary) !important;
       border-bottom: 2px solid var(--primary) !important;
       color: var(--primary) !important;
@@ -1295,9 +1229,9 @@
     }
 
     .shift-table td.today-day {
-      background: rgba(0, 242, 254, 0.06) !important;
-      border-left: 1px solid rgba(0, 242, 254, 0.28) !important;
-      border-right: 1px solid rgba(0, 242, 254, 0.28) !important;
+      background: color-mix(in srgb, var(--info) 6%, transparent) !important;
+      border-left: 1px solid color-mix(in srgb, var(--info) 28%, transparent) !important;
+      border-right: 1px solid color-mix(in srgb, var(--info) 28%, transparent) !important;
     }
 
     .today-badge-mini {
@@ -1321,8 +1255,8 @@
       justify-content: space-between;
       margin-bottom: 12px;
       padding: 10px 16px;
-      background: rgba(0, 242, 254, 0.05);
-      border: 1px solid rgba(0, 242, 254, 0.2);
+      background: color-mix(in srgb, var(--info) 5%, transparent);
+      border: 1px solid color-mix(in srgb, var(--info) 20%, transparent);
       border-radius: var(--radius-md);
       flex-wrap: wrap;
       gap: 10px;
@@ -1336,13 +1270,13 @@
     }
 
     .duty-card {
-      background: rgba(14, 20, 36, 0.88);
+      background: transparent;
       border: 1px solid var(--border-card);
       border-radius: var(--radius-md);
       padding: 16px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 20px transparent;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1351,12 +1285,12 @@
 
     .duty-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 24px transparent;
     }
 
     .duty-card.is-active-now {
-      border-color: rgba(16, 185, 129, 0.55);
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+      border-color: color-mix(in srgb, var(--ok) 55%, transparent);
+      box-shadow: 0 0 20px color-mix(in srgb, var(--ok) 20%, transparent);
     }
 
     .duty-card::before {
@@ -1445,12 +1379,12 @@
     }
 
     .duty-avatar-status-dot.online {
-      background: #10b981;
-      box-shadow: 0 0 8px #10b981;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
     }
 
     .duty-avatar-status-dot.standby {
-      background: #f59e0b;
+      background: var(--warn);
     }
 
     .duty-avatar-status-dot.offline {
@@ -1487,7 +1421,7 @@
     .duty-card-footer {
       margin-top: 12px;
       padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid transparent;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1521,7 +1455,7 @@
     }
 
     .step-card:hover {
-      border-color: rgba(255, 255, 255, 0.25);
+      border-color: transparent;
     }
 
     .step-head {
@@ -1531,11 +1465,11 @@
       padding: 14px 18px;
       cursor: pointer;
       user-select: none;
-      background: rgba(14, 20, 36, 0.7);
+      background: transparent;
     }
 
     .step-head:hover {
-      background: rgba(255, 255, 255, 0.04);
+      background: transparent;
     }
 
     .step-num {
@@ -1591,7 +1525,7 @@
       padding: 24px 16px;
       text-align: center;
       cursor: pointer;
-      background: rgba(0, 0, 0, 0.25);
+      background: transparent;
       transition: 0.2s ease;
       font-size: 13px;
       color: var(--text-muted);
@@ -1606,8 +1540,8 @@
 
     .dropzone.filled {
       border-color: var(--severity-low);
-      background: rgba(16, 185, 129, 0.08);
-      color: #34d399;
+      background: color-mix(in srgb, var(--ok) 8%, transparent);
+      color: var(--ok);
       font-weight: 600;
     }
 
@@ -1655,7 +1589,7 @@
 
     .level-bar-track {
       flex: 1;
-      background: rgba(0, 0, 0, 0.35);
+      background: transparent;
       border-radius: 4px;
       height: 8px;
       overflow: hidden;
@@ -1691,12 +1625,12 @@
       border-radius: 12px;
       overflow: hidden;
       margin-top: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 20px 50px transparent;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     .report-doc .rbar {
-      background: linear-gradient(90deg, #0ea5e9, #0284c7);
+      background: linear-gradient(90deg, var(--info), #0284c7);
       color: #ffffff;
       padding: 12px 20px;
       font-weight: 800;
@@ -1710,7 +1644,7 @@
 
     .report-doc h3 {
       font-size: 13px;
-      border-bottom: 2px solid #0ea5e9;
+      border-bottom: 2px solid var(--info);
       padding-bottom: 3px;
       margin: 10px 0 6px;
       color: #0f172a;
@@ -1873,7 +1807,7 @@
     .viewfinder-overlay {
       position: absolute;
       inset: 12px;
-      border: 1px solid rgba(0, 242, 254, 0.4);
+      border: 1px solid color-mix(in srgb, var(--info) 40%, transparent);
       pointer-events: none;
       border-radius: 8px;
     }
@@ -1905,14 +1839,14 @@
       bottom: 8px;
       left: 8px;
       right: 8px;
-      background: rgba(0, 0, 0, 0.75);
+      background: transparent;
       backdrop-filter: blur(8px);
       padding: 4px 8px;
       border-radius: 4px;
       font-size: 10.5px;
       font-family: var(--font-mono);
-      color: #38bdf8;
-      border: 1px solid rgba(0, 242, 254, 0.3);
+      color: var(--info);
+      border: 1px solid color-mix(in srgb, var(--info) 30%, transparent);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1924,8 +1858,8 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 8px #10b981;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
       animation: pulseDot 1.4s infinite;
       margin-right: 6px;
     }
@@ -1962,17 +1896,17 @@
       border-color: var(--primary);
     }
 
-    .shift-pill-cell.edited { outline: 2px dashed #fbbf24; outline-offset: 1px; }
+    .shift-pill-cell.edited { outline: 2px dashed var(--warn); outline-offset: 1px; }
     .confirm-row { padding: 7px 0; border-bottom: 1px solid var(--border-subtle); }
     .confirm-row .k { font-size: 10.5px; letter-spacing: .6px; text-transform: uppercase; color: var(--text-dim); }
     .confirm-row .v { font-size: 15px; font-weight: 700; color: var(--text-main); }
     .confirm-warn { font-size: 12px; line-height: 1.45; padding: 8px 10px; border-radius: 8px; margin-top: 8px; }
-    .confirm-warn.bad { background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.45); color: #fca5a5; }
-    .confirm-warn.amber { background: rgba(251,191,36,.10); border: 1px solid rgba(251,191,36,.4); color: #fcd34d; }
+    .confirm-warn.bad { background: color-mix(in srgb, var(--bad) 12%, transparent); border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); color: var(--bad); }
+    .confirm-warn.amber { background: color-mix(in srgb, var(--warn) 10%, transparent); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); color: var(--warn); }
     .photo-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background: transparent;
       backdrop-filter: blur(14px);
       z-index: 9999;
       display: none;
@@ -2001,7 +1935,7 @@
     .cmd-palette-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 8, 16, 0.75);
+      background: transparent;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       z-index: 9999;
@@ -2022,7 +1956,7 @@
       width: 100%;
       max-width: 580px;
       overflow: hidden;
-      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 242, 254, 0.2);
+      box-shadow: 0 16px 48px transparent, 0 0 30px color-mix(in srgb, var(--info) 20%, transparent);
     }
 
     .cmd-input-wrap {
@@ -2031,7 +1965,7 @@
       gap: 12px;
       padding: 14px 18px;
       border-bottom: 1px solid var(--border-subtle);
-      background: rgba(16, 22, 38, 0.6);
+      background: transparent;
     }
 
     .cmd-input-wrap svg {
@@ -2094,7 +2028,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 18px;
-      background: rgba(0, 0, 0, 0.35);
+      background: transparent;
       border-top: 1px solid var(--border-subtle);
       font-size: 11px;
       color: var(--text-dim);
@@ -2110,11 +2044,11 @@
       width: 400px;
       max-width: 100vw;
       height: calc(100vh - 64px);
-      background: rgba(11, 15, 25, 0.95);
+      background: transparent;
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-left: 1px solid var(--border-card);
-      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+      box-shadow: -10px 0 30px transparent;
       padding: 20px;
       display: flex;
       flex-direction: column;
@@ -2140,14 +2074,14 @@
     }
 
     .toast {
-      background: rgba(14, 20, 36, 0.92);
+      background: transparent;
       backdrop-filter: blur(16px);
       border: 1px solid var(--border-glow);
       border-radius: var(--radius-md);
       padding: 10px 18px;
       color: var(--text-main);
       font-size: 12.5px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 8px 24px transparent;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -2185,8 +2119,8 @@
       padding: 7px 12px;
       margin-top: 12px;
       margin-bottom: 2px;
-      background: rgba(0, 242, 254, 0.08);
-      border: 1px dashed rgba(0, 242, 254, 0.3);
+      background: color-mix(in srgb, var(--info) 8%, transparent);
+      border: 1px dashed color-mix(in srgb, var(--info) 30%, transparent);
       border-radius: var(--radius-sm);
       font-size: 11px;
       color: var(--primary);
@@ -2204,7 +2138,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(4, 7, 15, 0.78);
+      background: transparent;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       z-index: 9990;
@@ -2352,7 +2286,7 @@
         z-index: 9999 !important; /* Always sits on top of backdrop */
         background: #080c16 !important;
         border-right: 1px solid var(--border-glow) !important;
-        box-shadow: 16px 0 50px rgba(0, 0, 0, 0.95) !important;
+        box-shadow: 16px 0 50px transparent !important;
         transform: translateX(-100%) !important;
         transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
         display: flex !important;
@@ -2941,7 +2875,7 @@
         align-items: flex-start !important;
         gap: 3px;
         padding: 6px 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        border-bottom: 1px solid transparent;
       }
 
       /* 15. Mobile Bottom Navigation Bar */
@@ -2952,7 +2886,7 @@
         left: 0;
         right: 0;
         height: 60px;
-        background: rgba(8, 12, 22, 0.96);
+        background: transparent;
         backdrop-filter: blur(24px);
         -webkit-backdrop-filter: blur(24px);
         border-top: 1px solid var(--border-subtle);
@@ -2960,7 +2894,7 @@
         align-items: center;
         justify-content: space-around;
         padding: 0 4px;
-        box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.65);
+        box-shadow: 0 -4px 24px transparent;
       }
 
       .bottom-nav-item {
@@ -3055,6 +2989,141 @@
         padding: 11px 12px;
       }
     }
+  /* ===================== TEMA TENANG — SOCTeam ===================== */
+:root{
+  color-scheme: light;
+  --bg-deep:#f3f1ec; --bg-surface:#fbfaf7; --bg-card:#ffffff; --bg-card-hover:#faf8f4; --bg-glass:#ffffff; --bg-input:#ffffff;
+  --border-subtle:#e8e4dc; --border-glow:#c7cfd9; --border-card:#dfdbd2;
+  --accent-cyan:#46698c; --accent-emerald:#4a8a6c; --accent-violet:#766fa6; --accent-amber:#b0802f; --accent-crimson:#b05a5a; --accent-blue:#46698c;
+  --primary:#3f607f; --primary-glow:rgba(63,96,127,.18); --primary-dim:rgba(63,96,127,.09); --on-primary:#ffffff;
+  --text-main:#272c34; --text-muted:#59626e; --text-dim:#868d98;
+  --shift-pagi:#4a7aa6; --shift-siang:#a87a28; --shift-malam:#6f69a3; --shift-off:#8f97a2; --shift-belajar:#4a8a6c;
+  --ok:#3d8566; --warn:#9e6d1c; --bad:#a94c4c; --info:#3f607f;
+  --severity-low:#3d8566; --severity-med:#9e6d1c; --severity-high:#a8683a; --severity-crit:#a94c4c;
+  --shadow-glass:0 1px 2px rgba(39,44,52,.05),0 6px 20px rgba(39,44,52,.05); --shadow-neon:none;
+  --font-mono:'Plus Jakarta Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+html[data-mode="dark"]{
+  color-scheme: dark;
+  --bg-deep:#181b21; --bg-surface:#1d2128; --bg-card:#232830; --bg-card-hover:#292f38; --bg-glass:#232830; --bg-input:#1a1e25;
+  --border-subtle:#303743; --border-glow:#434c5b; --border-card:#363d4a;
+  --accent-cyan:#8fb1d6; --accent-emerald:#86bd9f; --accent-violet:#a29dd0; --accent-amber:#d6ab63; --accent-crimson:#d98a8a; --accent-blue:#8fb1d6;
+  --primary:#8fb1d6; --primary-glow:rgba(143,177,214,.20); --primary-dim:rgba(143,177,214,.12); --on-primary:#14181e;
+  --text-main:#e8eaee; --text-muted:#a9b0bb; --text-dim:#7f8794;
+  --shift-pagi:#86aed4; --shift-siang:#d4a95e; --shift-malam:#a39ed1; --shift-off:#8a929e; --shift-belajar:#86bd9f;
+  --ok:#86bd9f; --warn:#d6ab63; --bad:#d98a8a; --info:#8fb1d6;
+  --severity-low:#86bd9f; --severity-med:#d6ab63; --severity-high:#d49a6a; --severity-crit:#d98a8a;
+  --shadow-glass:0 1px 2px rgba(0,0,0,.25),0 6px 20px rgba(0,0,0,.18);
+}
+html,body{background:var(--bg-deep);color:var(--text-main)}
+body{font-size:14px;line-height:1.55;letter-spacing:0}
+.cyber-bg,.cyber-grid,.cyber-blob,.scanline-fx,.theme-pills,#crtToggleBtn,.sidebar-search,.brand-badge{display:none!important}
+body.crt-active::after,body.crt-active::before{display:none!important}
+*,*::before,*::after{animation:none!important;text-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+h1,h2,h3,h4,.brand-title,.module-title{letter-spacing:0}
+/* header */
+.top-hud{background:var(--bg-surface)!important;border-bottom:1px solid var(--border-subtle)!important;box-shadow:none!important}
+.brand-icon{background:var(--primary-dim)!important;border:1px solid var(--border-card)!important;box-shadow:none!important}
+.brand-icon svg{stroke:var(--primary)!important}
+.brand-text span:first-child,.brand-text>span{color:var(--text-main)!important;font-weight:700}
+.brand-sub{color:var(--text-dim)!important;font-size:11.5px}
+.cmd-trigger,.time-pill,.hud-btn{background:var(--bg-input)!important;border:1px solid var(--border-card)!important;box-shadow:none!important;color:var(--text-muted)!important}
+.hud-btn:hover,.cmd-trigger:hover{background:var(--bg-card-hover)!important;border-color:var(--border-glow)!important;color:var(--text-main)!important;box-shadow:none!important}
+.cmd-key{background:var(--bg-deep)!important;border:1px solid var(--border-subtle)!important;color:var(--text-dim)!important}
+.time-pill,.time-pill *{font-variant-numeric:tabular-nums}
+.time-pill span{color:var(--text-muted)!important}
+#btnThemeToggle .icon-moon{display:block}#btnThemeToggle .icon-sun{display:none}
+html[data-mode="dark"] #btnThemeToggle .icon-moon{display:none}html[data-mode="dark"] #btnThemeToggle .icon-sun{display:block}
+/* sidebar */
+.sidebar{background:var(--bg-surface)!important;border-right:1px solid var(--border-subtle)!important}
+.nav-group-title,.nav-section-title{color:var(--text-dim)!important;letter-spacing:.4px!important;font-size:11px}
+.nav-item{color:var(--text-muted)!important;border:1px solid transparent!important;background:transparent!important;box-shadow:none!important}
+.nav-item:hover{background:var(--primary-dim)!important;color:var(--text-main)!important}
+.nav-item.active{background:var(--primary-dim)!important;color:var(--primary)!important;border-color:transparent!important;box-shadow:none!important}
+.nav-item.active::before{background:var(--primary)!important;box-shadow:none!important}
+/* cards & module headers */
+.module-icon-badge{background:var(--primary-dim)!important;border:1px solid var(--border-card)!important;box-shadow:none!important}
+.module-icon-badge svg{stroke:var(--primary)!important}
+.cyber-card{background:var(--bg-card)!important;border:1px solid var(--border-card)!important;box-shadow:var(--shadow-glass)!important;border-radius:14px}
+.cyber-card:hover,.cyber-card.glow-focus:focus-within{border-color:var(--border-card)!important;box-shadow:var(--shadow-glass)!important}
+/* buttons */
+.btn{font-family:var(--font-sans);font-weight:600;letter-spacing:0;box-shadow:none!important;transform:none!important;border-radius:9px}
+.btn-primary{background:var(--primary)!important;color:var(--on-primary)!important;border:1px solid var(--primary)!important}
+.btn-primary:hover{filter:brightness(1.07)}
+.btn-secondary,.btn-outline{background:var(--bg-card)!important;color:var(--text-main)!important;border:1px solid var(--border-card)!important}
+.btn-secondary:hover,.btn-outline:hover{background:var(--bg-card-hover)!important;border-color:var(--border-glow)!important}
+.btn-danger{background:color-mix(in srgb,var(--bad) 10%,transparent)!important;color:var(--bad)!important;border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)!important}
+.btn[disabled],.btn:disabled{opacity:.5}
+/* forms */
+.cyber-input,.cyber-select,.cyber-textarea,select,input[type=text],input[type=password],input[type=number],input[type=date],textarea{background:var(--bg-input)!important;color:var(--text-main)!important;border:1px solid var(--border-card)!important;box-shadow:none!important;border-radius:9px}
+.cyber-input:focus,.cyber-select:focus,.cyber-textarea:focus,select:focus,input:focus,textarea:focus{border-color:var(--primary)!important;box-shadow:0 0 0 3px var(--primary-dim)!important;outline:none}
+.cyber-label,label{color:var(--text-muted);letter-spacing:.3px}
+/* badges & pills */
+.badge{font-family:var(--font-sans)!important;font-weight:600;letter-spacing:0!important;background:var(--primary-dim)!important;color:var(--primary)!important;border:1px solid color-mix(in srgb,var(--primary) 25%,transparent)!important;box-shadow:none!important}
+.shift-pill-cell{font-family:var(--font-sans)!important;font-weight:600;letter-spacing:0!important;box-shadow:none!important}
+.shift-pagi{background:color-mix(in srgb,var(--shift-pagi) 15%,transparent)!important;color:var(--shift-pagi)!important;border:1px solid color-mix(in srgb,var(--shift-pagi) 35%,transparent)!important}
+.shift-siang{background:color-mix(in srgb,var(--shift-siang) 15%,transparent)!important;color:var(--shift-siang)!important;border:1px solid color-mix(in srgb,var(--shift-siang) 35%,transparent)!important}
+.shift-malam{background:color-mix(in srgb,var(--shift-malam) 15%,transparent)!important;color:var(--shift-malam)!important;border:1px solid color-mix(in srgb,var(--shift-malam) 35%,transparent)!important}
+.shift-off{background:color-mix(in srgb,var(--shift-off) 14%,transparent)!important;color:var(--shift-off)!important;border:1px solid color-mix(in srgb,var(--shift-off) 30%,transparent)!important}
+.shift-belajar,.shift-bnc-soc,.shift-onsite{background:color-mix(in srgb,var(--shift-belajar) 15%,transparent)!important;color:var(--shift-belajar)!important;border:1px solid color-mix(in srgb,var(--shift-belajar) 35%,transparent)!important}
+/* schedule matrix */
+.shift-table-wrap,.table-wrapper,.table-container{background:var(--bg-card)!important;border:1px solid var(--border-card)!important;box-shadow:none!important}
+.shift-table th,.shift-table td,.cyber-table th,.cyber-table td{border-color:var(--border-subtle)!important}
+.shift-table th,.cyber-table th{background:var(--bg-deep)!important;color:var(--text-muted)!important;letter-spacing:.3px!important}
+.shift-table .week-header{background:var(--primary-dim)!important;color:var(--primary)!important}
+.shift-table .sunday-col{color:var(--bad)!important}
+.shift-table td.today-col,.shift-table th.today-col{background:var(--primary-dim)!important;box-shadow:none!important}
+.today-badge-mini{background:var(--primary)!important;color:var(--on-primary)!important;box-shadow:none!important}
+.eng-name-cell,.eng-name{background:var(--bg-card)!important;color:var(--text-main)!important;box-shadow:none!important}
+.shift-pill-cell.edited{outline:2px dashed var(--warn)!important}
+/* live duty */
+.duty-live-header{background:var(--bg-card)!important;border:1px solid var(--border-card)!important;box-shadow:var(--shadow-glass)!important}
+.duty-card{background:var(--bg-card)!important;border:1px solid var(--border-card)!important;box-shadow:var(--shadow-glass)!important}
+.duty-card.is-active-now{border-color:color-mix(in srgb,var(--ok) 45%,var(--border-card))!important;box-shadow:var(--shadow-glass)!important}
+.duty-card::before{box-shadow:none!important;width:4px}
+.duty-card.pagi::before{background:var(--shift-pagi)!important}.duty-card.siang::before{background:var(--shift-siang)!important}
+.duty-card.malam::before{background:var(--shift-malam)!important}.duty-card.off::before{background:var(--shift-off)!important}
+.duty-card *{text-shadow:none!important}
+/* camera */
+.viewfinder-box{background:#14171c!important;border:1.5px dashed var(--border-glow)!important;box-shadow:none!important}
+.viewfinder-box,.viewfinder-box *{color:#c9cfd8}
+.live-stamp-tag{font-family:var(--font-sans)!important;background:rgba(20,23,28,.78)!important;color:#e6e9ee!important;border:1px solid rgba(255,255,255,.14)!important}
+/* modals / toast / palette */
+.photo-modal-backdrop{background:rgba(24,27,33,.5)!important}
+.photo-modal-content{background:var(--bg-surface)!important;color:var(--text-main)!important;border:1px solid var(--border-card)!important;box-shadow:0 24px 60px rgba(0,0,0,.25)!important}
+.toast,.cyber-toast,#toastContainer>*,#cmdPalette,.cmd-palette,.cmd-box{background:var(--bg-surface)!important;color:var(--text-main)!important;border:1px solid var(--border-card)!important;box-shadow:0 10px 30px rgba(0,0,0,.18)!important}
+.confirm-warn.bad{background:color-mix(in srgb,var(--bad) 10%,transparent)!important;border-color:color-mix(in srgb,var(--bad) 40%,transparent)!important;color:var(--bad)!important}
+.confirm-warn.amber{background:color-mix(in srgb,var(--warn) 10%,transparent)!important;border-color:color-mix(in srgb,var(--warn) 40%,transparent)!important;color:var(--warn)!important}
+a{color:var(--primary)}
+::selection{background:var(--primary-dim)}
+
+/* --- penyesuaian lanjutan --- */
+:root{--font-sans:'Plus Jakarta Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+body,button,input,select,textarea{font-family:var(--font-sans)}
+.time-pill{background:var(--bg-input)!important}
+.time-pill span,.time-pill span.label,.time-pill span.val{background:transparent!important;border:0!important;padding:0!important}
+.time-pill span.label{color:var(--text-dim)!important}.time-pill span.val{color:var(--text-main)!important}
+.sidebar-header{display:none!important}
+.duty-live-header h3,.duty-live-header .duty-title,.duty-live-header strong{color:var(--text-main)!important}
+.duty-live-header p,.duty-live-header span{color:var(--text-muted)}
+.duty-live-header .badge{color:var(--primary)!important}
+.shift-table td.eng-name{background:var(--bg-card)!important;color:var(--text-main)!important}
+.shift-pill-cell.shift-past{background:transparent!important;color:var(--text-dim)!important;border:1px dashed var(--border-card)!important;box-shadow:none!important}
+.shift-table th.past-day{opacity:1!important;background:var(--bg-deep)!important;color:var(--text-dim)!important}
+.shift-table td.past-day{background:color-mix(in srgb,var(--text-main) 3%,transparent)!important}
+.shift-table th.today-day{background:var(--primary-dim)!important;border-top:2px solid var(--primary)!important;border-bottom:2px solid var(--primary)!important}
+.shift-table td.today-day{background:color-mix(in srgb,var(--primary) 5%,transparent)!important;border-left-color:color-mix(in srgb,var(--primary) 30%,transparent)!important;border-right-color:color-mix(in srgb,var(--primary) 30%,transparent)!important}
+.shift-table th.sunday{color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 8%,transparent)!important}
+.shift-table th.day-name{color:var(--text-main)!important}
+.shift-table th.week-header{background:var(--primary-dim)!important;color:var(--primary)!important;letter-spacing:.2px!important}
+
+.time-hud{background:var(--bg-input)!important;border:1px solid var(--border-card)!important;box-shadow:none!important}
+.time-hud .time-pill{background:transparent!important;border:0!important}
+.time-sep{color:var(--border-glow)!important}
+table tbody tr,.cyber-table tbody tr,.attendance-table tbody tr{background:transparent!important}
+table tbody tr:hover{background:color-mix(in srgb,var(--text-main) 3%,transparent)!important}
+.attendance-thumb{background:var(--bg-deep)!important;border:1px solid var(--border-card)!important}
+.shift-table-wrap{background:var(--bg-card)!important}
   </style>
 </head>
 
@@ -3087,10 +3156,10 @@
         </div>
         <div class="brand-text">
           <div class="brand-title">
-            <span>BeX</span>
-            <span class="brand-badge">SOC v2.6</span>
+            <span>SOCTeam</span>
+            
           </div>
-          <span class="brand-sub">Incident Triage &amp; Operations Suite</span>
+          <span class="brand-sub">Presensi &amp; Jadwal Shift</span>
         </div>
       </a>
     </div>
@@ -3129,7 +3198,7 @@
       </button>
 
       <!-- CRT Scanline Toggle -->
-      <button class="hud-btn icon-only" id="btnInstallPwa" style="display:none;" title="Pasang sebagai aplikasi di HP / komputer">📲</button>
+      <button class="hud-btn icon-only" id="btnInstallPwa" style="display:none;" title="Pasang sebagai aplikasi di HP / komputer">Pasang</button>
       <button class="hud-btn icon-only" id="crtToggleBtn" title="Toggle Cyber Scanlines">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
           <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
@@ -3150,13 +3219,10 @@
       </button>
 
       <!-- Theme Accent Switcher -->
-      <div class="theme-pills">
-        <div class="theme-dot cyan" onclick="setAccentTheme('cyan')" title="Electric Cyan"></div>
-        <div class="theme-dot violet" onclick="setAccentTheme('violet')" title="Plasma Violet"></div>
-        <div class="theme-dot emerald" onclick="setAccentTheme('emerald')" title="Neon Mint"></div>
-        <div class="theme-dot amber" onclick="setAccentTheme('amber')" title="Hyper Amber"></div>
-        <div class="theme-dot crimson" onclick="setAccentTheme('crimson')" title="Cyber Ruby"></div>
-      </div>
+      <button class="hud-btn icon-only" id="btnThemeToggle" onclick="toggleThemeMode()" title="Ganti tampilan terang / gelap">
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
     </div>
   </header>
 
@@ -3255,9 +3321,8 @@
               </svg>
             </div>
             <div class="module-title-wrap">
-              <h1>Jadwal Shift Tim SOC-BNC 24/7</h1>
-              <p>Monitoring jadwal tugas shift engineer (Rama, Bilal, Jingga, Akmal, Raddhyan). Histori Ags–Nov 2026 &amp;
-                jadwal resmi SOC-BNC Des 2026.</p>
+              <h1>Jadwal Shift Tim SOC 24/7</h1>
+              <p>Jadwal tugas shift engineer (Rama, Bilal, Jingga, Akmal, Raddhyan). Riwayat Ags–Nov 2026, jadwal resmi Des 2026, dan jadwal Jan–Mar 2027.</p>
             </div>
           </div>
           <div class="module-actions">
@@ -3296,7 +3361,7 @@
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
             <button class="btn btn-secondary btn-xs" onclick="switchTab('attendance-portal')" title="Buka Portal Presensi & Absensi">
-              <span>📷 Buka Portal Absensi</span>
+              <span>Buka Portal Absensi</span>
             </button>
           </div>
         </div>
@@ -3320,7 +3385,10 @@
                 <option value="2026-09">September 2026</option>
                 <option value="2026-10">Oktober 2026</option>
                 <option value="2026-11">November 2026</option>
-                <option value="2026-12" selected>Desember 2026 (SOC-BNC)</option>
+                <option value="2026-12">Desember 2026</option>
+                <option value="2027-01">Januari 2027</option>
+                <option value="2027-02">Februari 2027</option>
+                <option value="2027-03">Maret 2027</option>
               </select>
               <button class="hud-btn icon-only" onclick="changeShiftMonth(1)" title="Bulan Berikutnya">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -3330,10 +3398,10 @@
             </div>
 
             <div class="shift-controls-actions" style="display:flex; align-items:center; gap:8px;">
-              <button class="btn btn-secondary btn-xs" id="btnScheduleLock" onclick="toggleScheduleLock()">🔒 Buka Kunci</button>
-              <button class="btn btn-secondary btn-xs" onclick="openScheduleLog()">📜 Riwayat Perubahan</button>
-              <button class="btn btn-secondary btn-xs" onclick="resetMonthRotation()">🔄 Reset ke Jadwal Resmi</button>
-              <span class="badge badge-primary" id="scheduleLockHint">🔒 Jadwal terkunci — perubahan butuh PIN admin</span>
+              <button class="btn btn-secondary btn-xs" id="btnScheduleLock" onclick="toggleScheduleLock()">Buka Kunci</button>
+              <button class="btn btn-secondary btn-xs" onclick="openScheduleLog()">Riwayat Perubahan</button>
+              <button class="btn btn-secondary btn-xs" onclick="resetMonthRotation()">Reset ke Jadwal Resmi</button>
+              <span class="badge badge-primary" id="scheduleLockHint">Jadwal terkunci — perubahan butuh PIN admin</span>
             </div>
           </div>
 
@@ -3466,10 +3534,10 @@
               <span>Export Bukti PDF</span>
             </button>
             <button class="btn btn-secondary btn-sm" onclick="uploadAttendancePdfToDrive()" style="border-color:rgba(16,185,129,0.5); color:#34d399;">
-              <span>☁️ Upload Rekap ke Drive</span>
+              <span>Upload Rekap ke Drive</span>
             </button>
             <button class="btn btn-outline btn-sm" onclick="openDriveConfigModal()" title="Pengaturan Folder &amp; Sinkronisasi Google Drive">
-              <span>⚙️ Setup Drive</span>
+              <span>Setup Drive</span>
             </button>
           </div>
         </div>
@@ -3527,16 +3595,16 @@
 
             <!-- Camera Trigger Controls -->
             <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
-              <button class="btn btn-secondary btn-xs" style="flex:1; min-width:110px;" id="btnStartCamera" onclick="startWebcam()">📹
+              <button class="btn btn-secondary btn-xs" style="flex:1; min-width:110px;" id="btnStartCamera" onclick="startWebcam()">
                 Buka Kamera</button>
               <button class="btn btn-primary btn-xs" style="flex:1; min-width:110px; display:none;" id="btnCapturePhoto"
-                onclick="captureWebcamSnapshot()">📸 Jepret Foto</button>
+                onclick="captureWebcamSnapshot()">Jepret Foto</button>
               <button class="btn btn-outline btn-xs" id="btnSwitchCamera" style="display:none;" onclick="switchWebcamFacing()"
-                title="Ganti antara kamera depan dan belakang">🔄 Kamera Depan</button>
+                title="Ganti antara kamera depan dan belakang">Kamera Depan</button>
               <button class="btn btn-outline btn-xs" id="btnFlipCamera" onclick="toggleWebcamFlip()"
-                title="Balik kamera kiri-kanan (cermin)">↔️ Balik</button>
+                title="Balik kamera kiri-kanan (cermin)">Balik</button>
               <button class="btn btn-outline btn-xs" onclick="document.getElementById('uploadAttendancePhoto').click()"
-                title="Upload file foto bukti">📁 Upload</button>
+                title="Upload file foto bukti">Upload</button>
               <input type="file" id="uploadAttendancePhoto" accept="image/*" style="display:none;"
                 onchange="handleManualPhotoUpload(event)">
             </div>
@@ -3596,18 +3664,18 @@
               <!-- Auto-Upload Toggle -->
               <label style="display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--text-muted); cursor:pointer; background:rgba(16,185,129,0.08); padding:8px 10px; border-radius:8px; border:1px solid rgba(16,185,129,0.25);">
                 <input type="checkbox" id="attAutoUploadDrive" checked style="accent-color:#10b981;">
-                <span>☁️ Upload Kartu Bukti ke Google Drive (tetap ditanyakan di layar konfirmasi sebelum disimpan)</span>
+                <span>Upload Kartu Bukti ke Google Drive (tetap ditanyakan di layar konfirmasi sebelum disimpan)</span>
               </label>
 
               <!-- Submit Buttons -->
               <div class="attendance-submit-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;">
                 <button class="btn btn-primary" onclick="openAttendanceConfirm('CLOCK_IN')"
                   style="background:#10b981; color:#04140c; border:none; padding:12px; font-weight:700; font-size:13.5px; justify-content:center;">
-                  <span>🟢 Clock-In (Mulai Shift)</span>
+                  <span>Clock-In (Mulai Shift)</span>
                 </button>
                 <button class="btn btn-secondary" onclick="openAttendanceConfirm('CLOCK_OUT')"
                   style="border-color:rgba(239,68,68,0.4); color:#fca5a5; padding:12px; font-weight:700; font-size:13.5px; justify-content:center;">
-                  <span>🔴 Clock-Out (Selesai Shift)</span>
+                  <span>Clock-Out (Selesai Shift)</span>
                 </button>
               </div>
             </div>
@@ -3627,7 +3695,7 @@
               </span>
               <div class="attendance-history-controls" style="display:flex; gap:8px; align-items:center;">
                 <span id="attSyncStatus" style="font-size:11px; color:var(--text-dim); white-space:nowrap;"></span>
-                <button class="btn btn-outline btn-xs" onclick="loadAttendanceFromServer(false)" title="Muat ulang riwayat dari Google Sheets">🔄</button>
+                <button class="btn btn-outline btn-xs" onclick="loadAttendanceFromServer(false)" title="Muat ulang riwayat dari Google Sheets">Muat ulang</button>
                 <select class="cyber-select" id="attFilterEngineer"
                   style="width:140px; font-size:12px; padding:6px 10px;" onchange="renderAttendanceTable()">
                   <option value="ALL">Semua Engineer</option>
@@ -3637,7 +3705,7 @@
                   <option value="Akmal">Akmal</option>
                   <option value="Raddhyan">Raddhyan</option>
                 </select>
-                <button class="btn btn-secondary btn-xs" onclick="downloadAttendanceBackup()" title="Unduh salinan riwayat presensi (CSV)">💾 Backup CSV</button>
+                <button class="btn btn-secondary btn-xs" onclick="downloadAttendanceBackup()" title="Unduh salinan riwayat presensi (CSV)">Backup CSV</button>
               </div>
             </div>
 
@@ -3693,10 +3761,10 @@
           </div>
           <div class="daily-header-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-outline btn-xs" onclick="autoFillDailyDefaults(true)" title="Sinkronkan tanggal, jam, shift, dan engineer aktif sekarang">
-              ⚡ Sinkronkan Shift & Waktu Sekarang
+              Sinkronkan Shift & Waktu Sekarang
             </button>
             <button class="btn btn-secondary btn-xs" onclick="autoFillSummaryAndReco()" title="Buat narasi eksekutif otomatis dari metrik & alert">
-              ✨ Auto-Generate Ringkasan Cerdas
+              Auto-Generate Ringkasan Cerdas
             </button>
           </div>
         </div>
@@ -4026,7 +4094,7 @@
               <div class="step-body-wrap">
                 <div class="step-body">
                   <div class="mb-3">
-                    <button class="btn btn-outline btn-xs" onclick="autoFillSummaryAndReco()">✨ Auto-Generate Ringkasan
+                    <button class="btn btn-outline btn-xs" onclick="autoFillSummaryAndReco()">Auto-Generate Ringkasan
                       &amp; Rekomendasi dari Data</button>
                   </div>
                   <label class="cyber-label">Issues &amp; Constraints (Satu per baris)</label>
@@ -4090,9 +4158,9 @@
             </div>
 
             <div class="summary-draft-actions" style="display:flex; gap:8px; margin-top:16px;">
-              <button class="btn btn-secondary btn-xs" style="flex:1;" onclick="saveDraft()">💾 Save Draft</button>
+              <button class="btn btn-secondary btn-xs" style="flex:1;" onclick="saveDraft()">Save Draft</button>
               <button class="btn btn-secondary btn-xs" style="flex:1;"
-                onclick="document.getElementById('loadDraftFile').click()">📂 Load Draft</button>
+                onclick="document.getElementById('loadDraftFile').click()">Load Draft</button>
               <input type="file" id="loadDraftFile" accept=".json" style="display:none" onchange="loadDraft(event)">
             </div>
 
@@ -4102,10 +4170,10 @@
                 placeholder="Heritage_Minerals_Shift2_13Aug2026">
             </div>
 
-            <button class="btn btn-secondary mt-3" style="width:100%;" onclick="previewDailyReport()">👁️ Preview Laporan HTML</button>
+            <button class="btn btn-secondary mt-3" style="width:100%;" onclick="previewDailyReport()">Preview Laporan HTML</button>
             <div style="margin-top:8px;">
               <button class="btn btn-primary" id="btnDownloadPdf" style="width:100%; padding:10px;"
-                onclick="downloadDailyPdf()">📄 Unduh Laporan PDF (Official PDF)</button>
+                onclick="downloadDailyPdf()">Unduh Laporan PDF (Official PDF)</button>
             </div>
           </div>
         </div>
@@ -4115,8 +4183,8 @@
           <div class="card-header">
             <span class="card-title">Pratinjau Laporan Harian (Document Preview)</span>
             <div style="display:flex; gap:8px;">
-              <button class="btn btn-primary btn-xs" onclick="downloadDailyPdf()">📄 Unduh PDF</button>
-              <button class="btn btn-secondary btn-xs" onclick="window.print()">🖨️ Print Document</button>
+              <button class="btn btn-primary btn-xs" onclick="downloadDailyPdf()">Unduh PDF</button>
+              <button class="btn btn-secondary btn-xs" onclick="window.print()">Print Document</button>
             </div>
           </div>
           <div id="dailyReportPreview"></div>
@@ -4168,7 +4236,7 @@
               <input type="text" class="cyber-input mono" id="imgFilename" value="evidence_investigation_report">
             </div>
           </div>
-          <button class="btn btn-primary mt-3" onclick="exportImagesToPdf()">⬇️ Download Dokumen PDF</button>
+          <button class="btn btn-primary mt-3" onclick="exportImagesToPdf()">⬇Download Dokumen PDF</button>
         </div>
       </section>
 
@@ -4179,7 +4247,7 @@
   <div class="photo-modal-backdrop" id="adminPinModalBackdrop">
     <div class="photo-modal-content" style="max-width:380px; width:94%;" onclick="event.stopPropagation()">
       <div class="flex-between mb-3">
-        <span style="font-weight:800; font-size:15px; color:#fbbf24;">🔐 Verifikasi Admin</span>
+        <span style="font-weight:800; font-size:15px; color:#fbbf24;">Verifikasi Admin</span>
         <button class="hud-btn icon-only" onclick="cancelAdminPin()">&times;</button>
       </div>
       <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px; line-height:1.5;">
@@ -4217,7 +4285,7 @@
       <div id="shiftEditError" style="color:#fca5a5; font-size:12px; min-height:18px; margin-top:6px;"></div>
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
         <button class="btn btn-secondary btn-xs" onclick="closeShiftEditor()">Batal</button>
-        <button class="btn btn-primary btn-xs" id="btnShiftEditSave" onclick="saveShiftEdit()">💾 Simpan Perubahan</button>
+        <button class="btn btn-primary btn-xs" id="btnShiftEditSave" onclick="saveShiftEdit()">Simpan Perubahan</button>
       </div>
     </div>
   </div>
@@ -4226,7 +4294,7 @@
   <div class="photo-modal-backdrop" id="scheduleLogModalBackdrop" onclick="closeScheduleLog()">
     <div class="photo-modal-content" style="max-width:860px; width:96%; max-height:90vh; overflow:auto;" onclick="event.stopPropagation()">
       <div class="flex-between mb-3">
-        <span style="font-weight:800; font-size:15px; color:#38bdf8;">📜 Riwayat Perubahan Jadwal (100 terakhir)</span>
+        <span style="font-weight:800; font-size:15px; color:#38bdf8;">Riwayat Perubahan Jadwal (100 terakhir)</span>
         <button class="hud-btn icon-only" onclick="closeScheduleLog()">&times;</button>
       </div>
       <div id="scheduleLogBody" style="font-size:12px; overflow-x:auto;">Memuat...</div>
@@ -4237,19 +4305,19 @@
   <div class="photo-modal-backdrop" id="attConfirmModalBackdrop">
     <div class="photo-modal-content" style="max-width:620px; width:95%; max-height:94vh; overflow:auto;" onclick="event.stopPropagation()">
       <div class="flex-between mb-3">
-        <span style="font-weight:800; font-size:15px; color:#34d399;">✅ Periksa Dulu Sebelum Disimpan</span>
+        <span style="font-weight:800; font-size:15px; color:#34d399;">Periksa Dulu Sebelum Disimpan</span>
         <button class="hud-btn icon-only" onclick="closeAttendanceConfirm()">&times;</button>
       </div>
       <div id="attConfirmBody"></div>
       <label id="confirmUploadWrap" style="display:flex; align-items:center; gap:8px; font-size:12.5px; margin-top:12px; cursor:pointer;">
         <input type="checkbox" id="confirmUploadDrive" style="accent-color:#10b981;">
-        <span>☁️ Upload Kartu Bukti ke Google Drive sekarang</span>
+        <span>Upload Kartu Bukti ke Google Drive sekarang</span>
       </label>
       <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; margin-top:14px;">
         <button class="btn btn-secondary btn-xs" onclick="closeAttendanceConfirm()">Batal</button>
-        <button class="btn btn-secondary btn-xs" onclick="retakeFromConfirm()">📸 Ulangi Foto</button>
+        <button class="btn btn-secondary btn-xs" onclick="retakeFromConfirm()">Ulangi Foto</button>
         <button class="btn btn-primary" id="btnConfirmSave" onclick="submitAttendanceConfirm()"
-          style="background:#10b981; color:#04140c; border:none; font-weight:700;">✅ Ya, Data Sudah Benar — Simpan</button>
+          style="background:#10b981; color:#04140c; border:none; font-weight:700;">Ya, Data Sudah Benar — Simpan</button>
       </div>
     </div>
   </div>
@@ -4271,7 +4339,7 @@
   <div class="photo-modal-backdrop" id="driveConfigModalBackdrop" onclick="closeDriveConfigModal()">
     <div class="photo-modal-content" style="max-width:620px; width:95%;" onclick="event.stopPropagation()">
       <div class="flex-between mb-3">
-        <span style="font-weight:800; font-size:15px; color:#34d399;">☁️ Pengaturan Upload Langsung Google Drive</span>
+        <span style="font-weight:800; font-size:15px; color:#34d399;">Pengaturan Upload Langsung Google Drive</span>
         <button class="hud-btn icon-only" onclick="closeDriveConfigModal()">&times;</button>
       </div>
       <div style="font-size:12px; color:var(--text-muted); margin-bottom:14px; line-height:1.5;">
@@ -4297,7 +4365,7 @@
         <div style="background:rgba(0,0,0,0.35); border:1px solid var(--border-subtle); border-radius:10px; padding:10px 12px;">
           <div class="flex-between mb-1">
             <span style="font-size:11.5px; font-weight:700; color:var(--primary);">Cara Setup 1 Menit (Gratis &amp; Permanen):</span>
-            <button class="btn btn-outline btn-xs" onclick="copyAppsScriptBridge()">📋 Copy Kode Apps Script</button>
+            <button class="btn btn-outline btn-xs" onclick="copyAppsScriptBridge()">Copy Kode Apps Script</button>
           </div>
           <ol style="font-size:11px; color:var(--text-dim); padding-left:18px; line-height:1.55;">
             <li>Buka <strong>script.google.com</strong> &rarr; Klik <strong>New Project</strong>.</li>
@@ -4309,7 +4377,7 @@
         </div>
         <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px;">
           <button class="btn btn-outline btn-sm" onclick="closeDriveConfigModal()">Batal</button>
-          <button class="btn btn-primary btn-sm" onclick="saveDriveConfig()">💾 Simpan Pengaturan</button>
+          <button class="btn btn-primary btn-sm" onclick="saveDriveConfig()">Simpan Pengaturan</button>
         </div>
       </div>
     </div>
@@ -4467,11 +4535,18 @@
     async function needLibs() {
       const names = Array.from(arguments);
       if (names.every(n => LIB_READY[n]())) return true;
-      showToast('⏳ Menyiapkan fitur ekspor...');
+      showToast('Menyiapkan fitur ekspor...');
       try { await Promise.all(names.map(loadLib)); return true; }
-      catch (err) { showToast('❌ ' + err.message); return false; }
+      catch (err) { showToast('' + err.message); return false; }
     }
 
+    function applyThemeMode(m) {
+      document.documentElement.setAttribute('data-mode', m);
+      try { localStorage.setItem('soc_theme', m); } catch (e) {}
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', m === 'dark' ? '#181b21' : '#f3f1ec');
+    }
+    function toggleThemeMode() { applyThemeMode(document.documentElement.getAttribute('data-mode') === 'dark' ? 'light' : 'dark'); }
     function showToast(message, icon = '✓') {
       playBeep(1200, 'sine', 0.05);
       const container = document.getElementById('toastContainer');
@@ -4766,7 +4841,16 @@
       return schedule;
     }
 
+    /* Jadwal Jan–Mar 2027: tiap engineer rata-rata libur 2 hari/minggu; Raddhyan ONSITE Sen–Jum, libur Sab–Min */
+    const SCHEDULE_2027_Q1 = {"2027-01": {"Rama": ["SIANG", "SIANG", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF"], "Bilal": ["OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "PAGI SOC", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM"], "Jingga": ["MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "SIANG"], "Akmal": ["OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "PAGI SOC", "PAGI SOC"], "Raddhyan": ["ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF"]}, "2027-02": {"Rama": ["OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC"], "Bilal": ["MALAM", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG"], "Jingga": ["SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF"], "Akmal": ["PAGI SOC", "PAGI SOC", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "PAGI SOC", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "PAGI SOC", "MALAM", "MALAM", "MALAM", "MALAM"], "Raddhyan": ["ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF"]}, "2027-03": {"Rama": ["PAGI SOC", "PAGI SOC", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "MALAM"], "Bilal": ["SIANG", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG"], "Jingga": ["OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF"], "Akmal": ["MALAM", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "PAGI SOC", "PAGI SOC"], "Raddhyan": ["ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE"]}};
+
     function getBaseScheduleForMonth(year, month) {
+      const q1 = SCHEDULE_2027_Q1[year + '-' + String(month).padStart(2, '0')];
+      if (q1) {
+        const out = {};
+        ENGINEERS.forEach(e => { out[e] = {}; (q1[e] || []).forEach((v, i) => { out[e][i + 1] = v; }); });
+        return out;
+      }
       if (year === 2026 && month === 8) {
         const aug = generateStandardRotation(2026, 8);
         for (let eng of ENGINEERS) {
@@ -4790,28 +4874,28 @@
     /* Default stylized SOC cyber profile avatar generator */
     function getEngineerDefaultAvatar(name, shift) {
       const colors = {
-        Rama: { bg: '#064e3b', accent: '#34d399', text: 'R' },
-        Bilal: { bg: '#1e3a8a', accent: '#38bdf8', text: 'B' },
-        Jingga: { bg: '#78350f', accent: '#fbbf24', text: 'J' },
-        Akmal: { bg: '#581c87', accent: '#c084fc', text: 'A' },
-        Raddhyan: { bg: '#134e4a', accent: '#2dd4bf', text: 'RD' },
+        Rama: { bg: '#d9e5de', accent: '#4a8a6c', text: 'R' },
+        Bilal: { bg: '#d8e2ee', accent: '#46698c', text: 'B' },
+        Jingga: { bg: '#eadfcb', accent: '#a87a28', text: 'J' },
+        Akmal: { bg: '#e0dcef', accent: '#6f69a3', text: 'A' },
+        Raddhyan: { bg: '#d6e6e4', accent: '#3f8a86', text: 'RD' },
       };
-      const c = colors[name] || { bg: '#1e293b', accent: '#00f2fe', text: (name || 'L1')[0] };
+      const c = colors[name] || { bg: '#e3e5e8', accent: '#6b7280', text: (name || 'L1')[0] };
       const initial = (name || 'L1').charAt(0).toUpperCase();
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
         <defs>
           <linearGradient id="bg-${initial}" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="${c.bg}"/>
-            <stop offset="100%" stop-color="#070a14"/>
+            <stop offset="100%" stop-color="#f4f2ee"/>
           </linearGradient>
         </defs>
         <rect width="120" height="120" rx="22" fill="url(#bg-${initial})"/>
-        <rect x="2" y="2" width="116" height="116" rx="20" fill="none" stroke="${c.accent}" stroke-width="2" stroke-opacity="0.5"/>
+        <rect x="2" y="2" width="116" height="116" rx="20" fill="none" stroke="${c.accent}" stroke-width="2" stroke-opacity="0.35"/>
         <circle cx="60" cy="46" r="22" fill="${c.accent}" fill-opacity="0.2" stroke="${c.accent}" stroke-width="2"/>
         <circle cx="60" cy="42" r="13" fill="${c.accent}"/>
         <path d="M34 88 C34 68 86 68 86 88 Z" fill="${c.accent}" fill-opacity="0.85"/>
-        <rect x="18" y="94" width="84" height="18" rx="9" fill="#0b1122" stroke="${c.accent}" stroke-width="1.2"/>
-        <text x="60" y="106" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="9" text-anchor="middle" letter-spacing="0.5">L1 • ${name ? name.toUpperCase() : 'SOC'}</text>
+        <rect x="18" y="94" width="84" height="18" rx="9" fill="#ffffff" fill-opacity="0.85" stroke="${c.accent}" stroke-width="1" stroke-opacity="0.5"/>
+        <text x="60" y="106" fill="#3b4350" font-family="system-ui, sans-serif" font-weight="800" font-size="9" text-anchor="middle" letter-spacing="0.5">L1 • ${name ? name.toUpperCase() : 'SOC'}</text>
       </svg>`;
       return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
     }
@@ -5023,7 +5107,7 @@
           shiftNum: 'Shift 1',
           name: 'Pagi',
           hours: '09:00 - 17:00 WIB',
-          icon: '🌅',
+          icon: '',
           scheduledEng: pagiEng,
           extraNote: scheduled.ONSITE.length && scheduled.PAGI.length ? `Onsite: ${scheduled.ONSITE.join(', ')}` : '',
           cardClass: 'pagi',
@@ -5035,7 +5119,7 @@
           shiftNum: 'Shift 2',
           name: 'Siang',
           hours: '17:00 - 01:00 WIB',
-          icon: '☀️',
+          icon: '',
           scheduledEng: siangEng,
           extraNote: '',
           cardClass: 'siang',
@@ -5047,7 +5131,7 @@
           shiftNum: 'Shift 3',
           name: 'Malam',
           hours: '01:00 - 09:00 WIB',
-          icon: '🌙',
+          icon: '',
           scheduledEng: malamEng,
           extraNote: '',
           cardClass: 'malam',
@@ -5079,28 +5163,28 @@
 
         if (isClockIn) {
           statusDotClass = 'online';
-          statusBadge = '<span class="badge" style="background:rgba(16,185,129,0.22); color:#34d399; border:1px solid rgba(16,185,129,0.5); font-weight:700;">🟢 ON-DUTY</span>';
+          statusBadge = '<span class="badge" style="background:rgba(16,185,129,0.22); color:#34d399; border:1px solid rgba(16,185,129,0.5); font-weight:700;">ON-DUTY</span>';
           metaHtml = `
             <div>Clock-In: <strong>${record.timeStr} WIB</strong></div>
-            <div style="color:var(--text-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📍 ${escapeHtml(record.location)}</div>
+            <div style="color:var(--text-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(record.location)}</div>
           `;
-          actionBtn = `<button class="btn btn-secondary btn-xs" onclick="openPhotoModal('${record.id}')" title="Klik untuk verifikasi bukti foto">🔍 Bukti Foto</button>`;
+          actionBtn = `<button class="btn btn-secondary btn-xs" onclick="openPhotoModal('${record.id}')" title="Klik untuk verifikasi bukti foto">Bukti Foto</button>`;
         } else if (isClockOut) {
           statusDotClass = 'offline';
-          statusBadge = '<span class="badge" style="background:rgba(239,68,68,0.18); color:#fca5a5; border:1px solid rgba(239,68,68,0.45);">🔴 CLOCKED-OUT</span>';
+          statusBadge = '<span class="badge" style="background:rgba(239,68,68,0.18); color:#fca5a5; border:1px solid rgba(239,68,68,0.45);">CLOCKED-OUT</span>';
           metaHtml = `
             <div>Selesai: <strong>${record.timeStr} WIB</strong></div>
             <div style="color:var(--text-dim);">Handover selesai</div>
           `;
-          actionBtn = `<button class="btn btn-secondary btn-xs" onclick="openPhotoModal('${record.id}')" title="Lihat foto bukti clock-out">🔍 Bukti Foto</button>`;
+          actionBtn = `<button class="btn btn-secondary btn-xs" onclick="openPhotoModal('${record.id}')" title="Lihat foto bukti clock-out">Bukti Foto</button>`;
         } else {
           statusDotClass = 'standby';
-          statusBadge = '<span class="badge" style="background:rgba(234,179,8,0.14); color:#facc15; border:1px solid rgba(234,179,8,0.38);">⏳ BELUM ABSEN</span>';
+          statusBadge = '<span class="badge" style="background:rgba(234,179,8,0.14); color:#facc15; border:1px solid rgba(234,179,8,0.38);">BELUM ABSEN</span>';
           metaHtml = `
             <div>Status: <span style="color:var(--text-muted);">Menunggu Presensi</span></div>
             <div style="color:var(--text-dim);">${cfg.hours}</div>
           `;
-          actionBtn = `<button class="btn btn-primary btn-xs" onclick="quickGoToAttendance('${displayEng}', '${cfg.key}')" title="Lakukan presensi sekarang untuk ${displayEng}" style="padding:4px 10px; font-weight:700;">📸 Absen Sekarang</button>`;
+          actionBtn = `<button class="btn btn-primary btn-xs" onclick="quickGoToAttendance('${displayEng}', '${cfg.key}')" title="Lakukan presensi sekarang untuk ${displayEng}" style="padding:4px 10px; font-weight:700;">Absen Sekarang</button>`;
         }
 
         const activeIndicator = cfg.isActiveHour ? '<span class="badge badge-primary" style="font-size:9.5px; padding:1px 6px;">SEDANG BERJALAN</span>' : '';
@@ -5125,7 +5209,7 @@
               <div class="duty-info-wrap">
                 <div class="duty-engineer">
                   <span>${displayEng}</span>
-                  ${record && record.status === 'Tepat Waktu' ? '<span title="Hadir Tepat Waktu" style="font-size:12px;">⚡</span>' : ''}
+                  ${record && record.status === 'Tepat Waktu' ? '<span title="Hadir Tepat Waktu" style="font-size:12px;"></span>' : ''}
                 </div>
                 <div class="duty-meta">
                   ${metaHtml}
@@ -5155,7 +5239,7 @@
         <div class="duty-card off">
           <div class="duty-card-top">
             <div class="duty-title">
-              <span>🏖️ Libur / Off Duty</span>
+              <span>Libur / Off Duty</span>
             </div>
             <span class="badge shift-off">STANDBY / OFF</span>
           </div>
@@ -5261,7 +5345,7 @@
     let currentPhotoMeta = null; // nama/shift/lokasi yang tertulis di stempel foto
     function localIsoDate(d) { return wibDateKey(d); }
 
-    // Balik kamera kiri-kanan. Default: aktif (mengoreksi kamera yang sudah tampil terbalik). Tombol ↔️ untuk mengganti.
+    // Balik kamera kiri-kanan. Default: aktif (mengoreksi kamera yang sudah tampil terbalik). Tombol untuk mengganti.
     let webcamFlip = (function () {
       try { return localStorage.getItem('nexus_cam_flip') !== '0'; } catch (e) { return true; }
     })();
@@ -5279,11 +5363,11 @@
       if (video) video.classList.toggle('flip-h', effectiveWebcamFlip());
       const btn = document.getElementById('btnFlipCamera');
       if (btn) {
-        btn.textContent = webcamFlip ? '↔️ Balik: ON' : '↔️ Balik: OFF';
+        btn.textContent = webcamFlip ? 'Balik: ON' : 'Balik: OFF';
         btn.style.display = webcamFacing === 'user' ? '' : 'none';
       }
       const sw = document.getElementById('btnSwitchCamera');
-      if (sw) sw.textContent = webcamFacing === 'user' ? '🔄 Kamera Belakang' : '🔄 Kamera Depan';
+      if (sw) sw.textContent = webcamFacing === 'user' ? 'Kamera Belakang' : 'Kamera Depan';
     }
 
     function openWebcamStream() {
@@ -5308,13 +5392,13 @@
         }
         try { localStorage.setItem('nexus_cam_facing', webcamFacing); } catch (e) {}
         applyWebcamFlip();
-        showToast(webcamFacing === 'user' ? '🤳 Kamera depan aktif' : '📷 Kamera belakang aktif');
+        showToast(webcamFacing === 'user' ? 'Kamera depan aktif' : 'Kamera belakang aktif');
       } catch (err) {
         console.warn('Gagal ganti kamera:', err);
         webcamFacing = prev;
         try { webcamStream = await openWebcamStream(); video.srcObject = webcamStream; } catch (e2) {}
         applyWebcamFlip();
-        showToast('❌ Tidak bisa mengganti kamera: ' + err.message);
+        showToast('Tidak bisa mengganti kamera: ' + err.message);
       }
     }
 
@@ -5322,7 +5406,7 @@
       webcamFlip = !webcamFlip;
       try { localStorage.setItem('nexus_cam_flip', webcamFlip ? '1' : '0'); } catch (e) {}
       applyWebcamFlip();
-      showToast(webcamFlip ? '↔️ Kamera dibalik kiri-kanan' : '↔️ Kamera ke posisi asli');
+      showToast(webcamFlip ? 'Kamera dibalik kiri-kanan' : 'Kamera ke posisi asli');
     }
 
     async function startWebcam() {
@@ -5340,7 +5424,7 @@
         }
 
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          throw new Error('Akses kamera langsung dibatasi oleh browser. Gunakan tombol "📁 Upload" untuk memilih foto selfie.');
+          throw new Error('Akses kamera langsung dibatasi oleh browser. Gunakan tombol "Upload" untuk memilih foto selfie.');
         }
 
         webcamStream = await openWebcamStream();
@@ -5351,7 +5435,7 @@
         placeholder.style.display = 'none';
         previewImg.style.display = 'none';
         reticle.style.display = 'block';
-        btnStart.textContent = '⏹️ Matikan Kamera';
+        btnStart.textContent = '⏹Matikan Kamera';
         btnStart.classList.replace('btn-secondary', 'btn-danger');
         btnCapture.style.display = 'inline-flex';
         const btnSwitch = document.getElementById('btnSwitchCamera');
@@ -5360,7 +5444,7 @@
         playBeep(900, 'sine', 0.05);
       } catch (err) {
         console.warn('Webcam error:', err);
-        alert('Tidak dapat mengakses webcam (' + err.message + ').\n\nTips: Jika membuka file secara lokal (file://), Anda dapat menggunakan tombol "📁 Upload" di samping tombol kamera untuk mengunggah foto selfie.');
+        alert('Tidak dapat mengakses webcam (' + err.message + ').\n\nTips: Jika membuka file secara lokal (file://), Anda dapat menggunakan tombol "Upload" di samping tombol kamera untuk mengunggah foto selfie.');
       }
     }
 
@@ -5375,7 +5459,7 @@
       const reticle = document.getElementById('viewfinderReticle');
       if (video) video.style.display = 'none';
       if (btnStart) {
-        btnStart.textContent = '📹 Buka Kamera';
+        btnStart.textContent = 'Buka Kamera';
         btnStart.classList.replace('btn-danger', 'btn-secondary');
       }
       if (btnCapture) btnCapture.style.display = 'none';
@@ -5392,7 +5476,7 @@
 
       if (!video || !webcamStream) return;
       if (!document.getElementById('attEngineer').value || !document.getElementById('attShift').value) {
-        showToast('⚠️ Pilih nama engineer & shift dulu sebelum jepret foto');
+        showToast('Pilih nama engineer & shift dulu sebelum jepret foto');
         return;
       }
 
@@ -5402,7 +5486,7 @@
       canvas.height = h;
       const ctx = canvas.getContext('2d');
 
-      // Gambar frame webcam (dibalik kiri-kanan bila opsi ↔️ aktif; teks stamp di bawah tidak ikut terbalik)
+      // Gambar frame webcam (dibalik kiri-kanan bila opsi aktif; teks stamp di bawah tidak ikut terbalik)
       ctx.save();
       if (effectiveWebcamFlip()) { ctx.translate(w, 0); ctx.scale(-1, 1); }
       ctx.drawImage(video, 0, 0, w, h);
@@ -5419,7 +5503,7 @@
 
       ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
       ctx.fillRect(0, h - 38, w, 38);
-      ctx.fillStyle = '#00f2fe';
+      ctx.fillStyle = '#8fb1d6';
       ctx.font = 'bold 15px monospace';
       ctx.fillText(stampText, 14, h - 14);
 
@@ -5440,7 +5524,7 @@
       const file = evt.target.files[0];
       if (!file) return;
       if (!document.getElementById('attEngineer').value || !document.getElementById('attShift').value) {
-        showToast('⚠️ Pilih nama engineer & shift dulu sebelum upload foto');
+        showToast('Pilih nama engineer & shift dulu sebelum upload foto');
         evt.target.value = '';
         return;
       }
@@ -5462,7 +5546,7 @@
 
           ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
           ctx.fillRect(0, img.height - 40, img.width, 40);
-          ctx.fillStyle = '#00f2fe';
+          ctx.fillStyle = '#8fb1d6';
           ctx.font = 'bold 16px monospace';
           ctx.fillText(stampText, 16, img.height - 15);
 
@@ -5490,7 +5574,7 @@
       ctx.fillStyle = '#080d1a';
       ctx.fillRect(0, 0, 400, 300);
 
-      ctx.strokeStyle = '#00f2fe';
+      ctx.strokeStyle = '#8fb1d6';
       ctx.lineWidth = 2;
       ctx.strokeRect(10, 10, 380, 280);
 
@@ -5499,11 +5583,11 @@
       ctx.textAlign = 'center';
       ctx.fillText(name, 200, 110);
 
-      ctx.fillStyle = eventType === 'CLOCK_IN' ? '#10b981' : '#f43f5e';
+      ctx.fillStyle = eventType === 'CLOCK_IN' ? '#6fae8f' : '#f43f5e';
       ctx.font = 'bold 16px monospace';
       ctx.fillText(eventType === 'CLOCK_IN' ? '● CLOCK-IN VERIFIED' : '■ CLOCK-OUT VERIFIED', 200, 150);
 
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#a9b0bb';
       ctx.font = '13px monospace';
       ctx.fillText(`Shift: ${shift} | ${new Date().toLocaleTimeString('id-ID')}`, 200, 185);
 
@@ -5567,7 +5651,7 @@
       updateActiveAttendanceBanner();
       renderShiftSchedule();
       playBeep(eventType === 'CLOCK_IN' ? 1000 : 600, 'sine', 0.08);
-      showToast(`${eventType === 'CLOCK_IN' ? '🟢 Clock-In' : '🔴 Clock-Out'} berhasil: ${eng} (${shift})`);
+      showToast(`${eventType === 'CLOCK_IN' ? 'Clock-In' : 'Clock-Out'} berhasil: ${eng} (${shift})`);
 
       // Auto set Engineer in Daily Report
       const repEng = document.getElementById('d_engineer');
@@ -5597,14 +5681,14 @@
       tbody.innerHTML = filtered.map(r => {
         const isClockIn = r.eventType === 'CLOCK_IN';
         const eventBadge = isClockIn ?
-          '<span class="badge" style="background:rgba(16,185,129,0.15); color:#34d399; border:1px solid rgba(16,185,129,0.4);">🟢 Clock-In</span>' :
-          '<span class="badge" style="background:rgba(239,68,68,0.15); color:#fca5a5; border:1px solid rgba(239,68,68,0.4);">🔴 Clock-Out</span>';
+          '<span class="badge" style="background:rgba(16,185,129,0.15); color:#34d399; border:1px solid rgba(16,185,129,0.4);">Clock-In</span>' :
+          '<span class="badge" style="background:rgba(239,68,68,0.15); color:#fca5a5; border:1px solid rgba(239,68,68,0.4);">Clock-Out</span>';
 
         const shiftClass = r.shift.toLowerCase() === 'pagi' ? 'shift-pagi' :
           r.shift.toLowerCase() === 'siang' ? 'shift-siang' : 'shift-malam';
 
         const driveBadge = r.driveUploaded
-          ? `<span class="badge" style="background:rgba(16,185,129,0.15); color:#34d399; border:1px solid rgba(16,185,129,0.35); font-size:9.5px; margin-left:4px;" title="Tersimpan di Google Drive">☁️ Synced</span>`
+          ? `<span class="badge" style="background:rgba(16,185,129,0.15); color:#34d399; border:1px solid rgba(16,185,129,0.35); font-size:9.5px; margin-left:4px;" title="Tersimpan di Google Drive">Synced</span>`
           : '';
 
         return `
@@ -5632,8 +5716,8 @@
               <div class="mono" style="font-size:10px; color:var(--text-dim); margin-top:2px;">Sign: #${r.hash} • ${r.status}</div>
             </td>
             <td style="text-align:right; white-space:nowrap;">
-              <button class="btn btn-secondary btn-xs" onclick="uploadRecordToDrive('${r.id}')" title="Upload Kartu Bukti Resmi ke Google Drive" style="padding:4px 7px; border-color:rgba(16,185,129,0.45); color:#34d399;">☁️</button>
-              <button class="btn btn-outline btn-xs" onclick="downloadProofCard('${r.id}')" title="Download Kartu Bukti PNG (${buildAttendanceFilename(r)})" style="padding:4px 7px;">🪪</button>
+              <button class="btn btn-secondary btn-xs" onclick="uploadRecordToDrive('${r.id}')" title="Upload Kartu Bukti Resmi ke Google Drive" style="padding:4px 7px; border-color:rgba(16,185,129,0.45); color:#34d399;">Drive</button>
+              <button class="btn btn-outline btn-xs" onclick="downloadProofCard('${r.id}')" title="Download Kartu Bukti PNG (${buildAttendanceFilename(r)})" style="padding:4px 7px;">Kartu</button>
               <button class="btn btn-danger btn-xs" onclick="deleteAttendanceRecord('${r.id}')" title="Hapus log">&times;</button>
             </td>
           </tr>
@@ -5649,7 +5733,7 @@
         const json = await postToAttendanceBridge({ action: 'deleteRecord', id: String(id), pin: admin.pin, editor: admin.name });
         if (!json.ok) throw new Error(json.error || 'Gagal');
       } catch (err) {
-        showToast('❌ Gagal menghapus: ' + err.message);
+        showToast('Gagal menghapus: ' + err.message);
         if (/PIN/i.test(err.message)) lockAdmin();
         return;
       }
@@ -5723,7 +5807,7 @@
             canvas.width = w;
             canvas.height = h;
             const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#0b1122';
+            ctx.fillStyle = '#1d2128';
             ctx.fillRect(0, 0, w, h);
             ctx.drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/png'));
@@ -5754,7 +5838,7 @@
       // Dark corporate SOC background
       const grad = ctx.createLinearGradient(0, 0, 1000, 560);
       grad.addColorStop(0, '#070b14');
-      grad.addColorStop(1, '#0f172a');
+      grad.addColorStop(1, '#20252d');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1000, 560);
 
@@ -5772,12 +5856,12 @@
       // Header bar
       ctx.fillStyle = 'rgba(0, 242, 254, 0.1)';
       ctx.fillRect(18, 18, 964, 68);
-      ctx.fillStyle = '#00f2fe';
+      ctx.fillStyle = '#8fb1d6';
       ctx.font = 'bold 22px system-ui, sans-serif';
       ctx.fillText('SOC // OFFICIAL DIGITAL ATTENDANCE PROOF', 42, 58);
 
       const isClockIn = r.eventType === 'CLOCK_IN';
-      ctx.fillStyle = isClockIn ? '#10b981' : '#ef4444';
+      ctx.fillStyle = isClockIn ? '#6fae8f' : '#d98a8a';
       ctx.fillRect(770, 32, 185, 40);
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 17px system-ui, sans-serif';
@@ -5823,7 +5907,7 @@
 
       let ry = 132;
       rows.forEach(([label, val]) => {
-        ctx.fillStyle = '#64748b';
+        ctx.fillStyle = '#838b97';
         ctx.font = 'bold 12px monospace';
         ctx.fillText(label, 435, ry);
         ctx.fillStyle = '#f1f5f9';
@@ -5837,7 +5921,7 @@
       // Footer verification bar
       ctx.fillStyle = 'rgba(0,0,0,0.45)';
       ctx.fillRect(18, 494, 964, 48);
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#a9b0bb';
       ctx.font = '13px monospace';
       ctx.fillText(`FILE: ${buildAttendanceFilename(r)}   |   SHA-256 SIGN: #${r.hash || 'VERIFIED'}`, 42, 524);
 
@@ -5866,7 +5950,7 @@
       try {
         if (window.ExcelJS) {
           const wb = new window.ExcelJS.Workbook();
-          wb.creator = 'BeX SOC Workbench';
+          wb.creator = 'SOCTeam';
           const ws = wb.addWorksheet('Rekap_Presensi_SOC');
 
           ws.columns = [
@@ -6105,7 +6189,7 @@
       };
       localStorage.setItem('nexus_drive_sync_cfg', JSON.stringify(cfg));
       closeDriveConfigModal();
-      showToast('☁️ Pengaturan Google Drive berhasil disimpan!');
+      showToast('Pengaturan Google Drive berhasil disimpan!');
     }
 
     function copyAppsScriptBridge() {
@@ -6621,7 +6705,7 @@ function rapikanNama_(dry) {
   if (dry) Logger.log('Belum ada yang diubah. Jalankan rapikanNamaFile untuk mengganti nama.');
 }`;
       navigator.clipboard.writeText(code).then(() => {
-        showToast('📋 Kode Apps Script berhasil disalin ke clipboard!');
+        showToast('Kode Apps Script berhasil disalin ke clipboard!');
       }).catch(() => {
         prompt('Salin kode Apps Script berikut:', code);
       });
@@ -6639,7 +6723,7 @@ function rapikanNama_(dry) {
       const cfg = getDriveConfig();
       if (!cfg.webhookUrl) {
         openDriveConfigModal();
-        showToast('⚙️ Masukkan Apps Script Web App URL dulu untuk upload otomatis ke Drive');
+        showToast('Masukkan Apps Script Web App URL dulu untuk upload otomatis ke Drive');
         return false;
       }
 
@@ -6672,7 +6756,7 @@ function rapikanNama_(dry) {
         if (!silent) openDriveConfigModal();
         return;
       }
-      if (!silent) showToast(`☁️ Mengunggah Kartu Bukti ${r.engineer} ke Google Drive...`);
+      if (!silent) showToast(`Mengunggah Kartu Bukti ${r.engineer} ke Google Drive...`);
       try {
         const cardDataUrl = await generateAttendanceProofCard(r);
         const base64 = cardDataUrl.split(',')[1];
@@ -6683,10 +6767,10 @@ function rapikanNama_(dry) {
         r.driveUploaded = true;
         persistAttendanceLocal();
         renderAttendanceTable();
-        showToast(`✅ Berhasil upload ke Drive: ${fileName}`);
+        showToast(`Berhasil upload ke Drive: ${fileName}`);
       } catch (err) {
         console.error(err);
-        showToast(`❌ Gagal upload ke Drive: ${err.message}`);
+        showToast(`Gagal upload ke Drive: ${err.message}`);
       }
     }
 
@@ -6700,7 +6784,7 @@ function rapikanNama_(dry) {
         openDriveConfigModal();
         return;
       }
-      showToast('☁️ Membuat & Mengunggah Rekap PDF ke Google Drive...');
+      showToast('Membuat & Mengunggah Rekap PDF ke Google Drive...');
       try {
         const pdf = await buildAttendancePdfDoc();
         const dataUri = pdf.output('datauristring');
@@ -6708,10 +6792,10 @@ function rapikanNama_(dry) {
         const now = new Date();
         const fileName = `Rekap_Presensi_SOC_${wibDateKey(now)}.pdf`;
         await uploadFileToDriveBridge(fileName, 'application/pdf', base64, now);
-        showToast(`✅ Rekap PDF berhasil diupload ke Drive: ${fileName}`);
+        showToast(`Rekap PDF berhasil diupload ke Drive: ${fileName}`);
       } catch (err) {
         console.error(err);
-        showToast(`❌ Gagal upload Rekap PDF: ${err.message}`);
+        showToast(`Gagal upload Rekap PDF: ${err.message}`);
       }
     }
 
@@ -6777,7 +6861,7 @@ function rapikanNama_(dry) {
 
     async function syncRecordToServer(record) {
       const cfg = getDriveConfig();
-      if (!cfg.webhookUrl) { setSyncStatus('💾 Mode lokal (belum terhubung ke Google)', null); return false; }
+      if (!cfg.webhookUrl) { setSyncStatus('Mode lokal (belum terhubung ke Google)', null); return false; }
       try {
         if (record.photo && record.photo.length > 45000) {
           record.photoFull = record.photoFull || record.photo;
@@ -6790,13 +6874,13 @@ function rapikanNama_(dry) {
         record.synced = true;
         persistAttendanceLocal();
         renderAttendanceTable();
-        setSyncStatus('☁️ Tersimpan di Google Sheets', true);
+        setSyncStatus('Tersimpan di Google Sheets', true);
         return true;
       } catch (err) {
         console.warn('Sync gagal:', err);
         record.synced = false;
         persistAttendanceLocal();
-        setSyncStatus('⚠️ Belum tersinkron — dicoba lagi otomatis', false);
+        setSyncStatus('Belum tersinkron — dicoba lagi otomatis', false);
         return false;
       }
     }
@@ -6806,10 +6890,10 @@ function rapikanNama_(dry) {
       try {
         const json = await postToAttendanceBridge(Object.assign({ action: action }, extra));
         if (!json.ok) throw new Error(json.error || 'Gagal');
-        setSyncStatus('☁️ Tersinkron', true);
+        setSyncStatus('Tersinkron', true);
       } catch (err) {
         console.warn(err);
-        showToast('⚠️ Gagal menghapus di Google Sheets: ' + err.message);
+        showToast('Gagal menghapus di Google Sheets: ' + err.message);
       }
     }
 
@@ -6830,9 +6914,9 @@ function rapikanNama_(dry) {
     }
 
     async function loadAttendanceFromServer(manual, ver) {
-      const isManual = manual === false; // tombol 🔄 memanggil dengan false
+      const isManual = manual === false; // tombol memanggil dengan false
       const cfg = getDriveConfig();
-      if (!cfg.webhookUrl) { setSyncStatus('💾 Mode lokal (belum terhubung ke Google)', null); return false; }
+      if (!cfg.webhookUrl) { setSyncStatus('Mode lokal (belum terhubung ke Google)', null); return false; }
       if (attSyncBusy) return false;
       attSyncBusy = true;
       try {
@@ -6841,7 +6925,7 @@ function rapikanNama_(dry) {
         const t0 = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
         // Tidak ada data baru -> tidak perlu mengunduh apa pun
         if (!isManual && ver && attLastVer && ver.absensi === attLastVer && !hasPending) {
-          setSyncStatus('☁️ Tersinkron ' + t0, true);
+          setSyncStatus('Tersinkron ' + t0, true);
           return true;
         }
         const sep = cfg.webhookUrl.includes('?') ? '&' : '?';
@@ -6887,13 +6971,13 @@ function rapikanNama_(dry) {
         if (needPhoto.length) fetchMissingPhotos(needPhoto);
 
         const t = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-        setSyncStatus('☁️ Tersinkron ' + t, true);
-        if (isManual) showToast('🔄 Riwayat presensi dimuat dari Google Sheets');
+        setSyncStatus('Tersinkron ' + t, true);
+        if (isManual) showToast('Riwayat presensi dimuat dari Google Sheets');
         return true;
       } catch (err) {
         console.warn('Gagal memuat dari server:', err);
-        setSyncStatus('⚠️ Gagal terhubung ke Google Sheets', false);
-        if (isManual) showToast('❌ Gagal memuat: ' + err.message);
+        setSyncStatus('Gagal terhubung ke Google Sheets', false);
+        if (isManual) showToast('Gagal memuat: ' + err.message);
         return false;
       } finally {
         attSyncBusy = false;
@@ -6943,7 +7027,7 @@ function rapikanNama_(dry) {
       window.addEventListener('beforeinstallprompt', e => {
         e.preventDefault(); deferredInstallPrompt = e; btn.style.display = '';
       });
-      window.addEventListener('appinstalled', () => { btn.style.display = 'none'; showToast('✅ Aplikasi terpasang'); });
+      window.addEventListener('appinstalled', () => { btn.style.display = 'none'; showToast('Aplikasi terpasang'); });
       if (/iphone|ipad|ipod/i.test(navigator.userAgent)) btn.style.display = '';
       btn.addEventListener('click', async () => {
         if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; btn.style.display = 'none'; }
@@ -6975,10 +7059,10 @@ function rapikanNama_(dry) {
       const unlocked = isAdminUnlocked();
       const btn = document.getElementById('btnScheduleLock');
       const hint = document.getElementById('scheduleLockHint');
-      if (btn) btn.textContent = unlocked ? '🔓 Kunci Lagi' : '🔒 Buka Kunci';
+      if (btn) btn.textContent = unlocked ? 'Kunci Lagi' : 'Buka Kunci';
       if (hint) hint.textContent = unlocked
-        ? '🔓 Mode edit aktif (' + adminName + ') — klik sel jadwal untuk ubah / tukar shift'
-        : '🔒 Jadwal terkunci — perubahan butuh PIN admin';
+        ? 'Mode edit aktif (' + adminName + ') — klik sel jadwal untuk ubah / tukar shift'
+        : 'Jadwal terkunci — perubahan butuh PIN admin';
     }
 
     function lockAdmin() {
@@ -6990,14 +7074,14 @@ function rapikanNama_(dry) {
     function touchAdminSession() {
       adminUntil = Date.now() + ADMIN_SESSION_MS;
       clearTimeout(adminTimer);
-      adminTimer = setTimeout(() => { lockAdmin(); showToast('🔒 Mode admin otomatis terkunci kembali'); }, ADMIN_SESSION_MS);
+      adminTimer = setTimeout(() => { lockAdmin(); showToast('Mode admin otomatis terkunci kembali'); }, ADMIN_SESSION_MS);
       refreshLockUI();
     }
 
     function ensureAdmin() {
       if (isAdminUnlocked()) { touchAdminSession(); return Promise.resolve({ pin: adminPin, name: adminName }); }
       if (!getDriveConfig().webhookUrl) {
-        showToast('❌ Belum terhubung ke Google Sheets (Web App URL kosong)');
+        showToast('Belum terhubung ke Google Sheets (Web App URL kosong)');
         return Promise.resolve(null);
       }
       return new Promise(resolve => {
@@ -7027,7 +7111,7 @@ function rapikanNama_(dry) {
       btn.disabled = true; errEl.textContent = 'Memeriksa...';
       try {
         const json = await postToAttendanceBridge({ action: 'verifyPin', pin: pin });
-        if (!json.ok) { errEl.textContent = '❌ ' + (json.error || 'PIN salah'); btn.disabled = false; return; }
+        if (!json.ok) { errEl.textContent = '' + (json.error || 'PIN salah'); btn.disabled = false; return; }
         adminPin = pin; adminName = name;
         try { localStorage.setItem('nexus_admin_name', name); } catch (e) {}
         touchAdminSession();
@@ -7035,13 +7119,13 @@ function rapikanNama_(dry) {
         btn.disabled = false;
         if (adminResolver) { adminResolver({ pin: pin, name: name }); adminResolver = null; }
       } catch (err) {
-        errEl.textContent = '❌ Gagal terhubung: ' + err.message;
+        errEl.textContent = 'Gagal terhubung: ' + err.message;
         btn.disabled = false;
       }
     }
 
     function toggleScheduleLock() {
-      if (isAdminUnlocked()) { lockAdmin(); showToast('🔒 Jadwal dikunci kembali'); }
+      if (isAdminUnlocked()) { lockAdmin(); showToast('Jadwal dikunci kembali'); }
       else ensureAdmin();
     }
 
@@ -7134,7 +7218,7 @@ function rapikanNama_(dry) {
       try {
         const json = await postToAttendanceBridge({ action: 'setSchedule', pin: adminPin, editor: adminName, reason: reason, changes: changes });
         if (!json.ok) {
-          errEl.textContent = '❌ ' + (json.error || 'Gagal menyimpan');
+          errEl.textContent = '' + (json.error || 'Gagal menyimpan');
           if (/PIN/i.test(json.error || '')) lockAdmin();
           btn.disabled = false; return;
         }
@@ -7145,9 +7229,9 @@ function rapikanNama_(dry) {
         try { localStorage.setItem('nexus_sched_overrides', JSON.stringify(scheduleOverrides)); } catch (e) {}
         closeShiftEditor();
         renderShiftSchedule(); updateAttendanceHint();
-        showToast(sw ? '🔁 Tukar shift tersimpan: ' + ctx.eng + ' ↔ ' + sw : '✅ Shift ' + ctx.eng + ' diubah ke ' + changes[0].to + ' (tercatat di log)');
+        showToast(sw ? 'Tukar shift tersimpan: ' + ctx.eng + ' ↔ ' + sw : 'Shift ' + ctx.eng + ' diubah ke ' + changes[0].to + ' (tercatat di log)');
       } catch (err) {
-        errEl.textContent = '❌ Gagal terhubung: ' + err.message;
+        errEl.textContent = 'Gagal terhubung: ' + err.message;
       }
       btn.disabled = false;
     }
@@ -7171,7 +7255,7 @@ function rapikanNama_(dry) {
         renderShiftSchedule(); updateAttendanceHint();
         showToast('Jadwal bulan ini dikembalikan ke jadwal resmi');
       } catch (err) {
-        showToast('❌ Gagal reset: ' + err.message);
+        showToast('Gagal reset: ' + err.message);
         if (/PIN/i.test(err.message)) lockAdmin();
       }
     }
@@ -7195,7 +7279,7 @@ function rapikanNama_(dry) {
             '</td><td>' + escapeHtml(l.aksi) + '</td><td>' + escapeHtml(l.engineer) + '</td><td>' + escapeHtml(l.tanggal) + '</td><td>' +
             escapeHtml(l.dari) + ' → ' + escapeHtml(l.ke) + '</td><td>' + escapeHtml(l.alasan) + '</td></tr>').join('') + '</tbody></table>';
       } catch (err) {
-        body.textContent = '❌ Gagal memuat riwayat: ' + err.message;
+        body.textContent = 'Gagal memuat riwayat: ' + err.message;
       }
     }
     function closeScheduleLog() { document.getElementById('scheduleLogModalBackdrop').classList.remove('active'); }
@@ -7225,7 +7309,7 @@ function rapikanNama_(dry) {
       if (!eng) { el.textContent = ''; return; }
       const nowD = new Date();
       const todayKey = wibDateKey(nowD);
-      let txt = '📅 Jadwal ' + eng + ' — hari ini (tgl ' + keyParts(todayKey).d + '): ' + (getScheduleValueOn(eng, todayKey) || '-');
+      let txt = 'Jadwal ' + eng + ' — hari ini (tgl ' + keyParts(todayKey).d + '): ' + (getScheduleValueOn(eng, todayKey) || '-');
       if (wibParts(nowD).h < 9) {
         const pk = addDaysKey(todayKey, -1);
         txt += ' · kemarin (tgl ' + keyParts(pk).d + '): ' + (getScheduleValueOn(eng, pk) || '-') + ' (shift dini hari ikut tanggal kemarin)';
@@ -7251,16 +7335,16 @@ function rapikanNama_(dry) {
       const status = document.getElementById('attStatus').value;
       const loc = document.getElementById('attLocation').value;
       const notes = document.getElementById('attNotes').value.trim();
-      if (!eng) { showToast('⚠️ Pilih nama engineer dulu'); document.getElementById('attEngineer').focus(); return; }
-      if (!shift) { showToast('⚠️ Pilih shift dulu'); document.getElementById('attShift').focus(); return; }
-      if (!currentPhotoDataUrl) { showToast('📸 Foto bukti wajib: jepret foto atau upload dulu'); return; }
+      if (!eng) { showToast('Pilih nama engineer dulu'); document.getElementById('attEngineer').focus(); return; }
+      if (!shift) { showToast('Pilih shift dulu'); document.getElementById('attShift').focus(); return; }
+      if (!currentPhotoDataUrl) { showToast('Foto bukti wajib: jepret foto atau upload dulu'); return; }
 
       const warnings = [];
       let blocking = false;
       const meta = currentPhotoMeta;
       if (!meta || meta.eng !== eng || meta.shift !== shift || meta.loc !== loc) {
         blocking = true;
-        warnings.push({ cls: 'bad', text: '⛔ Tulisan (stempel) di foto: <strong>' + escapeHtml(meta ? meta.eng + ' / ' + meta.shift : '-') +
+        warnings.push({ cls: 'bad', text: 'Tulisan (stempel) di foto: <strong>' + escapeHtml(meta ? meta.eng + ' / ' + meta.shift : '-') +
           '</strong>, sedangkan pilihan sekarang: <strong>' + escapeHtml(eng + ' / ' + shift) + '</strong>. Data harus sama dengan foto — klik <strong>Ulangi Foto</strong>.' });
       }
       const nowD = new Date();
@@ -7269,7 +7353,7 @@ function rapikanNama_(dry) {
         const sched = getScheduleValueOn(eng, skey);
         const expected = scheduleToAttShift(sched);
         if (sched && expected !== shift) {
-          warnings.push({ cls: 'amber', text: '⚠️ Jadwal <strong>' + escapeHtml(eng) + '</strong> pada tgl ' + escapeHtml(formatKeyId(skey)) + ': <strong>' + escapeHtml(sched) +
+          warnings.push({ cls: 'amber', text: 'Jadwal <strong>' + escapeHtml(eng) + '</strong> pada tgl ' + escapeHtml(formatKeyId(skey)) + ': <strong>' + escapeHtml(sched) +
             '</strong>, Anda memilih shift <strong>' + escapeHtml(shift) + '</strong>. Kalau ini tukar shift, pastikan sudah dicatat admin di menu Jadwal.' });
         }
       }
@@ -7278,12 +7362,12 @@ function rapikanNama_(dry) {
       if (last) {
         const ageH = (nowD.getTime() - new Date(last.timestampIso).getTime()) / 3600000;
         if (last.eventType === eventType && ageH < 16) {
-          warnings.push({ cls: 'amber', text: '⚠️ ' + escapeHtml(eng) + ' sudah <strong>' + (eventType === 'CLOCK_IN' ? 'Clock-In' : 'Clock-Out') +
+          warnings.push({ cls: 'amber', text: '' + escapeHtml(eng) + ' sudah <strong>' + (eventType === 'CLOCK_IN' ? 'Clock-In' : 'Clock-Out') +
             '</strong> pukul ' + escapeHtml(last.timeStr) + ' (' + escapeHtml(last.dateStr) + '). Pastikan ini bukan absen ganda.' });
         }
       }
       if (eventType === 'CLOCK_OUT' && (!last || last.eventType !== 'CLOCK_IN')) {
-        warnings.push({ cls: 'amber', text: '⚠️ Belum ada Clock-In tercatat untuk ' + escapeHtml(eng) + ' sebelum Clock-Out ini.' });
+        warnings.push({ cls: 'amber', text: 'Belum ada Clock-In tercatat untuk ' + escapeHtml(eng) + ' sebelum Clock-Out ini.' });
       }
 
       pendingAttendance = { eventType: eventType, eng: eng, shift: shift, status: status, loc: loc, notes: notes };
@@ -7293,7 +7377,7 @@ function rapikanNama_(dry) {
         '<div style="display:flex; gap:14px; flex-wrap:wrap;">' +
           '<img src="' + currentPhotoDataUrl + '" style="width:180px; max-width:100%; align-self:flex-start; border-radius:8px; border:1px solid var(--border-subtle);">' +
           '<div style="flex:1; min-width:220px;">' +
-            row('Aksi', isIn ? '🟢 CLOCK-IN (Masuk)' : '🔴 CLOCK-OUT (Pulang)') +
+            row('Aksi', isIn ? 'CLOCK-IN (Masuk)' : 'CLOCK-OUT (Pulang)') +
             row('Engineer', '<span style="font-size:20px; color:#38bdf8;">' + escapeHtml(eng) + '</span>') +
             row('Shift', '<span style="font-size:18px; color:#fbbf24;">' + escapeHtml(shift) + '</span>') +
             row('Tanggal shift (nama file)', escapeHtml(formatKeyId(getScheduleKeyForClockIn(eng, shift)))) +
@@ -7351,7 +7435,7 @@ function rapikanNama_(dry) {
       a.download = 'backup_presensi_' + localIsoDate(new Date()) + '.csv';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-      showToast('💾 Backup CSV diunduh (' + attendanceRecords.length + ' baris)');
+      showToast('Backup CSV diunduh (' + attendanceRecords.length + ' baris)');
     }
 
     /* ==========================================================================
@@ -7766,7 +7850,7 @@ function rapikanNama_(dry) {
 
       autoUpdateFilename();
       updateTaskAndMonCounts();
-      if (force) showToast('⚡ Field laporan harian disinkronkan ke waktu & shift sekarang!');
+      if (force) showToast('Field laporan harian disinkronkan ke waktu & shift sekarang!');
     }
 
     function autoUpdateFilename() {
@@ -7848,7 +7932,7 @@ function rapikanNama_(dry) {
         document.getElementById('d_reco').value = `Maintain 24/7 continuous SIEM log ingest monitoring.\nVerify firewall rule baselines and forwarder heartbeat status during next shift handover.`;
       }
 
-      showToast('✨ Ringkasan narasi & rekomendasi cerdas berhasil dibuat!');
+      showToast('Ringkasan narasi & rekomendasi cerdas berhasil dibuat!');
     }
 
     /* Evidence Files */
@@ -8168,7 +8252,7 @@ function rapikanNama_(dry) {
     async function downloadDailyPdf() {
       if (!(await needLibs('jspdf', 'html2canvas'))) return;
       const btnEl = document.getElementById('btnDownloadPdf');
-      if (btnEl) { btnEl.textContent = '⏳ Menyiapkan PDF...'; btnEl.disabled = true; }
+      if (btnEl) { btnEl.textContent = 'Menyiapkan PDF...'; btnEl.disabled = true; }
 
       showToast('Menyusun PDF berhalaman rapi dengan header & footer...');
       try {
@@ -8285,7 +8369,7 @@ function rapikanNama_(dry) {
         console.error('PDF error:', e);
         alert('Gagal export PDF: ' + e.message);
       } finally {
-        if (btnEl) { btnEl.textContent = '📄 PDF Document'; btnEl.disabled = false; }
+        if (btnEl) { btnEl.textContent = 'PDF Document'; btnEl.disabled = false; }
       }
     }
 
@@ -8450,6 +8534,12 @@ function rapikanNama_(dry) {
       renderAttendanceTable();
       updateActiveAttendanceBanner();
       autoFillDailyDefaults();
+      (function () {
+        const sel = document.getElementById('shiftMonthSelect');
+        const q = wibParts(new Date());
+        const v = q.y + '-' + String(q.m).padStart(2, '0');
+        if (sel && sel.value !== v && Array.from(sel.options).some(o => o.value === v)) { sel.value = v; renderShiftSchedule(); }
+      })();
       refreshLockUI();
       updateAttendanceHint();
       setupPwa();
