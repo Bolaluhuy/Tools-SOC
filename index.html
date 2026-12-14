@@ -11,6 +11,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Absensi SOC">
   <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>SOCTeam — Presensi &amp; Jadwal Shift</title>
   <meta name="description"
@@ -7609,11 +7611,21 @@ function rapikanNama_(dry) {
       window.addEventListener('beforeinstallprompt', e => {
         e.preventDefault(); deferredInstallPrompt = e; btn.style.display = '';
       });
-      window.addEventListener('appinstalled', () => { btn.style.display = 'none'; showToast('Aplikasi terpasang'); });
-      if (/iphone|ipad|ipod/i.test(navigator.userAgent)) btn.style.display = '';
+      window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; btn.style.display = 'none'; showToast('Aplikasi terpasang'); });
+      // iOS tidak punya beforeinstallprompt; Android/HP lain kadang telat atau tidak memicunya (Firefox, Samsung, browser dalam aplikasi),
+      // jadi tombol tetap ditampilkan di perangkat mobile dengan petunjuk manual sebagai cadangan.
+      if (/iphone|ipad|ipod|android/i.test(navigator.userAgent)) btn.style.display = '';
       btn.addEventListener('click', async () => {
-        if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; btn.style.display = 'none'; }
-        else alert('Cara memasang di iPhone/iPad:\n1. Buka halaman ini di Safari\n2. Ketuk tombol Bagikan (kotak dengan panah ke atas)\n3. Pilih "Tambah ke Layar Utama"');
+        if (deferredInstallPrompt) {
+          const dp = deferredInstallPrompt; deferredInstallPrompt = null;
+          dp.prompt();
+          try { await dp.userChoice; } catch (e) {}
+          btn.style.display = 'none';
+        } else if (/android/i.test(navigator.userAgent)) {
+          alert('Cara memasang di Android:\n1. Buka halaman ini di Chrome (bukan dari dalam aplikasi lain)\n2. Ketuk menu titik tiga (⋮) di kanan atas\n3. Pilih "Instal aplikasi" atau "Tambahkan ke layar utama"');
+        } else {
+          alert('Cara memasang di iPhone/iPad:\n1. Buka halaman ini di Safari\n2. Ketuk tombol Bagikan (kotak dengan panah ke atas)\n3. Pilih "Tambah ke Layar Utama"');
+        }
       });
     }
 
