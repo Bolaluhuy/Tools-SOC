@@ -3669,6 +3669,43 @@ table tbody tr:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Fix layar hitam / kedip-kedip di Chrome Android saat buka Presensi */
+.live-stamp-tag {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(6, 10, 19, 0.9) !important;
+}
+
+@media (max-width: 768px) {
+  .cyber-bg,
+  .cyber-blob {
+    display: none !important;
+  }
+
+  .cyber-card,
+  .step-card,
+  .duty-live-header,
+  .duty-card,
+  .top-hud,
+  .mobile-bottom-nav {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--bg-surface) !important;
+  }
+
+  .module-pane.active {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  #pane-attendance-portal,
+  .viewfinder-box {
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+}
 </style>
 </head>
 
@@ -4119,7 +4156,7 @@ table tbody tr:hover {
 
             <!-- Viewfinder / Camera Box -->
             <div class="viewfinder-box" id="viewfinderContainer">
-              <video id="webcamVideo" autoplay playsinline style="display:none;"></video>
+              <video id="webcamVideo" playsinline muted style="display:none;"></video>
               <img id="snapPreviewImg" class="snap-preview" style="display:none;">
               <canvas id="hiddenSnapCanvas" style="display:none;"></canvas>
 
@@ -5387,31 +5424,8 @@ table tbody tr:hover {
     }
 
     /* Jadwal Jan–Mar 2027: tiap engineer rata-rata libur 2 hari/minggu; Raddhyan ONSITE Sen–Jum, libur Sab–Min */
-    /* Jadwal Jan–Mar 2027: selaras pola Desember 2026; Raddhyan ONSITE Sen–Jum & OFF Sab–Min; 4 SOC rotasi merata dengan libur 2 hari berurutan */
-    const SCHEDULE_2027_Q1 = {
-  "2027-01": {
-    "Rama": ["MALAM","MALAM","MALAM","OFF","PAGI SOC","PAGI SOC","PAGI SOC","PAGI SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM","OFF","PAGI SOC","PAGI SOC","BNC+SOC","BNC+SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF"],
-    "Bilal": ["SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM","OFF","BNC+SOC","BNC+SOC","PAGI SOC","PAGI SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM","OFF","PAGI SOC","PAGI SOC","PAGI SOC","PAGI SOC","OFF","OFF","SIANG"],
-    "Jingga": ["PAGI SOC","BNC+SOC","BNC+SOC","PAGI SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM","OFF","BNC+SOC","PAGI SOC","PAGI SOC","PAGI SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM"],
-    "Akmal": ["OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM","OFF","PAGI SOC","PAGI SOC","PAGI SOC","BNC+SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM","OFF","PAGI SOC","BNC+SOC","BNC+SOC"],
-    "Raddhyan": ["ONSITE","OFF","OFF","ONSITE","ONSITE","ONSITE","ONSITE","ONSITE","OFF","OFF","ONSITE","ONSITE","ONSITE","ONSITE","ONSITE","OFF","OFF","ONSITE","ONSITE","ONSITE","ONSITE","ONSITE","OFF","OFF","ONSITE","ONSITE","ONSITE","ONSITE","ONSITE","OFF","OFF"]
-  },
-  "2027-02": {
-    "Rama": ["MALAM","MALAM","MALAM","MALAM","OFF","BNC+SOC","BNC+SOC","PAGI SOC","PAGI SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM","OFF","PAGI SOC","PAGI SOC","PAGI SOC","PAGI SOC","OFF","OFF","SIANG"],
-    "Bilal": ["SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM","OFF","PAGI SOC","PAGI SOC","PAGI SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM","OFF","PAGI SOC","PAGI SOC","BNC+SOC","BNC+SOC"],
-    "Jingga": ["OFF","PAGI SOC","PAGI SOC","PAGI SOC","PAGI SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM","OFF","PAGI SOC","PAGI SOC","BNC+SOC","BNC+SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF"],
-    "Akmal": ["PAGI SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM","OFF","BNC+SOC","PAGI SOC","PAGI SOC","PAGI SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM"],
-    "Raddhyan": ["ONSITE","ONSITE","ONSITE","ONSITE","ONSITE","OFF","OFF","ONSITE","ONSITE","ONSITE","ONSITE","ONSITE","OFF","OFF","ONSITE","ONSITE","ONSITE","ONSITE","ONSITE","OFF","OFF","ONSITE","ONSITE","ONSITE","ONSITE","ONSITE","OFF","OFF"]
-  },
-  "2027-03": {
-    "Rama": ["SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM","OFF","PAGI SOC","PAGI SOC","PAGI SOC","BNC+SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM","OFF","PAGI SOC","BNC+SOC","BNC+SOC","PAGI SOC","OFF","OFF"],
-    "Bilal": ["OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM","OFF","BNC+SOC","BNC+SOC","PAGI SOC","PAGI SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM","OFF","PAGI SOC","PAGI SOC","PAGI SOC"],
-    "Jingga": ["MALAM","MALAM","MALAM","MALAM","OFF","BNC+SOC","BNC+SOC","PAGI SOC","PAGI SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM","OFF","PAGI SOC","PAGI SOC","PAGI SOC","PAGI SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG"],
-    "Akmal": ["OFF","PAGI SOC","PAGI SOC","PAGI SOC","PAGI SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM","MALAM","OFF","PAGI SOC","PAGI SOC","BNC+SOC","BNC+SOC","OFF","OFF","SIANG","SIANG","SIANG","SIANG","OFF","MALAM","MALAM","MALAM"],
-    "Raddhyan": ["ONSITE","ONSITE","ONSITE","ONSITE","ONSITE","OFF","OFF","ONSITE","ONSITE","ONSITE","ONSITE","ONSITE","OFF","OFF","ONSITE","ONSITE","ONSITE","ONSITE","ONSITE","OFF","OFF","ONSITE","ONSITE","ONSITE","ONSITE","ONSITE","OFF","OFF","ONSITE","ONSITE","ONSITE"]
-  }
-}
-    
+    const SCHEDULE_2027_Q1 = {"2027-01": {"Rama": ["SIANG", "SIANG", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF"], "Bilal": ["OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "PAGI SOC", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM"], "Jingga": ["MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "SIANG"], "Akmal": ["OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "PAGI SOC", "PAGI SOC"], "Raddhyan": ["ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF"]}, "2027-02": {"Rama": ["OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC"], "Bilal": ["MALAM", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG"], "Jingga": ["SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF"], "Akmal": ["PAGI SOC", "PAGI SOC", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "PAGI SOC", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "PAGI SOC", "MALAM", "MALAM", "MALAM", "MALAM"], "Raddhyan": ["ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF"]}, "2027-03": {"Rama": ["PAGI SOC", "PAGI SOC", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "MALAM"], "Bilal": ["SIANG", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG"], "Jingga": ["OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF"], "Akmal": ["MALAM", "OFF", "OFF", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "PAGI SOC", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "OFF", "MALAM", "MALAM", "MALAM", "MALAM", "MALAM", "OFF", "OFF", "SIANG", "SIANG", "SIANG", "SIANG", "SIANG", "OFF", "OFF", "PAGI SOC", "PAGI SOC"], "Raddhyan": ["ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "ONSITE", "OFF", "OFF", "ONSITE", "ONSITE", "ONSITE"]}};
+
     function getBaseScheduleForMonth(year, month) {
       const q1 = SCHEDULE_2027_Q1[year + '-' + String(month).padStart(2, '0')];
       if (q1) {
@@ -5956,7 +5970,7 @@ table tbody tr:hover {
         if (webcamStream) {
           webcamStream.getTracks().forEach(t => t.stop());
           webcamStream = await openWebcamStream();
-          video.srcObject = webcamStream;
+          video.srcObject = webcamStream; await video.play();
         }
         try { localStorage.setItem('nexus_cam_facing', webcamFacing); } catch (e) {}
         applyWebcamFlip();
@@ -5964,7 +5978,7 @@ table tbody tr:hover {
       } catch (err) {
         console.warn('Gagal ganti kamera:', err);
         webcamFacing = prev;
-        try { webcamStream = await openWebcamStream(); video.srcObject = webcamStream; } catch (e2) {}
+        try { webcamStream = await openWebcamStream(); video.srcObject = webcamStream; await video.play(); } catch (e2) {}
         applyWebcamFlip();
         showToast('Tidak bisa mengganti kamera: ' + err.message);
       }
@@ -5997,7 +6011,7 @@ table tbody tr:hover {
 
         webcamStream = await openWebcamStream();
 
-        video.srcObject = webcamStream;
+        video.srcObject = webcamStream; await video.play();
         applyWebcamFlip();
         video.style.display = 'block';
         placeholder.style.display = 'none';
@@ -9161,5 +9175,3 @@ function rapikanNama_(dry) {
 </body>
 
 </html>
-index.html
-Menampilkan index.html.
